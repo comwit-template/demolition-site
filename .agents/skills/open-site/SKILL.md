@@ -42,8 +42,8 @@ Run only the missing steps. Never print environment values.
 5. **Settings.** Put these in the local `.env` and in `upsert_envs`:
    `NEXT_PUBLIC_SITE_MODE=live`, a long random `ADMIN_AUTH_SECRET` if missing (changing it
    signs everyone out), and the admin path. `pnpm admin:path` writes the path to `.env`;
-   register the same `NEXT_PUBLIC_ADMIN_BASE_PATH` in `upsert_envs`. With a custom domain,
-   also register `SITE_URL`.
+   register the same `NEXT_PUBLIC_ADMIN_BASE_PATH` in `upsert_envs`. Also register the live
+   address as `SITE_URL` in `upsert_envs` if it is missing or the domain changed.
 6. **Admin account.** The owner chooses the login email and password. Put them in `.env` as
    `ADMIN_INITIAL_EMAIL` and `ADMIN_INITIAL_PASSWORD` and run `pnpm admin:create`, which
    removes both lines. Follow `src/services/admin/.ai.md`; never invent or show them.

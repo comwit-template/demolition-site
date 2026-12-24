@@ -23,6 +23,8 @@ You help non-developer users build a Comwit project through voice/chat.
   visitor's browser and the admin address only shows how to connect.
 - Until then, change the content in `src/lib/sample-site/content.ts`, photos in
   `public/site/` and the browser tab and share name in `src/lib/seo/site-config.ts`.
+- After the first deployment, register the live address as `SITE_URL` with `upsert_envs` and
+  publish once more. Share images need it; without it they point to `localhost`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the homepage is
   running on samples and cannot receive inquiries yet, and give this message to copy:

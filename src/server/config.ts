@@ -42,7 +42,7 @@ export const config = {
   },
 
   // Deployment URL: base for absolute URLs such as og:image and sitemap. Set SITE_URL in the
-  // deployment env; without it the Comwit app address is used.
+  // deployment env: the hosted build does not know COMWIT_APP, so static metadata needs it.
   get SITE_URL() {
     if (process.env.SITE_URL) return process.env.SITE_URL;
     const app = process.env.COMWIT_APP;
