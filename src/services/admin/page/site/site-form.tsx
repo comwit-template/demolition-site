@@ -20,6 +20,7 @@ const COMPANY = [
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
   ['address', '주소'],
+  ['hours', '영업시간'],
 ] as const
 
 export function SiteForm({ content }: { content: SiteContent }) {
@@ -88,7 +89,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField
               key={key}
               label={label}
-              required={key !== 'email'}
+              required={key !== 'email' && key !== 'hours'}
               className={key === 'address' ? 'sm:col-span-2' : undefined}
             >
               <Input

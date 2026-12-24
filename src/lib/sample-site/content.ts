@@ -27,6 +27,7 @@ export const content: SiteContent = {
     owner: '홍길동',
     businessNumber: '000-00-00000',
     address: '서울특별시 ○○구 ○○로 00, 1층',
+    hours: '월–토 08:00 – 18:00',
     area: '서울 · 경기 · 인천',
   },
   hero: {

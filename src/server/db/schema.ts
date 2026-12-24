@@ -19,6 +19,7 @@ export const siteProfile = sqliteTable('site_profile', {
   owner: text('owner').notNull(),
   businessNumber: text('business_number').notNull(),
   address: text('address').notNull(),
+  hours: text('hours').notNull().default(''),
   area: text('area').notNull(),
   /** 첫 화면, 시공 분야, 상담 안내 문구와 사진. */
   page: text('page', { mode: 'json' }).$type<Omit<SiteContent, 'company'>>().notNull(),

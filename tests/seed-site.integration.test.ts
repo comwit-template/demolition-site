@@ -50,16 +50,17 @@ it('옮긴 뒤에도 고객 화면이 견본과 같다', async () => {
 
 it('다시 실행해도 주인이 고치고 지운 것을 그대로 둔다', async () => {
   await seedSite(photos())
+  const last = sampleData.works.at(-1)!.id
   const content = (await siteRepository.find())!
   await siteRepository.save({ ...content, company: { ...content.company, name: '우리 업체' } })
-  const { id, ...cafe } = (await work.find('cafe'))!
-  await workRepository.update(id, { ...cafe, title: '고친 제목' })
-  await workRepository.remove('salon')
+  const { id, ...item } = (await work.find(sampleData.works[0].id))!
+  await workRepository.update(id, { ...item, title: '고친 제목' })
+  await workRepository.remove(last)
 
   expect(await seedSite(photos())).toEqual({ added: 0, siteKept: true })
   expect((await site.find())!.company.name).toBe('우리 업체')
-  expect((await work.find('cafe'))!.title).toBe('고친 제목')
-  expect(await work.find('salon')).toBeNull()
+  expect((await work.find(sampleData.works[0].id))!.title).toBe('고친 제목')
+  expect(await work.find(last)).toBeNull()
 })
 
 it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () => {
@@ -67,12 +68,12 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
   let calls = 0
   const spy = vi.spyOn(workRepository, 'create').mockImplementation((...args) => {
     calls += 1
-    return calls > 2 ? Promise.reject(new Error('offline')) : create(...args)
+    return calls > 1 ? Promise.reject(new Error('offline')) : create(...args)
   })
   await expect(seedSite(photos())).rejects.toThrow('offline')
   spy.mockRestore()
   expect(await seedSite(photos())).toEqual({
-    added: sampleData.works.length - 2,
+    added: sampleData.works.length - 1,
     siteKept: false,
   })
   expect(local(await work.findAll(all))).toEqual(await sampleWork.findAll(all))
@@ -80,10 +81,10 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
 
 it('숨긴 사례는 고객 화면에 나오지 않는다', async () => {
   await seedSite(photos())
-  const { id, ...cafe } = (await work.find('cafe'))!
-  await workRepository.update(id, { ...cafe, published: false })
-  expect(await work.find('cafe')).toBeNull()
-  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain('cafe')
+  const { id, ...item } = (await work.find(sampleData.works[0].id))!
+  await workRepository.update(id, { ...item, published: false })
+  expect(await work.find(sampleData.works[0].id)).toBeNull()
+  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain(id)
   expect((await workRepository.findAll({ publishedOnly: false }, all)).total).toBe(
     sampleData.works.length,
   )

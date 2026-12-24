@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 글씨, 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Pretendard;
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+    font-weight: 45 920;
+  }
+  body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #111110;
+    color: #faf9f6;
+    font-family: Pretendard, sans-serif;
+    font-weight: 900;
+  }
+  body > * {
+    position: absolute;
+  }
+  .edge {
+    inset: 0;
+    background: #ffcf00;
+    clip-path: polygon(660px 0, 100% 0, 100% 100%, 473px 100%);
+  }
+  .photo {
+    inset: 0;
+    background: url("../../public/site/cafe-during.webp") 100% 50% / 730px auto;
+    background-size: auto 100%;
+    clip-path: polygon(674px 0, 100% 0, 100% 100%, 487px 100%);
+  }
+  .tape {
+    inset: auto 0 0;
+    height: 22px;
+    background: repeating-linear-gradient(115deg, #ffcf00 0 28px, #111110 28px 56px);
+  }
+  .brand {
+    top: 58px;
+    left: 62px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 38px;
+    font-style: italic;
+    letter-spacing: -0.05em;
+  }
+  .brand svg {
+    width: 48px;
+    fill: #ffcf00;
+  }
+  h1 {
+    top: 178px;
+    left: 62px;
+    margin: 0;
+    font-size: 138px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -0.07em;
+  }
+  h1 span {
+    color: #ffcf00;
+  }
+</style>
+<div class="edge"></div>
+<div class="photo"></div>
+<div class="tape"></div>
+<div class="brand">
+  <svg viewBox="0 0 40 34">
+    <path d="M8 0h14.5l-7 14.2 6 2.1L12.7 34H0zM26.8 0H40l-8 34H16.9l9.4-20-6.2-2.1z" />
+  </svg>
+  한방철거
+</div>
+<h1>상가철거<br /><span>원상복구</span></h1>

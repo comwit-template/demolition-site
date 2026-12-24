@@ -28,6 +28,8 @@ export const siteContentSchema = z.object({
     owner: line(20),
     businessNumber: line(20),
     address: line(100),
+    /** 영업시간. 맨 아래에 나온다. 비우면 나오지 않는다. */
+    hours: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
     /** 시공하는 지역. 첫 화면과 맨 아래에 나온다. */
     area: line(40),
   }),

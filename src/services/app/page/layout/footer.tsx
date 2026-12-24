@@ -33,6 +33,7 @@ export function Footer() {
           <span>대표 {company.owner}</span>
           <span>사업자등록번호 {company.businessNumber}</span>
           <span>{company.address}</span>
+          {company.hours ? <span>{company.hours}</span> : null}
           {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
         </address>
         {sampleSite ? <p>업체 정보와 시공 사례는 견본이고, 사진은 AI로 만들었어요.</p> : null}

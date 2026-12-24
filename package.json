@@ -24,6 +24,7 @@
     "validate:storybook": "tsc --project .storybook/tsconfig.json --noEmit && oxlint .storybook && node --test .agents/tests/storybook-api-mocks.test.mjs",
     "build-storybook": "pnpm run validate:storybook && storybook build",
     "test": "vitest run",
+    "brand:icons": "node scripts/brand-icons.mjs",
     "seed:site": "node scripts/run-server-script.mjs seed:site",
     "admin:create": "node scripts/run-server-script.mjs admin:create",
     "admin:path": "node .agents/scripts/setup-admin-path.mjs"

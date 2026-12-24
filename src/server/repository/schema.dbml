@@ -23,6 +23,7 @@ Table site_profile {
   owner text [not null]
   business_number text [not null]
   address text [not null]
+  hours text [not null, default: '', note: '영업시간. 비우면 나오지 않는다']
   area text [not null, note: '시공 지역']
   page text [not null, note: '첫 화면, 시공 분야, 상담 안내 JSON (siteContentSchema)']
   created_at integer [not null]

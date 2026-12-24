@@ -27,16 +27,28 @@ You help non-developer users build a Comwit project through voice/chat.
   publish once more. Share images need it; without it they point to `localhost`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the homepage is
-  running on samples and cannot receive inquiries yet, and give this message to copy:
+  running on samples and cannot receive inquiries yet, and give this message to copy and
+  fill in:
 
-  > 지금은 견본으로 열려 있는 철거 업체 홈페이지야. 데이터베이스와 사진 저장소를 연결하고, 견본 시공 사례와
-  > 업체 정보, 첫 화면 문구와 사진을 관리자로 그대로 옮겨 줘. 관리자 계정과 우리 업체 정보는 나한테
-  > 물어보고, 다 되면 실제로 견적 문의를 받게 바꿔서 배포해 줘.
+  > 이 사이트를 우리 업체에 맞게 바꿔 줘.
+  >
+  > 상호:
+  > 하는 일:
+  > 전화번호와 이메일:
+  > 주소와 영업시간:
+  > 시공하는 지역:
+  > 시공 분야와 가격 안내:
+  > 보여 줄 시공 사례:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 시공 사례를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to receive inquiries or
-  edit the homepage in the admin all mean the whole `open-site` skill: connect both, copy
-  this sample with `pnpm seed:site`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-site` skill: check what was given,
+  ask for the blanks once, fit the homepage to the business, connect both resources, copy it
+  with `pnpm seed:site`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to receive inquiries or edit the homepage in
+  the admin mean the same skill from its connect step, with the sample as it is.
 - Never add a second mock path, and never add a message or email service for new inquiries
   unless the user asks for one.
 
