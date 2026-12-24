@@ -2,16 +2,57 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 업종의 색. 다른 업종으로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
+:root {
+  --brand: #ffcf00;
+  --brand-foreground: #111110;
+  --brand-strong: #ffe04c;
+  --brand-ink: #3c3000;
+  --brand-surface: #fff3ba;
+  --radius-scale: 0.35;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 간판 바탕, 간판 글씨, 덜 중요한 글씨 */
+  --sign: #111110;
+  --sign-foreground: #faf9f6;
+  --sign-muted: #bfbfba;
+  /* 밝은 바탕에서는 노란 초점 테두리가 보이지 않는다. */
+  --ring: #111110;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-sign: var(--sign);
+  --color-sign-foreground: var(--sign-foreground);
+  --color-sign-muted: var(--sign-muted);
+}
+
+/* 간판 글씨. 화면 폭을 따라 커진다. */
+@utility sign-hero {
+  font-size: clamp(52px, 8vw, 150px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+@utility sign-title {
+  font-size: clamp(34px, 4.2vw, 88px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.046em;
+}
+@utility sign-heading {
+  font-size: clamp(22px, 2.05vw, 40px);
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+@utility sign-body {
+  font-size: clamp(17px, 1.32vw, 26px);
+  font-weight: 500;
+  line-height: 1.67;
+  letter-spacing: -0.03em;
+}
+@utility slanted {
+  transform: skew(-8deg);
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or

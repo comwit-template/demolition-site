@@ -1,0 +1,100 @@
+/* 한 장 안에서 전과 후가 비스듬한 노란 선으로 갈린다. --cut 이 위쪽 경계다. */
+@property --cut {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 56%;
+}
+.photo {
+  --cut: 56%;
+  --lean: 14%;
+  --rule: 0.9%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--sign);
+}
+.photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  user-select: none;
+}
+.before,
+.rule {
+  position: absolute;
+  inset: 0;
+}
+.rule {
+  background: var(--brand);
+  clip-path: polygon(
+    0 0,
+    calc(var(--cut) + var(--rule)) 0,
+    calc(var(--cut) - var(--lean) + var(--rule)) 100%,
+    0 100%
+  );
+}
+.before {
+  clip-path: polygon(0 0, var(--cut) 0, calc(var(--cut) - var(--lean)) 100%, 0 100%);
+}
+.photo span {
+  position: absolute;
+  bottom: 0;
+  background: var(--sign);
+  color: var(--sign-foreground);
+  font-size: clamp(14px, 1.05vw, 20px);
+  font-weight: 800;
+  padding: 0.35em 0.8em;
+}
+.photo .tagBefore {
+  left: 0;
+}
+.photo .tagAfter {
+  right: 0;
+  background: var(--brand);
+  color: var(--sign);
+}
+
+/* 목록: 가리키면 후 사진이 더 드러난다. */
+.reveal {
+  transition: --cut 0.5s cubic-bezier(0.18, 0.83, 0.2, 1);
+}
+@media (hover: hover) {
+  a:hover .reveal {
+    --cut: 24%;
+  }
+}
+
+/* 상세: 손잡이를 끌어 비교한다. */
+.compare {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+}
+.compare:focus-visible .handle {
+  outline: 3px solid var(--sign-foreground);
+  outline-offset: 3px;
+}
+.handle {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--cut) - var(--lean) / 2);
+  display: grid;
+  width: clamp(48px, 4.4vw, 76px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--sign);
+  transform: translate(-50%, -50%);
+}
+.handle svg {
+  width: 52%;
+  height: 52%;
+}
+@media (max-width: 800px) {
+  .photo {
+    --rule: 1.3%;
+  }
+}
