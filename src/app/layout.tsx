@@ -27,6 +27,19 @@ const schibsted = localFont({
   declarations: [{ prop: "unicode-range", value: "U+20-2B, U+2D, U+2F-39, U+40-7E, U+2013" }],
 });
 
+// 로고에만 쓴다. 한글만 담겨 있어 영문 이름은 Schibsted Grotesk 로 나온다.
+const logo = localFont({
+  src: "./fonts/GothicA1-ExtraBold.woff2",
+  display: "swap",
+  weight: "800",
+  variable: "--font-logo",
+  // 글자가 줄 위쪽으로 치우쳐 있어 가운데로 내린다.
+  declarations: [
+    { prop: "ascent-override", value: "88%" },
+    { prop: "descent-override", value: "12%" },
+  ],
+});
+
 // Set maximum execution time for server actions and routes (5 minutes)
 export const maxDuration = 300;
 
@@ -41,7 +54,7 @@ export const metadata: Metadata = rootMetadata(config.SITE_URL);
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={siteConfig.lang} className={`${pretendard.variable} ${schibsted.variable}`}>
+    <html lang={siteConfig.lang} className={`${pretendard.variable} ${schibsted.variable} ${logo.variable}`}>
       <body className="antialiased">
         <JsonLd data={websiteJsonLd()} />
         <RootLayout>

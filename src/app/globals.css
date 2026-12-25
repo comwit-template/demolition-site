@@ -78,7 +78,14 @@
   line-height: 1.55;
   letter-spacing: -0.008em;
 }
-/* 로고, 금액, 평수, 기간. 한글은 뒤의 글꼴이 맡고, 숫자가 바뀌어도 폭이 흔들리지 않는다. */
+/* 로고. 네모지고 획 사이가 넓어 작은 크기에서도 받침이 뭉치지 않는다. */
+@utility wordmark {
+  font-family: var(--font-logo), var(--font-schibsted), var(--font-pretendard), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  word-spacing: 0.14em;
+}
+/* 금액, 평수, 기간. 한글은 뒤의 글꼴이 맡고, 숫자가 바뀌어도 폭이 흔들리지 않는다. */
 @utility figures {
   font-family: var(--font-schibsted), var(--font-pretendard), sans-serif;
   font-variant-numeric: tabular-nums;

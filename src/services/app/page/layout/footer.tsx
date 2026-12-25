@@ -27,7 +27,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-cement px-(--gutter) py-10 pc:py-12">
       <div className="flex flex-col gap-6 pc:flex-row pc:items-center pc:justify-between">
-        <Brand className="text-[19px]" />
+        <Brand className="text-[20px] pc:text-[21px]" />
         <nav aria-label="바닥 메뉴" className="flex flex-wrap gap-x-6">
           {links.map(([href, label]) => (
             <Link key={href} href={href} className="flex min-h-11 items-center text-[15px] font-[550] hover:underline">

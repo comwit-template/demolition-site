@@ -4,7 +4,7 @@
  * 화면에 나오는 이름은 모두 여기의 `name` 을 읽는다. 이름을 바꿀 때는 이 파일을 고친 뒤
  * `docs/brand/` 의 두 파일로 아이콘과 공유 이미지를 다시 만든다. 연결한 뒤에는 머리와 바닥의 이름을 관리자에서도 고친다.
  */
-const name = "BARE WALL";
+const name = "한방철거";
 
 export const siteConfig = {
   /** Site/service name used by the title template, siteName, and JSON-LD. */

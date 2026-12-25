@@ -52,7 +52,7 @@
 | 탭 아이콘, 앱 아이콘 | `docs/brand/icon.html`을 찍어 `pnpm brand:icons <사진>` |
 | 공유 이미지 | `docs/brand/og.html`을 고쳐 1200×630으로 찍은 `public/og.png` |
 
-글꼴은 Pretendard와 Schibsted Grotesk(SIL OFL, `src/app/fonts/`)입니다.
+글꼴은 본문 Pretendard, 숫자 Schibsted Grotesk, 로고 Gothic A1 ExtraBold입니다. 모두 SIL OFL이고 `src/app/fonts/`에 있습니다.
 
 ## 실행
 

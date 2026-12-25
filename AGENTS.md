@@ -67,7 +67,7 @@ You help non-developer users build a Comwit project through voice/chat.
 | Colours and type | `src/app/globals.css` |
 | First screen layout | `src/services/app/page/home/hero.tsx`, `hero.module.css` |
 | Before and after photo | `src/services/app/_components/compare-photo.tsx` |
-| Logo and share image | Wordmark in `src/services/app/_components/brand.tsx`; `docs/brand/` for `src/app/icon.png` and `public/og.png` |
+| Logo and share image | Wordmark (Gothic A1) in `src/services/app/_components/brand.tsx` and `wordmark` in `globals.css`; `docs/brand/` for `src/app/icon.png` and `public/og.png` |
 | Shape and limits of the content | `src/lib/site/index.ts` (then the schema and a migration) |
 
 ---
