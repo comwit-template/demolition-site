@@ -1,214 +1,159 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/lib/components/ui/button'
-import { Checkbox } from '@/lib/components/ui/checkbox'
-import { Input } from '@/lib/components/ui/input'
-import { TextField } from '@/lib/components/ui/text-field'
-import { formatPhone, inquirySchema, siteCopy } from '@/lib/site'
+import { siteCopy } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { signButton } from '@/services/app/_components'
+import { actionButton, SimilarResult, useSimilar } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
-import { Choices, choice } from './choices'
-import { FieldGroup } from './field-group'
-import { PhotoPicker, type PickedPhoto } from './photo-picker'
+import { draftFrom, errorsAt, parseDraft, STEP_FIELDS, type Draft, type Errors } from './draft'
+import type { PickedPhoto } from './photo-picker'
+import { QuoteSheet } from './quote-sheet'
+import { StepContact } from './step-contact'
+import { StepPhotos } from './step-photos'
+import { StepSpace } from './step-space'
+import { Steps } from './steps'
 
-const { form, consent, work } = siteCopy
-/** 화면에 나오는 순서. 잘못 적은 첫 칸으로 옮겨 줄 때 쓴다. */
-const ORDER = ['area', 'space', 'size', 'timing', 'phone', 'agreed'] as const
-type Field = (typeof ORDER)[number]
+const { form, similar } = siteCopy
+const LAST = form.steps.length - 1
 
-const inputLook = 'h-14 rounded-[3px] border-[1.5px] border-sign/45 bg-white px-4 text-[18px]'
-/** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
-const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-extrabold [&_p]:text-[15px] [&_p]:font-semibold'
-
-export function ContactForm() {
-  const wanted = useSearchParams().get('space')
-  const [area, setArea] = useState('')
-  const [space, setSpace] = useState<string>(
-    form.space.options.find((option) => option === wanted) ?? '',
-  )
-  const [size, setSize] = useState('')
-  const [sizeUnknown, setSizeUnknown] = useState(false)
-  const [timing, setTiming] = useState('')
-  const [phone, setPhone] = useState('')
-  const [agreed, setAgreed] = useState(false)
+/** 세 단계 문의. 단계는 주소에 남아서 뒤로 가기로도 돌아가고, 적은 내용은 그대로다. */
+export function ContactForm({ blank }: { blank: boolean }) {
+  const params = useSearchParams()
+  const [draft, setDraft] = useState<Draft>(() => draftFrom(new URLSearchParams(blank ? '' : params)))
   const [photos, setPhotos] = useState<PickedPhoto[]>([])
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [errors, setErrors] = useState<Errors>({})
+  /** 여기까지는 채웠다. 주소만 고쳐서 앞 단계를 건너뛸 수 없다. */
+  const [reached, setReached] = useState(0)
   const inquiry = useInquiry((state) => ({
     isSending: state.isSending,
     error: state.error,
     actions: state.actions,
   }))
-  const clear = (name: Field) => setErrors((current) => ({ ...current, [name]: undefined }))
+  const step = Math.min(Math.max((Number(params.get('step')) || 1) - 1, 0), reached)
+  const found = useSimilar({
+    space: draft.space ?? '',
+    size: draft.sizeUnknown ? null : draft.size,
+    scope: draft.scope ?? 'all',
+  })
+  const parsed = parseDraft({ ...draft, area: '서울', phone: '0100000000', agreed: true })
+
+  const heading = useRef<HTMLHeadingElement>(null)
+  const shown = useRef(step)
+  useEffect(() => {
+    if (shown.current === step) return
+    shown.current = step
+    heading.current?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [step])
+
+  function change(next: Partial<Draft>) {
+    setDraft((current) => ({ ...current, ...next }))
+    setErrors((current) => {
+      const rest = { ...current }
+      for (const key of Object.keys(next)) delete rest[key as keyof Errors]
+      if ('sizeUnknown' in next) delete rest.size
+      if ('dateUnknown' in next) delete rest.wantedDate
+      return rest
+    })
+  }
+  function open(to: number) {
+    const query = new URLSearchParams(params)
+    query.set('step', String(to + 1))
+    window.history.pushState(null, '', `?${query}`)
+  }
+  function showErrors(next: Errors) {
+    // 오류 글까지 그린 다음에 그 칸으로 옮긴다.
+    flushSync(() => setErrors(next))
+    const first = STEP_FIELDS[step].find((name) => next[name])
+    const target = document.getElementById(`field-${first}`)
+    target?.scrollIntoView({ block: 'center' })
+    target?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true })
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const parsed = inquirySchema.safeParse({
-      area,
-      space,
-      size: sizeUnknown ? null : size ? Number(size) : undefined,
-      timing,
-      phone,
-      agreed,
-    })
-    if (parsed.success) {
-      setErrors({})
+    const next = errorsAt(draft, step)
+    if (Object.keys(next).length) return showErrors(next)
+    setErrors({})
+    if (step < LAST) {
+      setReached(Math.max(reached, step + 1))
+      return open(step + 1)
+    }
+    const complete = parseDraft(draft)
+    if (complete.success)
       await inquiry.actions.send(
-        parsed.data,
+        complete.data,
         photos.map((photo) => photo.file),
       )
-      return
-    }
-    const next: typeof errors = {}
-    for (const issue of parsed.error.issues) next[issue.path[0] as Field] ??= issue.message
-    setErrors(next)
-    const first = ORDER.find((name) => next[name])
-    const target = document.getElementById(`field-${first}`)
-    target?.scrollIntoView({ block: 'center' })
-    target?.querySelector<HTMLElement>('input, button')?.focus({ preventScroll: true })
   }
 
+  const stepProps = { draft, errors, onChange: change }
   return (
-    <form noValidate onSubmit={submit} className="grid max-w-[820px] gap-10">
-      <div id="field-area">
-        <TextField label={form.area.label} error={errors.area} className={field}>
-          <Input
-            className={inputLook}
-            value={area}
-            placeholder={form.area.placeholder}
-            autoComplete="address-level2"
-            onChange={(event) => {
-              setArea(event.target.value)
-              clear('area')
-            }}
-          />
-        </TextField>
-      </div>
-
-      <FieldGroup name="space" label={form.space.label} error={errors.space}>
-        <Choices
-          options={form.space.options}
-          value={space}
-          onChange={(value) => {
-            setSpace(value)
-            clear('space')
-          }}
-        />
-      </FieldGroup>
-
-      <FieldGroup name="size" label={form.size.label} error={errors.size}>
-        <div className="flex gap-2">
-          <Input
-            aria-label={form.size.label}
-            aria-invalid={errors.size ? true : undefined}
-            className={cn(inputLook, 'w-[150px]')}
-            value={sizeUnknown ? '' : size}
-            inputMode="numeric"
-            placeholder={work.sizeUnit}
-            onChange={(event) => {
-              setSize(event.target.value.replace(/\D/g, '').slice(0, 4))
-              setSizeUnknown(false)
-              clear('size')
-            }}
-          />
-          <Button
-            variant="plain"
-            size="none"
-            aria-pressed={sizeUnknown}
-            className={choice}
-            onClick={() => {
-              setSizeUnknown(!sizeUnknown)
-              clear('size')
-            }}
-          >
-            {form.size.unknown}
-          </Button>
-        </div>
-      </FieldGroup>
-
-      <FieldGroup name="timing" label={form.timing.label} error={errors.timing}>
-        <Choices
-          options={form.timing.options}
-          value={timing}
-          onChange={(value) => {
-            setTiming(value)
-            clear('timing')
-          }}
-        />
-      </FieldGroup>
-
-      <FieldGroup name="photos" label={form.photos.label} hint={form.photos.hint}>
-        <PhotoPicker photos={photos} onChange={setPhotos} />
-      </FieldGroup>
-
-      <div id="field-phone">
-        <TextField label={form.phone.label} error={errors.phone} className={field}>
-          <Input
-            type="tel"
-            className={inputLook}
-            value={phone}
-            placeholder={form.phone.placeholder}
-            autoComplete="tel"
-            onChange={(event) => {
-              setPhone(formatPhone(event.target.value))
-              clear('phone')
-            }}
-          />
-        </TextField>
-      </div>
-
-      <div id="field-agreed" className="border-t-[3px] border-sign pt-5">
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-extrabold">
-          <Checkbox
-            checked={agreed}
-            onCheckedChange={(value) => {
-              setAgreed(value)
-              clear('agreed')
-            }}
-            className="size-6 border-sign/60 bg-white"
-          />
-          {consent.label}
-        </label>
-        {errors.agreed ? (
-          <p role="alert" className="mt-1 text-[15px] font-semibold text-destructive-strong">
-            {errors.agreed}
-          </p>
+    <div className="grid gap-8 pc:grid-cols-[minmax(0,1fr)_380px] pc:items-start pc:gap-16">
+      <form noValidate onSubmit={submit} className="min-w-0">
+        <Steps current={step} reached={reached} onOpen={open} />
+        {step < LAST ? (
+          <div className="mt-6 bg-cement p-5 pc:hidden">
+            <SimilarResult found={found} className="[&_[data-part=from]]:hidden" />
+          </div>
         ) : null}
-        <dl className="mt-3 grid gap-1 text-[15px] leading-relaxed text-[#4c4c47]">
-          {consent.rows.map(([label, value]) => (
-            <div key={label} className="flex gap-3">
-              <dt className="w-[5.6em] shrink-0 font-bold">{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-2 text-[15px] text-[#4c4c47]">{consent.note}</p>
-      </div>
-
-      <div>
+        <h2 ref={heading} tabIndex={-1} className="heading-section mt-8 outline-none pc:mt-10">
+          {form.steps[step]}
+        </h2>
+        <div className="mt-7 grid gap-9">
+          {step === 0 ? <StepSpace {...stepProps} /> : null}
+          {step === 1 ? <StepPhotos {...stepProps} photos={photos} onPhotos={setPhotos} /> : null}
+          {step === LAST ? <StepContact {...stepProps} /> : null}
+        </div>
+        {step === LAST && parsed.success ? (
+          <div className="mt-9 pc:hidden">
+            <QuoteSheet title="고른 내용" input={parsed.data} photoCount={photos.length} />
+          </div>
+        ) : null}
         {inquiry.error ? (
-          <p role="alert" className="mb-3 text-[16px] font-bold text-destructive-strong">
+          <p role="alert" className="mt-6 text-[16px] font-[600] text-destructive-strong">
             {inquiry.error}
           </p>
         ) : null}
-        {sampleSite ? (
-          <p className="mb-3 text-[16px] font-semibold">
-            견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
-          </p>
+        <div className="mt-10 flex gap-2.5">
+          {step > 0 ? (
+            <Button
+              variant="plain"
+              size="none"
+              className={cn(actionButton({ tone: 'line' }), 'px-5')}
+              onClick={() => open(step - 1)}
+            >
+              이전
+            </Button>
+          ) : null}
+          <Button
+            type="submit"
+            variant="plain"
+            size="none"
+            disabled={inquiry.isSending}
+            className={cn(actionButton(), 'flex-1 min-[600px]:max-w-[320px]')}
+          >
+            {step < LAST ? '다음' : inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
+          </Button>
+        </div>
+        {sampleSite && step === LAST ? (
+          <p className="copy-small mt-3 text-muted-foreground">지금은 이 브라우저에만 저장돼요.</p>
         ) : null}
-        <Button
-          type="submit"
-          variant="plain"
-          size="none"
-          disabled={inquiry.isSending}
-          className={cn(signButton({ tone: 'sign' }), 'h-16 w-full text-[20px]')}
-        >
-          {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
-        </Button>
-      </div>
-    </form>
+      </form>
+      <aside className="max-pc:hidden pc:sticky pc:top-[calc(var(--bar)+24px)]">
+        {step === LAST && parsed.success ? (
+          <QuoteSheet title="고른 내용" input={parsed.data} photoCount={photos.length} />
+        ) : (
+          <div className="bg-cement p-6">
+            <h2 className="heading-item mb-3 border-b border-border-strong/70 pb-3">{similar.title}</h2>
+            <SimilarResult found={found} />
+          </div>
+        )}
+      </aside>
+    </div>
   )
 }

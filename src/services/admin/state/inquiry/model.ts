@@ -12,7 +12,7 @@ export const inquiry = model<InquiryState>({
       page: 1,
       limit: LIMIT,
       totalPages: 0,
-      counts: { new: 0, talking: 0, done: 0 },
+      counts: { new: 0, talking: 0, visit: 0, quoted: 0, won: 0, done: 0 },
     },
     queryFn: ({ status, page }) => api.findAll({ status }, { page, limit: LIMIT }),
     placeholderData: keepPreviousData,

@@ -1,0 +1,78 @@
+'use client'
+
+import { Input } from '@/lib/components/ui/input'
+import { Switch } from '@/lib/components/ui/switch'
+import { Textarea } from '@/lib/components/ui/textarea'
+import { TextField } from '@/lib/components/ui/text-field'
+import { siteCopy, type SiteContent } from '@/lib/site'
+import { AdminSection, ItemList } from '@/services/admin/_components'
+
+type Price = SiteContent['price']
+
+export function PriceSection({
+  price,
+  onChange,
+}: {
+  price: Price
+  onChange(change: Partial<Price>): void
+}) {
+  return (
+    <AdminSection title={siteCopy.nav.price}>
+      <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
+        <span>
+          비슷한 현장 금액 보이기
+          <span className="mt-0.5 block font-normal text-muted-foreground">
+            금액을 적은 공개 사례가 두 곳 이상 비슷할 때만 나와요.
+          </span>
+        </span>
+        <Switch
+          checked={price.showSimilar}
+          onCheckedChange={(showSimilar) => onChange({ showSimilar })}
+        />
+      </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {(
+          [
+            ['included', '견적에 들어가는 것'],
+            ['excluded', '따로 정하는 것'],
+          ] as const
+        ).map(([key, label]) => (
+          <TextField key={key} label={label} helperText="한 줄에 하나씩, 8개까지 적어 주세요.">
+            <Textarea
+              className="min-h-32"
+              value={price[key].join('\n')}
+              onChange={(event) => onChange({ [key]: event.target.value.split('\n') })}
+            />
+          </TextField>
+        ))}
+      </div>
+      <h3 className="pt-2 text-title-sm">값을 바꾸는 것</h3>
+      <ItemList
+        name="항목"
+        items={price.factors}
+        max={8}
+        blank={() => ({ title: '', body: '' })}
+        onChange={(factors) => onChange({ factors })}
+      >
+        {(factor, replace) => (
+          <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
+            <TextField label="이름" required>
+              <Input
+                value={factor.title}
+                maxLength={20}
+                onChange={(event) => replace({ title: event.target.value })}
+              />
+            </TextField>
+            <TextField label="설명" required>
+              <Input
+                value={factor.body}
+                maxLength={120}
+                onChange={(event) => replace({ body: event.target.value })}
+              />
+            </TextField>
+          </div>
+        )}
+      </ItemList>
+    </AdminSection>
+  )
+}

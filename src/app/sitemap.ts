@@ -7,9 +7,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection()
   const base = config.SITE_URL
   if (!base) return []
-  const paths = ['/', '/services', '/works', '/contact']
+  const paths = ['/', '/works', '/services', '/price', '/process', '/about', '/contact']
   for (let page = 1; ; page++) {
-    const works = await workApi.findAll({ page, limit: 24 })
+    const works = await workApi.findAll({ space: null, band: null }, { page, limit: 24 })
     paths.push(...works.items.map((work) => `/works/${work.id}`))
     if (page >= works.totalPages) break
   }

@@ -1,4 +1,4 @@
-import type { WorkView } from '@/lib/site'
+import { siteCopy, toBrief, type WorkFilter, type WorkView } from '@/lib/site'
 import type { InquiryAPI } from '@/services/app/api/inquiry'
 import type { SiteAPI } from '@/services/app/api/site'
 import type { WorkAPI } from '@/services/app/api/work'
@@ -11,15 +11,25 @@ export const sampleSiteApi: SiteAPI = {
   find: async () => structuredClone(content),
 }
 
+const matches = ({ space, band }: WorkFilter) => (work: WorkView) =>
+  (!space || work.space === space) &&
+  (!band || (work.size >= siteCopy.sizeBands[band].min && work.size <= siteCopy.sizeBands[band].max))
+
 export const sampleWork: WorkAPI = {
   find: async (id) => structuredClone(sampleData.works.find((work) => work.id === id) ?? null),
-  findAll: async ({ page, limit }) => ({
-    items: structuredClone(sampleData.works.slice((page - 1) * limit, page * limit)),
-    total: works.length,
-    page,
-    limit,
-    totalPages: Math.ceil(works.length / limit),
-  }),
+  findAll: async (filter, { page, limit }) => {
+    const found = sampleData.works.filter(matches(filter))
+    return {
+      items: structuredClone(found.slice((page - 1) * limit, page * limit)),
+      total: found.length,
+      page,
+      limit,
+      totalPages: Math.ceil(found.length / limit),
+    }
+  },
+  findFeatured: async () =>
+    structuredClone(sampleData.works.find((work) => work.featured) ?? sampleData.works[0] ?? null),
+  findBriefs: async () => structuredClone(sampleData.works.map(toBrief)),
 }
 
 /** 견본 문의는 이 브라우저에만 남기고 아무 데도 보내지 않는다. 사진은 올리지 않는다. */

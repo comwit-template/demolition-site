@@ -3,25 +3,28 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { MenuIcon, PhoneIcon, XIcon } from '@comwit/ui/icons'
+import { MenuIcon, XIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy } from '@/lib/site'
-import { Brand, useContent } from '@/services/app/_components'
-import styles from '@/services/app/_components/site.module.css'
+import { cn } from '@/lib/utils'
+import { actionButton, Brand, useContent } from '@/services/app/_components'
 
 const links = [
-  ['/services', siteCopy.nav.services],
   ['/works', siteCopy.nav.works],
-  ['/contact', siteCopy.nav.contact],
+  ['/services', siteCopy.nav.services],
+  ['/price', siteCopy.nav.price],
+  ['/process', siteCopy.nav.process],
+  ['/about', siteCopy.nav.about],
 ] as const
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const { company } = useContent()
+  const current = (href: string) => (pathname.startsWith(href) ? 'page' : undefined)
   return (
     <header
-      className={styles.header}
+      className="sticky top-0 z-[calc(var(--z-appbar)+1)] flex h-(--bar) items-center justify-between gap-6 border-b border-border bg-white px-(--gutter)"
       onKeyDown={(event) => {
         if (event.key === 'Escape') setOpen(false)
       }}
@@ -33,10 +36,36 @@ export function Header() {
       }}
     >
       <Brand />
+      <nav aria-label="주요 메뉴" className="hidden h-full items-center gap-[clamp(20px,2.4vw,36px)] pc:flex">
+        {links.map(([href, label]) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={current(href)}
+            className="flex h-full items-center border-y-2 border-transparent text-[16px] font-[550] tracking-[-0.02em] hover:border-b-border-strong aria-[current=page]:border-b-foreground"
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div className="hidden items-center gap-5 pc:flex">
+        <a
+          href={`tel:${company.phone}`}
+          className="figures hidden min-h-11 items-center text-[15px] font-[600] hover:underline min-[1120px]:flex"
+        >
+          {company.phone}
+        </a>
+        {/* 문의 화면에는 단계를 넘기는 단추가 있어 같은 색 단추를 겹쳐 두지 않는다. */}
+        {pathname.startsWith('/contact') ? null : (
+          <Link href="/contact" className={cn(actionButton(), 'h-11 px-5 text-[15px]')}>
+            {siteCopy.quote}
+          </Link>
+        )}
+      </div>
       <Button
         variant="plain"
         size="none"
-        className={styles.menu}
+        className="-mr-2.5 size-11 pc:hidden [&_svg]:size-6"
         aria-expanded={open}
         aria-controls="navigation"
         aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
@@ -44,20 +73,23 @@ export function Header() {
       >
         {open ? <XIcon /> : <MenuIcon />}
       </Button>
-      <nav id="navigation" className={styles.nav} data-open={open} aria-label="주요 메뉴">
-        {links.map(([href, label]) => (
+      <nav
+        id="navigation"
+        aria-label="휴대폰 메뉴"
+        hidden={!open}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--bar)-var(--dock))] overflow-y-auto border-b border-border bg-white px-(--gutter) pb-3 pc:hidden"
+      >
+        {[...links, ['/contact', siteCopy.nav.contact] as const].map(([href, label]) => (
           <Link
             key={href}
             href={href}
-            aria-current={pathname.startsWith(href) ? 'page' : undefined}
+            aria-current={current(href)}
+            className="flex h-[52px] items-center border-t border-border text-[17px] font-[600] first:border-t-0 aria-[current=page]:text-primary"
           >
             {label}
           </Link>
         ))}
       </nav>
-      <a href={`tel:${company.phone}`} className={styles.hotline}>
-        <PhoneIcon /> {company.phone}
-      </a>
     </header>
   )
 }

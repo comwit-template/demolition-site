@@ -1,0 +1,49 @@
+/* 모든 고객 화면이 함께 쓰는 틀: 넓이, 여백, 머리와 아래 막대의 높이. */
+.site {
+  --gutter: max(20px, (100vw - 1320px) / 2);
+  --bar: 56px;
+  --dock: calc(60px + env(safe-area-inset-bottom));
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  word-break: keep-all;
+}
+/* 아래 막대에 마지막 줄이 가리지 않게 바닥 정보를 그만큼 늘린다. */
+.site[data-dock='true'] footer {
+  padding-bottom: calc(var(--dock) + 32px);
+}
+.site main {
+  flex: 1;
+}
+.site [id] {
+  scroll-margin-top: calc(var(--bar) + 20px);
+}
+@media (min-width: 600px) {
+  .site {
+    --gutter: max(32px, (100vw - 1320px) / 2);
+  }
+}
+@media (min-width: 62.5rem) {
+  .site {
+    --gutter: max(32px, (100vw - 1320px) / 2);
+    --bar: 72px;
+  }
+  .site[data-dock='true'] footer {
+    padding-bottom: 48px;
+  }
+}
+@media (min-width: 75rem) {
+  .site {
+    --gutter: max(60px, (100vw - 1320px) / 2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,6 +1,7 @@
 'use client'
 
-import { PhoneIcon } from '@comwit/ui/icons'
+import { useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { siteCopy } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
@@ -8,30 +9,44 @@ import { ContactForm } from './contact-form'
 import { ContactSent } from './contact-sent'
 
 export default function ContactPage() {
-  const { company, contact } = useContent()
+  const { company } = useContent()
+  const params = useSearchParams()
+  const router = useRouter()
   const inquiry = useInquiry((state) => ({ sent: state.sent, actions: state.actions }))
+  // 다른 사례나 조건에서 다시 들어오면 새로 적는다. 단계만 바뀔 때는 그대로 둔다.
+  const from = ['space', 'size', 'scope', 'work'].map((key) => params.get(key) ?? '').join('|')
+  /** 이 조건으로는 이미 보냈다. 다음 문의는 빈칸에서 시작한다. */
+  const [used, setUsed] = useState<string | null>(null)
+  const blank = from === '|||' || from === used
   return (
-    <div className="grid min-[1000px]:grid-cols-[1fr_1.25fr]">
-      <header className="px-(--gutter) pt-[max(36px,5vw)] pb-[max(40px,5vw)] min-[1000px]:sticky min-[1000px]:top-(--bar) min-[1000px]:self-start min-[1000px]:pr-[4vw]">
-        <h1 className="slanted sign-hero origin-bottom-left min-[1000px]:text-[clamp(52px,6.4vw,128px)]!">
-          {siteCopy.nav.contact}
-        </h1>
-        <p className="sign-body mt-[1.2em] text-sign-muted">{contact.body}</p>
-        <a
-          href={`tel:${company.phone}`}
-          className="mt-[0.4em] inline-flex items-center gap-[0.35em] text-[clamp(30px,3.1vw,60px)] font-[870] tracking-[-0.04em] text-primary hover:text-sign-foreground [&_svg]:size-[0.85em] [&_svg]:fill-current"
-        >
-          <PhoneIcon />
-          {company.phone}
-        </a>
+    <div className="px-(--gutter) pt-7 pb-20 pc:pt-14 pc:pb-28">
+      <header className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pc:mb-10">
+        <h1 className="heading-page">{siteCopy.nav.contact}</h1>
+        <p className="figures copy flex flex-wrap items-center gap-x-4 text-soft-foreground">
+          <a href={`tel:${company.phone}`} className="inline-flex min-h-11 items-center font-[600] hover:underline">
+            {company.phone}
+          </a>
+          <a
+            href={`sms:${company.sms || company.phone}`}
+            className="inline-flex min-h-11 items-center font-[600] hover:underline pc:hidden"
+          >
+            문자로 사진 보내기
+          </a>
+          {company.hours ? <span className="text-muted-foreground">{company.hours}</span> : null}
+        </p>
       </header>
-      <div className="bg-sign-foreground px-(--gutter) py-[max(40px,5vw)] text-sign min-[1000px]:pl-[4.6vw]">
-        {inquiry.sent ? (
-          <ContactSent sent={inquiry.sent} onReset={inquiry.actions.reset} />
-        ) : (
-          <ContactForm />
-        )}
-      </div>
+      {inquiry.sent ? (
+        <ContactSent
+          sent={inquiry.sent}
+          onReset={() => {
+            setUsed(from)
+            inquiry.actions.reset()
+            router.replace('/contact')
+          }}
+        />
+      ) : (
+        <ContactForm key={blank ? 'blank' : from} blank={blank} />
+      )}
     </div>
   )
 }

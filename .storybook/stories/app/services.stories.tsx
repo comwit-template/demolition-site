@@ -3,7 +3,7 @@ import Page from '../../../src/services/app/page/services'
 
 const meta = {
   id: 'app-services',
-  title: '사용자/시공 분야',
+  title: '사용자/철거 분야',
   component: Page,
   parameters: { nextjs: { navigation: { pathname: '/services' } } },
 } satisfies Meta<typeof Page>

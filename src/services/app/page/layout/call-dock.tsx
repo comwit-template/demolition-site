@@ -1,23 +1,25 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { PhoneIcon } from '@comwit/ui/icons'
 import { siteCopy } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
-import styles from '@/services/app/_components/site.module.css'
 
-/** 모바일에서 언제나 누를 수 있는 전화 단추. */
+const cell = 'flex h-[60px] items-center justify-center text-[15px] font-[600] tracking-[-0.02em]'
+
+/** 휴대폰 아래에 늘 있는 세 칸. */
 export function CallDock() {
-  const pathname = usePathname()
   const { company } = useContent()
   return (
-    <div className={styles.dock}>
-      <a href={`tel:${company.phone}`} aria-label={`${company.phone}로 전화하기`}>
-        <PhoneIcon />
-        {company.phone}
+    <div className="fixed inset-x-0 bottom-0 z-(--z-appbar) grid h-(--dock) grid-cols-[1fr_1.25fr_1.6fr] border-t border-border bg-white pc:hidden">
+      <a href={`tel:${company.phone}`} className={cell}>
+        전화
       </a>
-      {pathname === '/contact' ? null : <Link href="/contact">{siteCopy.nav.contact}</Link>}
+      <a href={`sms:${company.sms || company.phone}`} className={`${cell} border-l border-border`}>
+        문자로 사진
+      </a>
+      <Link href="/contact" className={`${cell} bg-primary text-[16px] font-[650] text-primary-foreground`}>
+        {siteCopy.quoteShort}
+      </Link>
     </div>
   )
 }

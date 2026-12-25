@@ -1,5 +1,5 @@
 import type { Query } from '@comwit/state'
-import type { InquiryStatus } from '@/lib/site'
+import type { InquiryNote, InquiryStatus } from '@/lib/site'
 import type { InquiryItem, InquiryList } from '@/services/admin/api/inquiry'
 
 export type { InquiryItem } from '@/services/admin/api/inquiry'
@@ -18,5 +18,6 @@ export type InquiryActions = {
   setPage(page: number): void
   open(inquiry: InquiryItem | null): void
   setStatus(id: string, status: InquiryStatus): Promise<void>
+  saveNote(id: string, note: InquiryNote): Promise<void>
   remove(id: string): Promise<void>
 }

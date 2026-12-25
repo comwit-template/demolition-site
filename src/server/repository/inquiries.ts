@@ -1,7 +1,7 @@
 import 'server-only'
 import { and, count, desc, eq, gte } from 'drizzle-orm'
 import type { ImageAsset } from '@/lib/image'
-import type { InquiryInput, InquiryStatus } from '@/lib/site'
+import type { InquiryInput, InquiryNote, InquiryStatus } from '@/lib/site'
 import { getDb } from '@/server/db'
 import { inquiries } from '@/server/db/schema'
 import { uuid } from './id'
@@ -43,6 +43,9 @@ async function countByStatus(): Promise<Record<InquiryStatus, number>> {
   return {
     new: 0,
     talking: 0,
+    visit: 0,
+    quoted: 0,
+    won: 0,
     done: 0,
     ...Object.fromEntries(rows.map(({ status, total }) => [status, total])),
   }
@@ -66,6 +69,7 @@ async function create({ agreed: _agreed, ...input }: InquiryInput): Promise<stri
   const id = uuid()
   await db.insert(inquiries).values({
     ...input,
+    timing: '',
     id,
     photos: [],
     status: 'new',
@@ -86,6 +90,12 @@ async function setStatus(id: string, status: InquiryStatus): Promise<void> {
   await db.update(inquiries).set({ status, updatedAt: new Date() }).where(eq(inquiries.id, id))
 }
 
+/** 방문 날짜와 내부 메모. 손님에게는 보이지 않는다. */
+async function setNote(id: string, note: InquiryNote): Promise<void> {
+  const db = await getDb()
+  await db.update(inquiries).set({ ...note, updatedAt: new Date() }).where(eq(inquiries.id, id))
+}
+
 /** 개인정보라서 표시만 숨기지 않고 행을 지운다. */
 async function remove(id: string): Promise<void> {
   const db = await getDb()
@@ -100,5 +110,6 @@ export const inquiryRepository = {
   create,
   setPhotos,
   setStatus,
+  setNote,
   remove,
 }

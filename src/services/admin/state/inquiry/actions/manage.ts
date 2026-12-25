@@ -1,7 +1,7 @@
 import { action, OnError } from '@comwit/state'
 import { toast } from '@/lib/components/ui/toast'
 import { popup } from '@/lib/popup'
-import type { InquiryStatus } from '@/lib/site'
+import type { InquiryNote, InquiryStatus } from '@/lib/site'
 import { inquiry as api } from '@/services/admin/api/inquiry'
 import { inquiry } from '../model'
 import type { InquiryActions, InquiryItem } from '../types'
@@ -35,6 +35,19 @@ export const manageActions = action<InquiryActions>(({ state }) => {
         await api.setStatus(id, status)
         if (this.model.opened?.id === id) this.model.opened = { ...this.model.opened, status }
         await this.reload()
+      } finally {
+        this.model.isSaving = false
+      }
+    }
+
+    @OnError(toastError)
+    async saveNote(id: string, note: InquiryNote) {
+      this.model.isSaving = true
+      try {
+        await api.saveNote(id, note)
+        if (this.model.opened?.id === id) this.model.opened = { ...this.model.opened, note }
+        await this.reload()
+        toast.success('메모를 저장했어요.')
       } finally {
         this.model.isSaving = false
       }

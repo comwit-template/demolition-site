@@ -1,17 +1,19 @@
 /**
- * Shared site SEO configuration (single source of truth).
+ * 이름, 탭 제목, 검색과 공유 소개의 원본.
  *
- * Changing these values updates global metadata, OG, Twitter, and JSON-LD.
- * Use buildMetadata({ ... }) for individual page overrides.
+ * 화면에 나오는 이름은 모두 여기의 `name` 을 읽는다. 이름을 바꿀 때는 이 파일을 고친 뒤
+ * `docs/brand/` 의 두 파일로 아이콘과 공유 이미지를 다시 만든다. 연결한 뒤에는 머리와 바닥의 이름을 관리자에서도 고친다.
  */
+const name = "BARE WALL";
+
 export const siteConfig = {
   /** Site/service name used by the title template, siteName, and JSON-LD. */
-  name: "한방철거",
+  name,
   /** Default title. */
-  title: "한방철거 | 상가철거 · 원상복구",
+  title: `${name} | 상가·사무실 철거와 원상복구`,
   /** Default description for search results and OG. */
   description:
-    "서울, 경기, 인천 상가 철거와 원상복구. 철거 전과 후를 사진으로 비교하고 방문 견적을 문의하세요.",
+    "서울, 경기, 인천의 상가와 사무실 철거, 원상복구. 비슷한 현장의 금액과 기간을 먼저 보고 사진으로 견적을 받아 보세요.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

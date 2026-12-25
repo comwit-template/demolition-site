@@ -2,56 +2,87 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* 업종의 색. 다른 업종으로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
+/* 업체의 색. 다른 업체로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
 :root {
-  --brand: #ffcf00;
-  --brand-foreground: #111110;
-  --brand-strong: #ffe04c;
-  --brand-ink: #3c3000;
-  --brand-surface: #fff3ba;
-  --radius-scale: 0.35;
+  /* 벽돌색: 견적 단추, 고른 칸, 비교 손잡이에만 쓴다. */
+  --brand: #a8412a;
+  --brand-foreground: #ffffff;
+  --brand-strong: #8b3320;
+  --brand-ink: #7a2c1b;
+  --brand-surface: #f6ebe7;
 
-  /* 간판 바탕, 간판 글씨, 덜 중요한 글씨 */
-  --sign: #111110;
-  --sign-foreground: #faf9f6;
-  --sign-muted: #bfbfba;
-  /* 밝은 바탕에서는 노란 초점 테두리가 보이지 않는다. */
-  --ring: #111110;
+  --ink: #17191b;
+  --ink-soft: #3b3f41;
+  --ink-muted: #5f6466;
+  --ink-subtle: #757a7c;
+  --line: #d3d5d2;
+  --line-strong: #b4b7b3;
+  --surface-subtle: #ecedeb;
+  --fill: #e4e5e2;
+  --ring: #a8412a;
+
+  /* 모서리는 2px로 맞춘다. */
+  --radius: 8px;
+  --card-radius: 8px;
+  --sheet-radius: 8px;
+  --radius-scale: 0.25;
+  --pill-radius: 2px;
+
+  /* 시멘트 회색 면 */
+  --cement: #ecedeb;
 }
 
 @theme inline {
-  --color-sign: var(--sign);
-  --color-sign-foreground: var(--sign-foreground);
-  --color-sign-muted: var(--sign-muted);
+  --color-cement: var(--cement);
+  /* 이 폭부터 사진과 고르는 칸이 나란히 선다. */
+  --breakpoint-pc: 62.5rem;
 }
 
-/* 간판 글씨. 화면 폭을 따라 커진다. */
-@utility sign-hero {
-  font-size: clamp(52px, 8vw, 150px);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
-}
-@utility sign-title {
-  font-size: clamp(34px, 4.2vw, 88px);
-  font-weight: 900;
-  line-height: 1.14;
-  letter-spacing: -0.046em;
-}
-@utility sign-heading {
-  font-size: clamp(22px, 2.05vw, 40px);
-  font-weight: 850;
+/* 안쪽 화면의 큰 제목 */
+@utility heading-page {
+  font-size: clamp(28px, 3.06vw, 44px);
+  font-weight: 650;
   line-height: 1.25;
-  letter-spacing: -0.04em;
-}
-@utility sign-body {
-  font-size: clamp(17px, 1.32vw, 26px);
-  font-weight: 500;
-  line-height: 1.67;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
-@utility slanted {
-  transform: skew(-8deg);
+/* 구간 제목 */
+@utility heading-section {
+  font-size: clamp(22px, 2.09vw, 30px);
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+/* 목록과 칸의 이름 */
+@utility heading-item {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+/* 본문 */
+@utility copy {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+  @variant pc {
+    font-size: 17px;
+  }
+}
+/* 덧붙이는 글 */
+@utility copy-small {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+}
+/* 로고, 금액, 평수, 기간. 한글은 뒤의 글꼴이 맡고, 숫자가 바뀌어도 폭이 흔들리지 않는다. */
+@utility figures {
+  font-family: var(--font-schibsted), var(--font-pretendard), sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 @layer base {

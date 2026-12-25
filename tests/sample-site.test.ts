@@ -9,6 +9,7 @@ import {
   workId,
   workSchema,
 } from '@/lib/site'
+import { siteConfig } from '@/lib/seo/site-config'
 import { SETUP_PROMPT } from '@/lib/setup-prompt'
 
 const { content, works } = sampleData
@@ -16,21 +17,32 @@ const { content, works } = sampleData
 it('견본은 관리자 입력 한도를 지키고 사진 파일이 모두 있다', () => {
   expect(siteContentSchema.parse(content)).toEqual(content)
   const images = [
-    ...content.hero.stages.map((stage) => stage.image),
     ...content.services.map((service) => service.image),
+    ...content.steps.map((step) => step.image),
+    ...[content.about.team, content.about.tools].filter((image) => image !== null),
   ]
   for (const { id, ...work } of works) {
     expect(workId.safeParse(id).success, id).toBe(true)
     expect(workSchema.parse(work)).toEqual(work)
     images.push(...work.photos.map((photo) => photo.image))
+    for (const pair of [work.cover?.wide, work.cover?.tall])
+      if (pair) images.push(pair.before, pair.after)
   }
   for (const { url, thumb } of images)
     for (const file of [url, thumb!]) expect(existsSync(`public${file}`), file).toBe(true)
   expect(new Set(works.map((work) => work.id)).size).toBe(works.length)
+  expect(works.filter((work) => work.featured).length).toBeLessThanOrEqual(1)
+  for (const { image } of siteCopy.form.photos.guides) expect(existsSync(`public${image}`), image).toBe(true)
 })
 
-it('사례의 공간은 문의에서 고를 수 있어 그대로 이어진다', () => {
-  for (const { space } of works) expect(siteCopy.form.space.options).toContain(space)
+it('이름은 한곳에서 읽고, 공유 이미지의 원본도 그 이름이다', () => {
+  expect(content.company.name).toBe(siteConfig.name)
+  expect(siteConfig.title).toContain(siteConfig.name)
+  expect(readFileSync('docs/brand/og.html', 'utf8')).toContain(siteConfig.name)
+})
+
+it('사례의 업종은 문의에서 고를 수 있어 그대로 이어진다', () => {
+  for (const { space } of works) expect(siteCopy.spaces).toContain(space)
 })
 
 it('세팅 프롬프트가 어디서나 같은 글이고, 채울 빈칸이 줄마다 하나씩 있다', () => {
@@ -50,8 +62,5 @@ it('전화번호를 읽기 좋은 모양으로 바꾼다', () => {
   expect(formatPhone('021234567')).toBe('02-123-4567')
   expect(formatPhone('010-1234-56789')).toBe('010-1234-5678')
   expect(formatPhone('0101')).toBe('010-1')
-  const parsed = inquirySchema.safeParse({
-    area: '서울 마포구', space: '카페', size: null, timing: '한 달 안에', phone: '01000000000', agreed: true,
-  })
-  expect(parsed.data?.phone).toBe('010-0000-0000')
+  expect(inquirySchema.shape.phone.parse('01000000000')).toBe('010-0000-0000')
 })

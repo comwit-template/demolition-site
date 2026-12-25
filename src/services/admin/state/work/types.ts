@@ -12,5 +12,7 @@ export type WorkActions = {
   setPage(page: number): void
   /** 저장하면 목록으로 돌아간다. id 가 null 이면 새로 등록한다. */
   save(id: string | null, input: WorkInput): Promise<void>
+  /** 보이는 순서를 한 칸 옮긴다. */
+  move(id: string, step: -1 | 1): Promise<void>
   remove(id: string): Promise<void>
 }

@@ -18,6 +18,15 @@ const pretendard = localFont({
   variable: "--font-pretendard",
 });
 
+const schibsted = localFont({
+  src: "./fonts/SchibstedGrotesk.woff2",
+  display: "swap",
+  weight: "400 900",
+  variable: "--font-schibsted",
+  // 쉼표, 마침표, 쌍점은 뺀다. 숫자 폭을 맞추면 이 글꼴의 문장 부호까지 넓어져 1 , 350 처럼 벌어진다.
+  declarations: [{ prop: "unicode-range", value: "U+20-2B, U+2D, U+2F-39, U+40-7E, U+2013" }],
+});
+
 // Set maximum execution time for server actions and routes (5 minutes)
 export const maxDuration = 300;
 
@@ -25,14 +34,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#111110",
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = rootMetadata(config.SITE_URL);
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={siteConfig.lang} className={pretendard.variable}>
+    <html lang={siteConfig.lang} className={`${pretendard.variable} ${schibsted.variable}`}>
       <body className="antialiased">
         <JsonLd data={websiteJsonLd()} />
         <RootLayout>

@@ -7,6 +7,7 @@ export const presentWork = ({
   createdAt: _createdAt,
   updatedAt: _updatedAt,
   deletedAt: _deletedAt,
+  sort: _sort,
   ...work
 }: Work): WorkView => work
 

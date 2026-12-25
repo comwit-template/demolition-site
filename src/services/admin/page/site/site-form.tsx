@@ -4,33 +4,47 @@ import { useState, type FormEvent } from 'react'
 import { Alert } from '@/lib/components/ui/alert'
 import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
+import { Switch } from '@/lib/components/ui/switch'
 import { Textarea } from '@/lib/components/ui/textarea'
 import { toast } from '@/lib/components/ui/toast'
 import { TextField } from '@/lib/components/ui/text-field'
 import { siteContentSchema, siteCopy, type SiteContent } from '@/lib/site'
-import { AdminPageHeader, AdminSection, PhotoSteps } from '@/services/admin/_components'
+import { AdminPageHeader, AdminSection, PhotoField } from '@/services/admin/_components'
 import { useAdminSite } from '@/services/admin/state/site'
+import { FaqList } from './faq-list'
+import { PriceSection } from './price-section'
 import { ServiceList } from './service-list'
+import { StepList } from './step-list'
 
 const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
-  ['area', '시공 지역'],
+  ['sms', '사진 받을 문자 번호'],
   ['email', '이메일'],
+  ['area', '다니는 지역'],
+  ['hours', '영업시간'],
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
   ['address', '주소'],
-  ['hours', '영업시간'],
 ] as const
+const OPTIONAL = ['sms', 'email', 'hours']
+const RECORDS = [
+  ['licenseName', '건설업 등록 이름'],
+  ['licenseNumber', '건설업 등록 번호'],
+  ['wasteName', '폐기물을 맡기는 업체'],
+  ['wasteNumber', '그 업체의 허가번호'],
+] as const
+
+const filled = (lines: string[]) => lines.filter((item) => item.trim())
 
 export function SiteForm({ content }: { content: SiteContent }) {
   const [draft, setDraft] = useState(content)
   const [error, setError] = useState<string | null>(null)
   const site = useAdminSite((state) => ({ isSaving: state.isSaving, actions: state.actions }))
-  const { company, hero, consult, contact } = draft
+  const { company, records, hero, grant, about, price } = draft
 
   /** 한 묶음에서 바뀐 칸만 갈아 끼운다. */
-  function patch<K extends 'company' | 'hero' | 'consult' | 'contact'>(
+  function patch<K extends 'company' | 'records' | 'hero' | 'price' | 'grant' | 'about'>(
     key: K,
     change: Partial<SiteContent[K]>,
   ) {
@@ -41,10 +55,8 @@ export function SiteForm({ content }: { content: SiteContent }) {
     event.preventDefault()
     const parsed = siteContentSchema.safeParse({
       ...draft,
-      services: draft.services.map((service) => ({
-        ...service,
-        items: service.items.filter((item) => item.trim()),
-      })),
+      services: draft.services.map((service) => ({ ...service, items: filled(service.items) })),
+      price: { ...price, included: filled(price.included), excluded: filled(price.excluded) },
     })
     setError(parsed.success ? null : parsed.error.issues[0].message)
     if (!parsed.success) toast.error(parsed.error.issues[0].message)
@@ -60,27 +72,24 @@ export function SiteForm({ content }: { content: SiteContent }) {
     <form noValidate onSubmit={submit} className="space-y-6">
       <AdminPageHeader title="업체 정보와 화면" action={saveButton} />
 
-      <AdminSection title="첫 화면">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {([0, 1] as const).map((index) => (
-            <TextField key={index} label={index ? '큰 글씨 둘째 줄' : '큰 글씨 첫째 줄'} required>
-              <Input
-                value={hero.headline[index]}
-                maxLength={8}
-                onChange={(event) => {
-                  const headline: [string, string] = [...hero.headline]
-                  headline[index] = event.target.value
-                  patch('hero', { headline })
-                }}
-              />
-            </TextField>
-          ))}
-        </div>
-        <PhotoSteps
-          steps={hero.stages}
-          max={4}
-          onChange={(stages) => patch('hero', { stages })}
-        />
+      <AdminSection
+        title="첫 화면"
+        description={`전후 사진은 ${siteCopy.nav.works}에서 ‘첫 화면에 쓰기’를 켠 곳이 나와요.`}
+      >
+        <TextField label="제목" required>
+          <Input
+            value={hero.title}
+            maxLength={28}
+            onChange={(event) => patch('hero', { title: event.target.value })}
+          />
+        </TextField>
+        <TextField label="한 줄 설명" required>
+          <Input
+            value={hero.body}
+            maxLength={60}
+            onChange={(event) => patch('hero', { body: event.target.value })}
+          />
+        </TextField>
       </AdminSection>
 
       <AdminSection title="업체 정보">
@@ -89,12 +98,27 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField
               key={key}
               label={label}
-              required={key !== 'email' && key !== 'hours'}
+              required={!OPTIONAL.includes(key)}
+              helperText={key === 'sms' ? '비우면 전화번호로 받아요.' : undefined}
               className={key === 'address' ? 'sm:col-span-2' : undefined}
             >
               <Input
                 value={company[key]}
                 onChange={(event) => patch('company', { [key]: event.target.value })}
+              />
+            </TextField>
+          ))}
+        </div>
+      </AdminSection>
+
+      <AdminSection title="등록 정보" description="비워 두면 화면에 나오지 않아요.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {RECORDS.map(([key, label]) => (
+            <TextField key={key} label={label}>
+              <Input
+                value={records[key]}
+                maxLength={40}
+                onChange={(event) => patch('records', { [key]: event.target.value })}
               />
             </TextField>
           ))}
@@ -108,46 +132,75 @@ export function SiteForm({ content }: { content: SiteContent }) {
         />
       </AdminSection>
 
-      <AdminSection title="상담 안내">
+      <PriceSection price={price} onChange={(change) => patch('price', change)} />
+
+      <AdminSection title="공사하는 날">
+        <StepList
+          steps={draft.steps}
+          photo={draft.services[0].image}
+          onChange={(steps) => setDraft((current) => ({ ...current, steps }))}
+        />
+      </AdminSection>
+
+      <AdminSection title="지원금 안내">
+        <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
+          홈에 보이기
+          <Switch checked={grant.show} onCheckedChange={(show) => patch('grant', { show })} />
+        </label>
         <TextField label="제목" required>
           <Input
-            value={consult.title}
-            maxLength={50}
-            onChange={(event) => patch('consult', { title: event.target.value })}
+            value={grant.title}
+            maxLength={30}
+            onChange={(event) => patch('grant', { title: event.target.value })}
           />
         </TextField>
-        <TextField label="설명" required>
+        <TextField label="글" required>
           <Textarea
-            value={consult.body}
-            maxLength={240}
-            onChange={(event) => patch('consult', { body: event.target.value })}
-          />
-        </TextField>
-        <TextField label="단추 이름" required>
-          <Input
-            value={consult.label}
-            maxLength={16}
-            onChange={(event) => patch('consult', { label: event.target.value })}
+            value={grant.body}
+            maxLength={160}
+            onChange={(event) => patch('grant', { body: event.target.value })}
           />
         </TextField>
       </AdminSection>
 
-      <AdminSection title="전화번호가 크게 나오는 띠">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="번호 위" required>
-            <Input
-              value={contact.title}
-              maxLength={20}
-              onChange={(event) => patch('contact', { title: event.target.value })}
-            />
-          </TextField>
-          <TextField label="번호 아래" required>
-            <Input
-              value={contact.body}
-              maxLength={60}
-              onChange={(event) => patch('contact', { body: event.target.value })}
-            />
-          </TextField>
+      <AdminSection title="자주 묻는 것">
+        <FaqList
+          faq={draft.faq}
+          onChange={(faq) => setDraft((current) => ({ ...current, faq }))}
+        />
+      </AdminSection>
+
+      <AdminSection title={siteCopy.nav.about}>
+        <TextField label="소개" required>
+          <Textarea
+            className="min-h-28"
+            value={about.body}
+            maxLength={400}
+            onChange={(event) => patch('about', { body: event.target.value })}
+          />
+        </TextField>
+        <div className="grid grid-cols-2 gap-4">
+          {(
+            [
+              ['team', '팀 사진', 'aspect-[3/2]'],
+              ['tools', '장비 사진', 'aspect-[4/3]'],
+            ] as const
+          ).map(([key, label, shape]) => (
+            <div key={key} className="space-y-1.5">
+              <p className="text-label font-semibold">{label}</p>
+              <PhotoField
+                label={label}
+                image={about[key]}
+                shape={shape}
+                onChange={(image) => patch('about', { [key]: image })}
+              />
+              {about[key] ? (
+                <Button variant="ghost" size="sm" onClick={() => patch('about', { [key]: null })}>
+                  사진 빼기
+                </Button>
+              ) : null}
+            </div>
+          ))}
         </div>
       </AdminSection>
 

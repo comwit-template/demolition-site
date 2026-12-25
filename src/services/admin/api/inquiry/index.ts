@@ -4,6 +4,7 @@ export * from './types'
 
 import { findAll } from './actions/find-all'
 import { remove } from './actions/remove'
+import { saveNote } from './actions/save-note'
 import { setStatus } from './actions/set-status'
 
-export const inquiry = resolveActions({ findAll, remove, setStatus })
+export const inquiry = resolveActions({ findAll, remove, saveNote, setStatus })

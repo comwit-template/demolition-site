@@ -2,7 +2,7 @@
  * ESLint rule to forbid <a> tags for internal navigation
  *
  * Use Next.js <Link> from "next/link" instead of <a> for internal links.
- * External links (http://, https://, mailto:, tel:, #anchor) are allowed.
+ * External links (http://, https://, mailto:, tel:, sms:, #anchor) are allowed.
  */
 
 module.exports = {
@@ -15,7 +15,7 @@ module.exports = {
     },
     messages: {
       noAnchorTag:
-        'Do not use <a> for internal navigation. Use <Link> from "next/link" instead. (External links with http://, https://, mailto:, tel:, #anchor are allowed.)',
+        'Do not use <a> for internal navigation. Use <Link> from "next/link" instead. (External links with http://, https://, mailto:, tel:, sms:, #anchor are allowed.)',
     },
     schema: [],
   },
@@ -23,7 +23,7 @@ module.exports = {
   create(context) {
     const isExternalHref = (value) => {
       if (typeof value !== 'string') return false;
-      return /^(https?:\/\/|mailto:|tel:|#)/.test(value);
+      return /^(https?:\/\/|mailto:|tel:|sms:|#)/.test(value);
     };
 
     return {

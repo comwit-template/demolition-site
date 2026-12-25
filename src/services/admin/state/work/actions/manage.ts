@@ -38,6 +38,17 @@ export const manageActions = action<WorkActions, AppContext>(({ state, context }
     }
 
     @OnError(toastError)
+    async move(id: string, step: -1 | 1) {
+      this.model.isSaving = true
+      try {
+        await api.move(id, step)
+        await this.model.list.query({ page: this.model.page, limit: 20 })
+      } finally {
+        this.model.isSaving = false
+      }
+    }
+
+    @OnError(toastError)
     async remove(id: string) {
       const confirmed = await popup.confirm({
         title: '사례를 지울까요?',

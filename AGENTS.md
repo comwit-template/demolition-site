@@ -14,15 +14,21 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ## Current state: sample homepage, database not connected
 
-- A homepage for a small demolition company: home, services, works with before and after
-  photos, and an inquiry form. The tables, migration and admin are ready. **The database
-  and storage are not connected yet**, and every company detail and work is made up.
+- A homepage for a small demolition company: a before and after photo with the price of
+  similar jobs on the first screen, works, services, price guide, process, about, and a
+  three-step inquiry. The tables, migrations and admin are ready. **The database and
+  storage are not connected yet**, and every company detail, work and price is made up.
   Photos are AI-made (`docs/photos.md`).
+- The shown name has one source: `name` in `src/lib/seo/site-config.ts`. Only
+  `docs/brand/og.html` and `docs/brand/icon.html` repeat it, because they are pictures.
+- The price range is never a formula. `src/lib/site/similar.ts` picks two or three published
+  works of a similar size and shows their real range; with fewer it shows no price. Do not
+  add a price per pyeong, and never hide which works the range came from.
 - `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
   `src/services/app/state/source.ts` reads `src/lib/sample-site`, an inquiry stays in the
   visitor's browser and the admin address only shows how to connect.
 - Until then, change the content in `src/lib/sample-site/content.ts`, photos in
-  `public/site/` and the browser tab and share name in `src/lib/seo/site-config.ts`.
+  `public/site/` and the name in `src/lib/seo/site-config.ts`.
 - After the first deployment, register the live address as `SITE_URL` with `upsert_envs` and
   publish once more. Share images need it; without it they point to `localhost`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
@@ -33,15 +39,15 @@ You help non-developer users build a Comwit project through voice/chat.
   > 이 사이트를 우리 업체에 맞게 바꿔 줘.
   >
   > 상호:
-  > 하는 일:
+  > 하는 일과 다니는 지역:
   > 전화번호와 이메일:
   > 주소와 영업시간:
-  > 시공하는 지역:
-  > 시공 분야와 가격 안내:
-  > 보여 줄 시공 사례:
+  > 보여 줄 현장(업종, 평수, 기간, 금액):
+  > 건설업 등록(있으면):
+  > 폐기물을 맡기는 업체:
   > 원하는 색이나 분위기:
   >
-  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 시공 사례를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
+  > 빈칸은 나한테 물어봐 줘. 예시로 들어 있는 이름, 글, 사진, 현장 사례를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
 - That message, filled in or not, means the whole `open-site` skill: check what was given,
@@ -54,11 +60,14 @@ You help non-developer users build a Comwit project through voice/chat.
 
 | Change | File |
 | --- | --- |
-| Company details, first screen, services, works | `src/lib/sample-site/content.ts` (sample), the admin (live) |
-| Words of the trade: menu names, form choices, consent | `src/lib/site/copy.ts` |
-| Colours and large type | `src/app/globals.css` |
-| First screen layout and motion | `src/services/app/page/home/`, `public/breaker.svg` |
-| Logo | `src/lib/components/brand-mark.tsx`, `src/app/icon.png`, `public/og.png` |
+| Shown name, tab title, search description | `src/lib/seo/site-config.ts` |
+| Company details, first screen, services, works and prices | `src/lib/sample-site/content.ts` (sample), the admin (live) |
+| Words of the trade: menu names, kinds of space and their groups, form choices, consent | `src/lib/site/copy.ts` |
+| Which works count as similar | `src/lib/site/similar.ts` |
+| Colours and type | `src/app/globals.css` |
+| First screen layout | `src/services/app/page/home/hero.tsx`, `hero.module.css` |
+| Before and after photo | `src/services/app/_components/compare-photo.tsx` |
+| Logo and share image | Wordmark in `src/services/app/_components/brand.tsx`; `docs/brand/` for `src/app/icon.png` and `public/og.png` |
 | Shape and limits of the content | `src/lib/site/index.ts` (then the schema and a migration) |
 
 ---

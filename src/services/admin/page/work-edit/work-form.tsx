@@ -4,92 +4,191 @@ import { useState, type FormEvent } from 'react'
 import { Alert } from '@/lib/components/ui/alert'
 import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
+import { SegmentedControl } from '@/lib/components/ui/segmented-control'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/lib/components/ui/select'
 import { Switch } from '@/lib/components/ui/switch'
 import { Textarea } from '@/lib/components/ui/textarea'
 import { TextField } from '@/lib/components/ui/text-field'
-import { siteCopy, workSchema, type WorkInput, type WorkView } from '@/lib/site'
+import { scopes, siteCopy, workSchema, type Scope, type WorkInput, type WorkView } from '@/lib/site'
 import { AdminSection, PhotoSteps } from '@/services/admin/_components'
 import { useAdminWork } from '@/services/admin/state/work'
+import { CoverFields, fromCoverDraft, toCoverDraft } from './cover-fields'
 
-const { size, sizeUnit, days, tasks } = siteCopy.work
-const digits = (value: string) => value.replace(/\D/g, '').slice(0, 4)
+const words = siteCopy.work
+const digits = (value: string, length = 4) => value.replace(/\D/g, '').slice(0, length)
+const lines = (value: string) => value.split('\n').map((line) => line.trim()).filter(Boolean)
+
+/** 적는 동안의 값. 숫자와 여러 줄은 글자로 들고 있다가 저장할 때 바꾼다. */
+const start = (work: WorkView | null) => ({
+  title: work?.title ?? '',
+  area: work?.area ?? '',
+  space: work?.space ?? '',
+  size: work ? String(work.size) : '',
+  days: work ? String(work.days) : '',
+  price: work?.price ? String(work.price) : '',
+  floor: work?.floor ?? '',
+  elevator: work?.elevator ?? null,
+  scope: work?.scope ?? ('all' as Scope),
+  summary: work?.summary ?? '',
+  tasks: work?.tasks.join('\n') ?? '',
+  kept: work?.kept.join('\n') ?? '',
+  photos: work?.photos ?? ([] as WorkInput['photos']),
+  cover: toCoverDraft(work?.cover ?? null),
+  featured: work?.featured ?? false,
+  published: work?.published ?? true,
+})
 
 export function WorkForm({ work }: { work: WorkView | null }) {
-  const [title, setTitle] = useState(work?.title ?? '')
-  const [area, setArea] = useState(work?.area ?? '')
-  const [space, setSpace] = useState(work?.space ?? '')
-  const [sizeText, setSizeText] = useState(work ? String(work.size) : '')
-  const [daysText, setDaysText] = useState(work ? String(work.days) : '')
-  const [summary, setSummary] = useState(work?.summary ?? '')
-  const [taskText, setTaskText] = useState(work?.tasks.join('\n') ?? '')
-  const [photos, setPhotos] = useState<WorkInput['photos']>(work?.photos ?? [])
-  const [published, setPublished] = useState(work?.published ?? true)
+  const [draft, setDraft] = useState(() => start(work))
   const [error, setError] = useState<string | null>(null)
   const state = useAdminWork((s) => ({ isSaving: s.isSaving, actions: s.actions }))
+  const change = (next: Partial<typeof draft>) => setDraft((current) => ({ ...current, ...next }))
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const parsed = workSchema.safeParse({
-      title,
-      area,
-      space,
-      size: Number(sizeText),
-      days: Number(daysText),
-      summary,
-      tasks: taskText.split('\n').map((task) => task.trim()).filter(Boolean),
-      photos,
-      published,
+      ...draft,
+      size: Number(draft.size),
+      days: Number(draft.days),
+      price: Number(draft.price) || null,
+      tasks: lines(draft.tasks),
+      kept: lines(draft.kept),
+      cover: fromCoverDraft(draft.cover),
     })
     setError(parsed.success ? null : parsed.error.issues[0].message)
     if (parsed.success) await state.actions.save(work?.id ?? null, parsed.data)
   }
 
+  const number = (key: 'size' | 'days' | 'price', label: string, unit: string, helperText?: string) => (
+    <TextField label={`${label} (${unit})`} required={key !== 'price'} helperText={helperText}>
+      <Input
+        value={draft[key]}
+        inputMode="numeric"
+        onChange={(event) => change({ [key]: digits(event.target.value, key === 'price' ? 6 : 4) })}
+      />
+    </TextField>
+  )
   return (
     <form noValidate onSubmit={submit} className="space-y-6">
       <AdminSection title="사진" description="첫 장이 전, 마지막 장이 후로 비교돼요.">
-        <PhotoSteps steps={photos} max={8} onChange={setPhotos} />
+        <PhotoSteps steps={draft.photos} max={8} onChange={(photos) => change({ photos })} />
       </AdminSection>
+
       <AdminSection title="내용">
         <TextField label="제목" required>
-          <Input value={title} maxLength={40} onChange={(event) => setTitle(event.target.value)} />
+          <Input
+            value={draft.title}
+            maxLength={40}
+            onChange={(event) => change({ title: event.target.value })}
+          />
         </TextField>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="지역" required>
-            <Input value={area} maxLength={20} onChange={(event) => setArea(event.target.value)} />
-          </TextField>
-          <TextField label="공간" required>
-            <Input value={space} maxLength={12} onChange={(event) => setSpace(event.target.value)} />
-          </TextField>
-          <TextField label={`${size} (${sizeUnit})`} required>
             <Input
-              value={sizeText}
-              inputMode="numeric"
-              onChange={(event) => setSizeText(digits(event.target.value))}
+              value={draft.area}
+              maxLength={20}
+              onChange={(event) => change({ area: event.target.value })}
             />
           </TextField>
-          <TextField label={`${days} (일)`} required>
+          <TextField label="업종" required>
+            <Select value={draft.space} onValueChange={(space) => change({ space })}>
+              <SelectTrigger className="w-full" aria-label="업종">
+                <SelectValue placeholder="고르기" />
+              </SelectTrigger>
+              <SelectContent>
+                {[...new Set([...siteCopy.spaces, ...(work ? [work.space] : [])])].map((space) => (
+                  <SelectItem key={space} value={space}>
+                    {space}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </TextField>
+          {number('size', words.size, words.sizeUnit)}
+          {number('days', words.days, '일')}
+          {number('price', words.price, '만원', '비우면 카드, 상세, 비슷한 현장에서 모두 빠져요.')}
+          <TextField label="층" helperText="예: 1층, 지하 1층">
             <Input
-              value={daysText}
-              inputMode="numeric"
-              onChange={(event) => setDaysText(digits(event.target.value))}
+              value={draft.floor}
+              maxLength={20}
+              onChange={(event) => change({ floor: event.target.value })}
             />
           </TextField>
         </div>
-        <TextField label="설명" required>
+        <div className="flex flex-wrap gap-x-8 gap-y-4">
+          <div className="space-y-1.5">
+            <p className="text-label font-semibold">엘리베이터</p>
+            <SegmentedControl<string>
+              aria-label="엘리베이터"
+              value={String(draft.elevator)}
+              onValueChange={(value) => change({ elevator: value === 'null' ? null : value === 'true' })}
+              options={[
+                { label: '있음', value: 'true' },
+                { label: '없음', value: 'false' },
+                { label: '적지 않음', value: 'null' },
+              ]}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-label font-semibold">공사 범위</p>
+            <SegmentedControl<Scope>
+              aria-label="공사 범위"
+              value={draft.scope}
+              onValueChange={(scope) => change({ scope })}
+              options={scopes.map((value) => ({ value, label: siteCopy.scopes[value] }))}
+            />
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label={words.tasks} helperText="한 줄에 하나씩, 10개까지 적어 주세요." required>
+            <Textarea
+              className="min-h-32"
+              value={draft.tasks}
+              onChange={(event) => change({ tasks: event.target.value })}
+            />
+          </TextField>
+          <TextField label={words.kept} helperText="한 줄에 하나씩, 6개까지 적어 주세요.">
+            <Textarea
+              className="min-h-32"
+              value={draft.kept}
+              onChange={(event) => change({ kept: event.target.value })}
+            />
+          </TextField>
+        </div>
+        <TextField label="현장에서 신경 쓴 일" required>
           <Textarea
-            value={summary}
+            value={draft.summary}
             maxLength={300}
-            onChange={(event) => setSummary(event.target.value)}
+            onChange={(event) => change({ summary: event.target.value })}
           />
         </TextField>
-        <TextField label={tasks} helperText="한 줄에 하나씩 적어 주세요." required>
-          <Textarea value={taskText} onChange={(event) => setTaskText(event.target.value)} />
-        </TextField>
-        <label className="flex items-center justify-between gap-4 border-t border-border pt-4 text-body-sm font-semibold">
-          홈페이지에 공개
-          <Switch checked={published} onCheckedChange={setPublished} />
-        </label>
       </AdminSection>
+
+      <AdminSection title="보이는 곳">
+        <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
+          홈페이지에 공개
+          <Switch checked={draft.published} onCheckedChange={(published) => change({ published })} />
+        </label>
+        <label className="flex items-center justify-between gap-4 border-t border-border pt-4 text-body-sm font-semibold">
+          <span>
+            첫 화면에 쓰기
+            <span className="mt-0.5 block font-normal text-muted-foreground">
+              켜면 지금 첫 화면에 있는 사례 대신 나와요.
+            </span>
+          </span>
+          <Switch checked={draft.featured} onCheckedChange={(featured) => change({ featured })} />
+        </label>
+        {draft.featured ? (
+          <CoverFields cover={draft.cover} onChange={(cover) => change({ cover })} />
+        ) : null}
+      </AdminSection>
+
       {error ? <Alert tone="destructive">{error}</Alert> : null}
       <div className="flex justify-between">
         {work ? (

@@ -6,6 +6,9 @@ import { inquiryStatuses, type InquiryStatus } from '@/lib/site'
 const looks = {
   new: { variant: 'solid', tone: 'neutral' },
   talking: { variant: 'soft', tone: 'warning' },
+  visit: { variant: 'soft', tone: 'info' },
+  quoted: { variant: 'soft', tone: 'info' },
+  won: { variant: 'soft', tone: 'success' },
   done: { variant: 'soft', tone: 'neutral' },
 } as const
 

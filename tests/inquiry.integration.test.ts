@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { InquiryInput } from '@/lib/site'
+import { PHOTO_LIMIT, type InquiryInput } from '@/lib/site'
 import type { Database } from '@/server/db'
 import { openLocalDb } from './local-db'
 
@@ -17,7 +17,7 @@ const storage = vi.hoisted(() => ({
 }))
 vi.mock('@/server/storage', () => storage)
 
-import { inquiryRepository } from '@/server/repository'
+import { inquiryRepository, workRepository } from '@/server/repository'
 import { inquiry } from '@/services/app/api/inquiry'
 import { inquiry as adminInquiry } from '@/services/admin/api/inquiry'
 import { media } from '@/services/admin/api/media'
@@ -26,12 +26,20 @@ import { work as adminWork } from '@/services/admin/api/work'
 import { sampleData } from '@/lib/sample-site'
 
 const input: InquiryInput = {
-  area: '서울 마포구',
   space: '카페',
   size: 18,
-  timing: '한 달 안에',
+  scope: 'all',
+  floor: '2층',
+  elevator: '없음',
+  wantedDate: '2027-01-15',
+  workHours: '저녁 이후',
+  built: '그 뒤',
+  asbestosReport: '없음',
+  area: '서울 마포구',
   phone: '010-0000-0000',
+  message: '간판은 남겨 주세요.',
   agreed: true,
+  workId: null,
 }
 const page = { page: 1, limit: 20 }
 let close: () => void
@@ -59,11 +67,17 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
   await inquiry.attachPhotos(id, [{ key: tickets[0].key, width: 800, height: 600 }])
 
   const listed = await adminInquiry.findAll({ status: null }, page)
-  expect(listed.counts).toEqual({ new: 1, talking: 0, done: 0 })
+  expect(listed.counts).toEqual({ new: 1, talking: 0, visit: 0, quoted: 0, won: 0, done: 0 })
   expect(listed.items[0]).toMatchObject({
     id,
     phone: '010-0000-0000',
     sizeLabel: '18평',
+    scopeLabel: '전체',
+    floorLabel: '2층, 엘리베이터 없음',
+    dateLabel: '2027. 1. 15.',
+    message: '간판은 남겨 주세요.',
+    work: null,
+    note: { visitAt: '', memo: '' },
     status: 'new',
     photos: [{ url: `https://assets.invalid/${tickets[0].key}`, width: 800, height: 600 }],
   })
@@ -75,6 +89,23 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
   await adminInquiry.remove(id)
   expect(storage.deleteObject).toHaveBeenCalledWith(tickets[0].key)
   expect(await inquiryRepository.findById(id)).toBeNull()
+})
+
+it('보고 온 사례의 제목이 보이고, 방문 날짜와 메모를 적어 둔다', async () => {
+  const [{ id: workId, ...item }] = sampleData.works
+  await adminWork.save(null, item)
+  await workRepository.create(item, workId)
+  const { id } = await inquiry.create({ ...input, size: null, wantedDate: null, workId }, [])
+  await adminInquiry.saveNote(id, { visitAt: '2027-01-12T14:00', memo: '승강기 크기 재기' })
+
+  const [listed] = (await adminInquiry.findAll({ status: null }, page)).items
+  expect(listed).toMatchObject({
+    sizeLabel: '평수 모름',
+    dateLabel: '아직 안 정함',
+    work: { id: workId, title: item.title },
+    note: { visitAt: '2027-01-12T14:00', memo: '승강기 크기 재기' },
+  })
+  await expect(adminInquiry.saveNote(id, { visitAt: '내일', memo: '' })).rejects.toThrow('방문 날짜')
 })
 
 it('저장소가 멈춰도 문의는 남는다', async () => {
@@ -92,11 +123,14 @@ it('동의가 없거나 고를 수 없는 답이면 받지 않는다', async () 
     { space: '우주선' },
     { size: 0 },
     { area: '' },
+    { scope: '모두' },
+    { wantedDate: '내일' },
+    { workId: '../cafe' },
   ])
     await expect(
       inquiry.create({ ...input, ...wrong } as InquiryInput, []),
     ).rejects.toThrow('다시 확인')
-  await expect(inquiry.create(input, Array(6).fill('image/webp'))).rejects.toThrow('다시 확인')
+  await expect(inquiry.create(input, Array(PHOTO_LIMIT + 1).fill('image/webp'))).rejects.toThrow('다시 확인')
   expect((await adminInquiry.findAll({ status: null }, page)).total).toBe(0)
 })
 
@@ -123,10 +157,12 @@ it('로그인하지 않으면 관리자 API가 모두 막힌다', async () => {
   for (const call of [
     () => adminInquiry.findAll({ status: null }, page),
     () => adminInquiry.setStatus(id, 'done'),
+    () => adminInquiry.saveNote(id, { visitAt: '', memo: '' }),
     () => adminInquiry.remove(id),
     () => adminWork.findAll(page),
     () => adminWork.find(sampleData.works[0].id),
     () => adminWork.save(null, workInput),
+    () => adminWork.move(sampleData.works[0].id, 1),
     () => adminWork.remove(sampleData.works[0].id),
     () => adminSite.find(),
     () => adminSite.save(sampleData.content),

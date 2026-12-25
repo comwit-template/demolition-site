@@ -2,7 +2,6 @@
 
 import { ImageIcon, MessageSquareIcon, HouseIcon, UserRoundCogIcon } from '@comwit/ui/icons'
 
-import { BrandMark } from '@/lib/components/brand-mark'
 import { adminRoutes } from '@/lib/admin-routes'
 import { useAdminUser } from '@/services/admin/state/user'
 import { AdminShell, type AdminNavGroup } from '@/services/admin/_components'
@@ -12,7 +11,7 @@ const navGroups: AdminNavGroup[] = [
     label: '홈페이지',
     items: [
       { label: '문의', href: adminRoutes.dashboard, icon: MessageSquareIcon },
-      { label: '시공 사례', href: adminRoutes.works, icon: ImageIcon },
+      { label: '현장 사례', href: adminRoutes.works, icon: ImageIcon },
       { label: '업체 정보와 화면', href: adminRoutes.site, icon: HouseIcon },
     ],
   },
@@ -23,8 +22,7 @@ const navGroups: AdminNavGroup[] = [
 ]
 
 const adminBrand = (
-  <span className="flex items-center gap-2 text-title-md leading-none font-bold text-foreground">
-    <BrandMark className="h-5" />
+  <span className="text-title-md leading-none font-bold text-foreground">
     홈페이지 관리
   </span>
 )

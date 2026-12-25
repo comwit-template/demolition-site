@@ -16,7 +16,7 @@ export default function WorkEdit() {
       <AdminPageHeader
         title={id ? '사례 고치기' : '사례 등록'}
         backHref={adminRoutes.works}
-        backLabel="시공 사례"
+        backLabel="현장 사례"
       />
       {id ? <SavedWork id={id} /> : <WorkForm work={null} />}
     </AdminPage>

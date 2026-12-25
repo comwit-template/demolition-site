@@ -5,7 +5,7 @@ import { work } from '../../mocks/api/app-work'
 
 const meta = {
   id: 'app-works',
-  title: '사용자/시공 사례',
+  title: '사용자/현장 사례',
   component: WorksPage,
   args: {
     children: (

@@ -1,0 +1,148 @@
+/* 휴대폰: 사진, 제목, 고르는 칸, 금액이 차례로 내려온다. */
+.photo {
+  height: clamp(220px, calc(100svh - 444px), 400px);
+}
+.panel {
+  padding: 18px 20px 28px;
+}
+.title {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.body {
+  display: none;
+  color: var(--ink-soft);
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+/* 업종 줄은 화면 끝까지 이어져 옆으로 넘긴다. */
+.spaces {
+  flex-wrap: nowrap;
+  margin: 14px -20px 0;
+  overflow-x: auto;
+  padding: 0 20px;
+  scrollbar-width: none;
+}
+.spaces::-webkit-scrollbar {
+  display: none;
+}
+.spaces > * {
+  flex-shrink: 0;
+}
+.size {
+  margin-top: 10px;
+}
+.result {
+  margin-top: 14px;
+}
+.actions {
+  display: grid;
+  margin-top: 18px;
+  gap: 4px;
+}
+.actions > :last-child {
+  justify-self: center;
+}
+
+@media (min-width: 600px) and (max-width: 62.4375rem) {
+  .photo {
+    height: auto;
+    aspect-ratio: 12 / 7;
+  }
+  .panel {
+    padding: 28px 32px 40px;
+  }
+  .body {
+    display: block;
+    margin-top: 6px;
+  }
+  .spaces {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .choose {
+    display: grid;
+    align-items: start;
+    column-gap: 40px;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* PC: 1440에서 사진 940×548, 고르는 칸 380. */
+@media (min-width: 62.5rem) {
+  .hero {
+    display: grid;
+    min-height: clamp(440px, calc(100svh - 352px), 548px);
+    grid-template-columns: minmax(0, 1fr) 380px;
+    margin: 24px var(--gutter) 0;
+  }
+  .photo {
+    height: 100%;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--cement);
+    padding: 28px 24px 16px;
+  }
+  .title {
+    font-size: 31px;
+  }
+  .body {
+    display: block;
+    margin-top: 6px;
+  }
+  .choose {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .spaces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 16px 0 0;
+    overflow: visible;
+    padding: 0;
+    gap: 6px;
+  }
+  .spaces > * {
+    height: 38px;
+    padding: 0;
+  }
+  .size {
+    height: 44px;
+    margin-top: 6px;
+  }
+  .result {
+    margin-top: 16px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    gap: 12px;
+  }
+}
+/* 낮은 화면에서는 견적 단추가 화면 안에 먼저 오게 한다. */
+@media (min-width: 62.5rem) and (max-height: 720px) {
+  .hero {
+    margin-top: 16px;
+  }
+  .panel {
+    padding-top: 20px;
+  }
+  .body {
+    display: none;
+  }
+  .title {
+    font-size: 28px;
+  }
+}

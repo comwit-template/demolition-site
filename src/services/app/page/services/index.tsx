@@ -3,46 +3,54 @@
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { PageTitle, signButton, useContent } from '@/services/app/_components'
-import styles from './services.module.css'
+import { actionButton, PageHead, useContent } from '@/services/app/_components'
 
 export default function ServicesPage() {
   const { services } = useContent()
   return (
     <>
-      <PageTitle>{siteCopy.nav.services}</PageTitle>
-      {services.map(({ title, body, items, image }, index) => (
-        <section key={title} className={cn(styles.row, index % 2 === 1 && styles.dark)}>
-          <img
-            className={styles.photo}
-            src={image.url}
-            alt={title}
-            width={image.width}
-            height={image.height}
-            loading={index ? 'lazy' : 'eager'}
-          />
-          <div>
-            <h2 className="sign-title">{title}</h2>
-            <p className="sign-body mt-[1em]">{body}</p>
-            {items.length ? (
-              <ul className={styles.items}>
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
-            <Link
-              href="/contact"
-              className={cn(
-                signButton({ tone: index % 2 === 1 ? 'brand' : 'sign' }),
-                'mt-[1.8em] max-[800px]:w-full',
-              )}
-            >
-              {siteCopy.nav.contact}
-            </Link>
-          </div>
-        </section>
-      ))}
+      <PageHead title={siteCopy.nav.services}>
+        남길 것과 걷어 낼 것을 먼저 나누고 시작해요. 남길 것은 노란 테이프로 표시해 주세요.
+      </PageHead>
+      <div className="px-(--gutter) pb-20 pc:pb-28">
+        {services.map(({ title, body, items, image }, index) => (
+          <section
+            key={title}
+            id={String(index + 1)}
+            className="grid gap-5 border-t border-border py-9 first:border-foreground pc:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] pc:gap-14 pc:py-12"
+          >
+            <div className="pc:order-1">
+              <h2 className="heading-section">{title}</h2>
+              <p className="copy mt-3 max-w-[34em] text-soft-foreground">{body}</p>
+              {items.length ? (
+                <>
+                  <h3 className="mt-6 text-[14px] text-muted-foreground">걷어 내는 것</h3>
+                  <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
+                    {items.map((item) => (
+                      <li key={item} className="text-[16px] font-[600] tracking-[-0.015em]">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
+            <img
+              src={image.url}
+              alt=""
+              width={image.width}
+              height={image.height}
+              loading={index ? 'lazy' : 'eager'}
+              className="aspect-[16/10] w-full bg-cement object-cover"
+            />
+          </section>
+        ))}
+        <div className="border-t border-border pt-9">
+          <Link href="/contact" className={cn(actionButton({ tone: 'line' }), 'max-[599px]:w-full')}>
+            {siteCopy.quote}
+          </Link>
+        </div>
+      </div>
     </>
   )
 }

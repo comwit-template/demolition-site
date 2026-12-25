@@ -23,8 +23,10 @@ export default function Inquiries() {
   return (
     <AdminPage>
       <AdminPageHeader title="문의" />
+      <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <SegmentedControl<InquiryStatus | null>
         aria-label="문의 상태"
+        className="w-max"
         value={inquiry.status}
         onValueChange={inquiry.actions.filter}
         options={[
@@ -36,6 +38,7 @@ export default function Inquiries() {
           })),
         ]}
       />
+      </div>
       {inquiry.list.isLoading ? (
         <Skeleton className="h-80 w-full rounded-card" />
       ) : inquiry.list.isError ? (
@@ -56,12 +59,13 @@ export default function Inquiries() {
                 <StatusChip status={item.status} />
                 <span className="text-body-sm font-semibold">
                   {item.space} · {item.sizeLabel}
+                  <span className="ml-1.5 font-normal text-muted-foreground">{item.scopeLabel}</span>
                 </span>
                 <span className="text-body-sm text-soft-foreground max-lg:col-start-2 max-lg:row-start-2">
                   {item.area}
                 </span>
                 <span className="text-body-sm text-soft-foreground max-lg:hidden">
-                  {item.timing}
+                  {item.dateLabel}
                 </span>
                 <span className="inline-flex items-center gap-1 text-label text-muted-foreground max-lg:hidden">
                   {item.photos.length ? (

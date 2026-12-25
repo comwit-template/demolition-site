@@ -1,17 +1,25 @@
 'use client'
 
 import Link from 'next/link'
-import { workLine, type WorkView } from '@/lib/site'
+import { formatPrice, workLine, type WorkBrief } from '@/lib/site'
 import { SplitPhoto } from './split-photo'
 
-export function WorkCard({ work }: { work: WorkView }) {
+export function WorkCard({ work }: { work: WorkBrief }) {
   return (
-    <Link href={`/works/${work.id}`} className="group block outline-offset-8">
+    <Link href={`/works/${work.id}`} className="group block">
       <SplitPhoto work={work} />
-      <h3 className="sign-heading mt-[0.7em] underline-offset-[0.2em] group-hover:underline group-hover:decoration-[0.09em]">
+      <p className="figures mt-3 text-[14px] text-muted-foreground">{workLine(work)}</p>
+      <h3 className="mt-0.5 text-[16px] leading-snug font-[650] tracking-[-0.02em] underline-offset-4 group-hover:underline pc:text-[18px]">
         {work.title}
       </h3>
-      <p className="mt-1 text-[clamp(15px,1.1vw,21px)] font-medium opacity-75">{workLine(work)}</p>
+      <p className="figures mt-1.5 flex flex-wrap items-baseline gap-x-2 text-[14px] text-muted-foreground pc:text-[15px]">
+        <span>
+          {work.area} · {work.days}일
+        </span>
+        {work.price === null ? null : (
+          <strong className="font-[650] text-foreground">{formatPrice(work.price)}</strong>
+        )}
+      </p>
     </Link>
   )
 }

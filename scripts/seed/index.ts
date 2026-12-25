@@ -6,7 +6,7 @@ try {
   const photos = await uploadPhotos(samplePhotos(), '.agents/state/seed-photos.json')
   const { added, siteKept } = await seedSite(photos)
   console.log(
-    `시공 사례 ${added}곳을 새로 등록했습니다. ` +
+    `현장 사례 ${added}곳을 새로 등록했습니다. ` +
       (siteKept
         ? '저장된 업체 정보와 화면이 있어 그대로 두었습니다.'
         : '업체 정보와 화면 문구, 사진도 저장했습니다.'),
