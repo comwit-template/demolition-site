@@ -26,7 +26,7 @@ export function AppLayoutClient({ children }: { children: React.ReactNode }) {
       <QuoteLinks>
         {sampleSite ? (
           <p className="bg-cement px-(--gutter) py-2 text-center text-[13px] font-[550] text-soft-foreground">
-            업체·사례·금액은 예시입니다. 사진은 AI로 만들었습니다.
+            시공 사례와 금액은 예시입니다.
           </p>
         ) : null}
         <Header />
