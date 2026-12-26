@@ -64,7 +64,7 @@ export function PhotoSteps({
               variant="ghost"
               size="icon"
               className="ml-auto"
-              aria-label="사진 빼기"
+              aria-label="사진 삭제"
               onClick={() => onChange(steps.filter((_, i) => i !== index))}
             >
               <Trash2Icon />

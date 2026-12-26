@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
-import { Brand, useContent } from '@/services/app/_components'
+import { Brand, useContent, useQuoteLinks } from '@/services/app/_components'
 
 const { nav } = siteCopy
 const links = [
@@ -16,6 +16,7 @@ const links = [
 ] as const
 
 export function Footer() {
+  const linksTo = useQuoteLinks()
   const { company, records } = useContent()
   const lines = [
     `대표 ${company.owner}`,
@@ -28,9 +29,9 @@ export function Footer() {
     <footer className="border-t border-border bg-cement px-(--gutter) py-10 pc:py-12">
       <div className="flex flex-col gap-6 pc:flex-row pc:items-center pc:justify-between">
         <Brand className="text-[20px] pc:text-[21px]" />
-        <nav aria-label="바닥 메뉴" className="flex flex-wrap gap-x-6">
+        <nav aria-label="하단 메뉴" className="flex flex-wrap gap-x-6">
           {links.map(([href, label]) => (
-            <Link key={href} href={href} className="flex min-h-11 items-center text-[15px] font-[550] hover:underline">
+            <Link key={href} href={linksTo.resolve(href)} className="flex min-h-11 items-center text-[15px] font-[550] hover:underline">
               {label}
             </Link>
           ))}
@@ -45,7 +46,7 @@ export function Footer() {
       </address>
       {sampleSite ? (
         <p className="copy-small mt-3 text-muted-foreground">
-          업체 정보와 현장, 금액은 예시이고 사진은 AI로 만들었어요.
+          업체 정보와 현장 사례, 공사비는 예시입니다. 사진은 AI로 제작했습니다.
         </p>
       ) : null}
     </footer>

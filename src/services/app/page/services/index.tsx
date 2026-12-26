@@ -10,7 +10,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHead title={siteCopy.nav.services}>
-        남길 것과 걷어 낼 것을 먼저 나누고 시작해요. 남길 것은 노란 테이프로 표시해 주세요.
+        철거할 부분과 남길 시설을 미리 구분합니다. 보존할 시설은 노란 테이프로 표시해 주세요.
       </PageHead>
       <div className="px-(--gutter) pb-20 pc:pb-28">
         {services.map(({ title, body, items, image }, index) => (
@@ -24,7 +24,7 @@ export default function ServicesPage() {
               <p className="copy mt-3 max-w-[34em] text-soft-foreground">{body}</p>
               {items.length ? (
                 <>
-                  <h3 className="mt-6 text-[14px] text-muted-foreground">걷어 내는 것</h3>
+                  <h3 className="mt-6 text-[14px] text-muted-foreground">주요 작업 항목</h3>
                   <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
                     {items.map((item) => (
                       <li key={item} className="text-[16px] font-[600] tracking-[-0.015em]">

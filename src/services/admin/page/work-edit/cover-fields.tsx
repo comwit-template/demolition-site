@@ -39,7 +39,7 @@ export function CoverFields({
   return (
     <div className="space-y-5 border-t border-border pt-5">
       <p className="text-body-sm text-muted-foreground">
-        같은 자리에서 찍은 전과 후를 함께 넣어 주세요. 비워 두면 위의 사례 사진을 자리에 맞춰 써요.
+        같은 위치에서 촬영한 철거 전후 사진을 등록해 주세요. 비워 두면 사례 사진을 사용합니다.
       </p>
       {ROWS.map(([key, label, shape]) => (
         <div key={key}>
@@ -57,7 +57,7 @@ export function CoverFields({
           </div>
           {cover[key].before || cover[key].after ? (
             <Button variant="ghost" size="sm" className="mt-1" onClick={() => onChange({ ...cover, [key]: EMPTY })}>
-              두 장 빼기
+              사진 두 장 삭제
             </Button>
           ) : null}
         </div>

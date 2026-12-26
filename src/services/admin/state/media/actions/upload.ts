@@ -24,7 +24,7 @@ export const uploadActions = action<MediaActions>(({ state }) => {
         const [url, thumb] = await Promise.all([store(full.blob), store(small.blob)])
         return { url, thumb, width: full.width, height: full.height }
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : '사진을 올리지 못했어요.')
+        toast.error(error instanceof Error ? error.message : '사진을 올리지 못했습니다.')
         return null
       } finally {
         this.model.uploading -= 1

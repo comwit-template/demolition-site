@@ -33,7 +33,7 @@ const input: InquiryInput = {
   elevator: '없음',
   wantedDate: '2027-01-15',
   workHours: '저녁 이후',
-  built: '그 뒤',
+  built: '2009년부터',
   asbestosReport: '없음',
   area: '서울 마포구',
   phone: '010-0000-0000',
@@ -72,7 +72,7 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
     id,
     phone: '010-0000-0000',
     sizeLabel: '18평',
-    scopeLabel: '전체',
+    scopeLabel: '전체 철거',
     floorLabel: '2층, 엘리베이터 없음',
     dateLabel: '2027. 1. 15.',
     message: '간판은 남겨 주세요.',
@@ -101,7 +101,7 @@ it('보고 온 사례의 제목이 보이고, 방문 날짜와 메모를 적어 
   const [listed] = (await adminInquiry.findAll({ status: null }, page)).items
   expect(listed).toMatchObject({
     sizeLabel: '평수 모름',
-    dateLabel: '아직 안 정함',
+    dateLabel: '미정',
     work: { id: workId, title: item.title },
     note: { visitAt: '2027-01-12T14:00', memo: '승강기 크기 재기' },
   })

@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { QuoteLinks } from '@/services/app/_components'
 import { useSite } from '@/services/app/state/site'
 import { CallDock } from './call-dock'
 import { Footer } from './footer'
@@ -15,15 +16,17 @@ export function AppLayoutClient({ children }: { children: React.ReactNode }) {
   if (!site.content.data)
     return (
       <main className="grid min-h-dvh place-items-center px-6 text-center">
-        <h1 className="text-title-lg">아직 업체 정보를 넣지 않았어요.</h1>
+        <h1 className="text-title-lg">업체 정보를 준비하고 있습니다.</h1>
       </main>
     )
   return (
     <div className={styles.site} data-dock={dock} id="top">
-      <Header />
-      <main>{children}</main>
-      <Footer />
-      {dock ? <CallDock /> : null}
+      <QuoteLinks>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        {dock ? <CallDock /> : null}
+      </QuoteLinks>
     </div>
   )
 }

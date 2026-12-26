@@ -28,7 +28,7 @@ export function WorkList() {
         </div>
       ) : (
         <div className="mt-8 border-y border-border py-16 text-center">
-          <p className="heading-item">이 조건의 현장은 아직 올리지 않았어요</p>
+          <p className="heading-item">조건에 맞는 현장 사례가 없습니다</p>
           {work.filter.space || work.filter.band ? (
             <Button
               variant="plain"

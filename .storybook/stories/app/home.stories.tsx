@@ -36,3 +36,23 @@ export const NoPrice: Story = {
     await expect(await within(canvasElement).findByText(siteCopy.similar.none)).toBeVisible()
   },
 }
+
+export const QuoteConditions: Story = {
+  name: '사무실 32평, 부분 철거 문의',
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(await canvas.findByRole('button', { name: '사무실' }))
+    const size = canvas.getByLabelText('평수')
+    await userEvent.clear(size)
+    await userEvent.type(size, '32')
+    await userEvent.click(canvas.getByRole('button', { name: '부분 철거' }))
+    await expect(await canvas.findByText(siteCopy.similar.partial)).toBeVisible()
+    const links = canvasElement.querySelectorAll<HTMLAnchorElement>('a[href^="/contact"]')
+    await expect(links.length).toBeGreaterThan(0)
+    for (const link of links) {
+      await expect(Object.fromEntries(new URL(link.href).searchParams)).toEqual({
+        space: '사무실', size: '32', scope: 'part',
+      })
+    }
+  },
+}

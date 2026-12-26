@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { sampleSite } from '@/lib/site-mode'
 import { siteCopy } from '@/lib/site'
 import { useContent } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
@@ -35,6 +36,11 @@ export default function ContactPage() {
           {company.hours ? <span className="text-muted-foreground">{company.hours}</span> : null}
         </p>
       </header>
+      {sampleSite && !inquiry.sent ? (
+        <p className="copy mb-6 border-l-2 border-primary bg-cement px-4 py-3">
+          견적 문의 체험용 화면입니다. 실제 접수는 받지 않습니다. 예시 연락처와 사진을 사용해 주세요.
+        </p>
+      ) : null}
       {inquiry.sent ? (
         <ContactSent
           sent={inquiry.sent}

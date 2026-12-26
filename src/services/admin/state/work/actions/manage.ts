@@ -9,7 +9,7 @@ import { work } from '../model'
 import type { WorkActions } from '../types'
 
 const toastError = (error: unknown) =>
-  toast.error(error instanceof Error ? error.message : '저장하지 못했어요.')
+  toast.error(error instanceof Error ? error.message : '저장하지 못했습니다. 다시 시도해 주세요.')
 
 export const manageActions = action<WorkActions, AppContext>(({ state, context }) => {
   class ManageActions {
@@ -31,7 +31,7 @@ export const manageActions = action<WorkActions, AppContext>(({ state, context }
       try {
         const saved = await api.save(id, input)
         this.model.detail.set({ ...input, id: saved }, { arg: saved })
-        await this.finish(id ? '사례를 고쳤어요.' : '사례를 등록했어요.')
+        await this.finish(id ? '사례를 수정했습니다.' : '사례를 등록했습니다.')
       } finally {
         this.model.isSaving = false
       }
@@ -52,14 +52,14 @@ export const manageActions = action<WorkActions, AppContext>(({ state, context }
     async remove(id: string) {
       const confirmed = await popup.confirm({
         title: '사례를 지울까요?',
-        description: '홈페이지에서 바로 사라져요. 잠깐 내리려면 공개를 꺼 주세요.',
+        description: '잠시 숨기려면 ‘홈페이지에 공개’를 꺼 주세요.',
         destructive: true,
       })
       if (!confirmed) return
       this.model.isSaving = true
       try {
         await api.remove(id)
-        await this.finish('사례를 지웠어요.')
+        await this.finish('사례를 삭제했습니다.')
       } finally {
         this.model.isSaving = false
       }

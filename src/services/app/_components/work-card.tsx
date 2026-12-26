@@ -1,14 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { formatPrice, workLine, type WorkBrief } from '@/lib/site'
+import { formatPrice, siteCopy, workLine, type WorkBrief } from '@/lib/site'
 import { SplitPhoto } from './split-photo'
 
 export function WorkCard({ work }: { work: WorkBrief }) {
   return (
     <Link href={`/works/${work.id}`} className="group block">
       <SplitPhoto work={work} />
-      <p className="figures mt-3 text-[14px] text-muted-foreground">{workLine(work)}</p>
+      <p className="figures mt-3 text-[14px] text-muted-foreground">{workLine(work)} · {siteCopy.scopes[work.scope]}</p>
       <h3 className="mt-0.5 text-[16px] leading-snug font-[650] tracking-[-0.02em] underline-offset-4 group-hover:underline pc:text-[18px]">
         {work.title}
       </h3>

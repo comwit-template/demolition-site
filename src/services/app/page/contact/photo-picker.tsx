@@ -30,11 +30,11 @@ export function PhotoPicker({
     <div className="grid max-w-[640px] grid-cols-3 gap-2 min-[600px]:grid-cols-4">
       {photos.map((photo, index) => (
         <div key={photo.url} className="relative aspect-square">
-          <img src={photo.url} alt={`고른 사진 ${index + 1}`} className="size-full object-cover" />
+          <img src={photo.url} alt={`첨부 사진 ${index + 1}`} className="size-full object-cover" />
           <Button
             variant="plain"
             size="none"
-            aria-label={`사진 ${index + 1} 빼기`}
+            aria-label={`사진 ${index + 1} 삭제`}
             className="absolute top-0 right-0 size-11 bg-foreground text-white hover:bg-soft-foreground"
             onClick={() => {
               URL.revokeObjectURL(photo.url)
@@ -53,7 +53,7 @@ export function PhotoPicker({
           onClick={() => input.current?.click()}
         >
           <CameraIcon className="size-7" />
-          사진 넣기
+          사진 첨부
         </Button>
       ) : null}
       <Input

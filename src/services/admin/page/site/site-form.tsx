@@ -19,9 +19,9 @@ import { StepList } from './step-list'
 const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
-  ['sms', '사진 받을 문자 번호'],
+  ['sms', '문자 수신 번호'],
   ['email', '이메일'],
-  ['area', '다니는 지역'],
+  ['area', '시공 지역'],
   ['hours', '영업시간'],
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
@@ -29,10 +29,10 @@ const COMPANY = [
 ] as const
 const OPTIONAL = ['sms', 'email', 'hours']
 const RECORDS = [
-  ['licenseName', '건설업 등록 이름'],
+  ['licenseName', '건설업 등록 업종'],
   ['licenseNumber', '건설업 등록 번호'],
-  ['wasteName', '폐기물을 맡기는 업체'],
-  ['wasteNumber', '그 업체의 허가번호'],
+  ['wasteName', '폐기물 처리 업체'],
+  ['wasteNumber', '폐기물 처리 업체 허가번호'],
 ] as const
 
 const filled = (lines: string[]) => lines.filter((item) => item.trim())
@@ -74,7 +74,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
 
       <AdminSection
         title="첫 화면"
-        description={`전후 사진은 ${siteCopy.nav.works}에서 ‘첫 화면에 쓰기’를 켠 곳이 나와요.`}
+        description={`${siteCopy.nav.works}에서 ‘첫 화면에 표시’를 선택한 사례의 전후 사진을 사용합니다.`}
       >
         <TextField label="제목" required>
           <Input
@@ -99,7 +99,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
               key={key}
               label={label}
               required={!OPTIONAL.includes(key)}
-              helperText={key === 'sms' ? '비우면 전화번호로 받아요.' : undefined}
+              helperText={key === 'sms' ? '비워 두면 대표 전화번호를 사용합니다.' : undefined}
               className={key === 'address' ? 'sm:col-span-2' : undefined}
             >
               <Input
@@ -111,7 +111,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
         </div>
       </AdminSection>
 
-      <AdminSection title="등록 정보" description="비워 두면 화면에 나오지 않아요.">
+      <AdminSection title="등록 정보" description="입력한 항목만 홈페이지에 표시합니다.">
         <div className="grid gap-4 sm:grid-cols-2">
           {RECORDS.map(([key, label]) => (
             <TextField key={key} label={label}>
@@ -134,7 +134,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
 
       <PriceSection price={price} onChange={(change) => patch('price', change)} />
 
-      <AdminSection title="공사하는 날">
+      <AdminSection title="철거 작업 순서">
         <StepList
           steps={draft.steps}
           photo={draft.services[0].image}
@@ -163,7 +163,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
         </TextField>
       </AdminSection>
 
-      <AdminSection title="자주 묻는 것">
+      <AdminSection title="자주 묻는 질문">
         <FaqList
           faq={draft.faq}
           onChange={(faq) => setDraft((current) => ({ ...current, faq }))}
@@ -196,7 +196,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
               />
               {about[key] ? (
                 <Button variant="ghost" size="sm" onClick={() => patch('about', { [key]: null })}>
-                  사진 빼기
+                  사진 삭제
                 </Button>
               ) : null}
             </div>

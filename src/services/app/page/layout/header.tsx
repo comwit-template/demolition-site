@@ -7,7 +7,7 @@ import { MenuIcon, XIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { actionButton, Brand, useContent } from '@/services/app/_components'
+import { actionButton, Brand, useContent, useQuoteLinks } from '@/services/app/_components'
 
 const links = [
   ['/works', siteCopy.nav.works],
@@ -18,6 +18,7 @@ const links = [
 ] as const
 
 export function Header() {
+  const linksTo = useQuoteLinks()
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const { company } = useContent()
@@ -40,7 +41,7 @@ export function Header() {
         {links.map(([href, label]) => (
           <Link
             key={href}
-            href={href}
+            href={linksTo.resolve(href)}
             aria-current={current(href)}
             className="flex h-full items-center border-y-2 border-transparent text-[16px] font-[550] tracking-[-0.02em] hover:border-b-border-strong aria-[current=page]:border-b-foreground"
           >
@@ -57,7 +58,7 @@ export function Header() {
         </a>
         {/* 문의 화면에는 단계를 넘기는 단추가 있어 같은 색 단추를 겹쳐 두지 않는다. */}
         {pathname.startsWith('/contact') ? null : (
-          <Link href="/contact" className={cn(actionButton(), 'h-11 px-5 text-[15px]')}>
+          <Link href={linksTo.contact} className={cn(actionButton(), 'h-11 px-5 text-[15px]')}>
             {siteCopy.quote}
           </Link>
         )}
@@ -82,7 +83,7 @@ export function Header() {
         {[...links, ['/contact', siteCopy.nav.contact] as const].map(([href, label]) => (
           <Link
             key={href}
-            href={href}
+            href={linksTo.resolve(href)}
             aria-current={current(href)}
             className="flex h-[52px] items-center border-t border-border text-[17px] font-[600] first:border-t-0 aria-[current=page]:text-primary"
           >

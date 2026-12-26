@@ -42,7 +42,7 @@ export default function Inquiries() {
       {inquiry.list.isLoading ? (
         <Skeleton className="h-80 w-full rounded-card" />
       ) : inquiry.list.isError ? (
-        <EmptyState title="문의를 불러오지 못했어요" description="잠시 뒤에 새로고침해 주세요." />
+        <EmptyState title="문의를 불러오지 못했습니다" description="잠시 뒤에 새로고침해 주세요." />
       ) : items.length ? (
         <ul
           className={cn(adminCardRaised, 'divide-y divide-border overflow-hidden')}
@@ -84,7 +84,7 @@ export default function Inquiries() {
         </ul>
       ) : (
         <EmptyState
-          title={inquiry.status ? '이 상태의 문의가 없어요' : '아직 들어온 문의가 없어요'}
+          title={inquiry.status ? '조건에 맞는 문의가 없습니다' : '아직 접수한 문의가 없습니다'}
         />
       )}
       <Pager page={page} totalPages={totalPages} onChange={inquiry.actions.setPage} />

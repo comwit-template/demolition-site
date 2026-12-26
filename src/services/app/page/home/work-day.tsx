@@ -12,7 +12,7 @@ export function WorkDay() {
   return (
     <section className="border-t border-border px-(--gutter) py-14 pc:py-20">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="heading-section">한 현장의 하루</h2>
+        <h2 className="heading-section">철거 작업 순서</h2>
         <Link href="/process" className={textLink}>
           {siteCopy.nav.process}
           <ArrowRightIcon />

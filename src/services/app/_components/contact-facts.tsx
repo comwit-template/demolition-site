@@ -8,11 +8,11 @@ export function ContactFacts({ className }: { className?: string }) {
   const { company, records } = useContent()
   const waste = [records.wasteName, records.wasteNumber].filter(Boolean).join(' ')
   const rows = [
-    ['다니는 지역', company.area],
+    ['시공 지역', company.area],
     ['영업시간', company.hours],
     ['주소', company.address],
     ['건설업 등록', [records.licenseName, records.licenseNumber].filter(Boolean).join(' ')],
-    ['폐기물', waste ? `${waste}에 맡겨요` : '허가받은 수집·운반 업체에 맡겨요'],
+    ['폐기물 처리', waste || '허가받은 수집·운반 업체에 위탁'],
   ].filter(([, value]) => value)
   return (
     <dl className={cn('border-t border-foreground', className)}>

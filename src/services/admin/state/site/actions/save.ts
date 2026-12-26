@@ -6,7 +6,7 @@ import { site } from '../model'
 import type { SiteActions } from '../types'
 
 const toastError = (error: unknown) =>
-  toast.error(error instanceof Error ? error.message : '저장하지 못했어요.')
+  toast.error(error instanceof Error ? error.message : '저장하지 못했습니다. 다시 시도해 주세요.')
 
 export const saveActions = action<SiteActions>(({ state }) => {
   class SaveActions {
@@ -18,7 +18,7 @@ export const saveActions = action<SiteActions>(({ state }) => {
       try {
         await api.save(content)
         this.model.content.set(content)
-        toast.success('저장했어요. 홈페이지에 바로 보여요.')
+        toast.success('홈페이지에 변경 사항을 반영했습니다.')
       } finally {
         this.model.isSaving = false
       }

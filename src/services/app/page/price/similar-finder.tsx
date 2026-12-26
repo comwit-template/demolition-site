@@ -10,7 +10,9 @@ import {
   asOptions,
   Choices,
   conditionQuery,
+  missingPrice,
   SizeField,
+  useQuoteQuery,
   useSimilar,
   WorkCard,
 } from '@/services/app/_components'
@@ -29,6 +31,7 @@ export function SimilarFinder() {
   const [size, setSize] = useState<number | null>(Number(params.get('size')?.match(/^\d{1,4}$/)?.[0]) || 18)
   const [scope, setScope] = useState<Scope>(scopes.find((item) => item === params.get('scope')) ?? 'all')
   const condition = { space, size, scope }
+  useQuoteQuery(conditionQuery(condition))
   const found = useSimilar(condition)
   const { similar, form } = siteCopy
   return (
@@ -55,7 +58,7 @@ export function SimilarFinder() {
           />
           <Link
             href={`/contact${conditionQuery(condition)}`}
-            className={cn(actionButton(), 'mt-5 w-full')}
+            className={cn(actionButton(), 'mt-5 hidden w-full pc:flex')}
           >
             {similar.action}
           </Link>
@@ -64,7 +67,7 @@ export function SimilarFinder() {
           {found ? (
             <>
               <p className="figures copy text-soft-foreground">
-                {found.sameSpaces ? `비슷한 현장 ${found.works.length}곳` : similar.otherSpaces}
+                {found.sameSpaces ? `비슷한 현장 ${found.works.length}곳의 공사비와 기간` : similar.otherSpaces}
               </p>
               <p className="figures mt-0.5 flex flex-wrap items-baseline gap-x-4">
                 <strong className="text-[30px] leading-tight font-[650] tracking-[-0.035em] pc:text-[40px]">
@@ -81,9 +84,9 @@ export function SimilarFinder() {
             </>
           ) : (
             <>
-              <p className="heading-section">{similar.none}</p>
+              <p className="heading-section">{missingPrice(condition)}</p>
               <p className="copy mt-2 text-soft-foreground">
-                올려 둔 현장 가운데 조건이 비슷한 곳이 두 곳이 안 돼요. 사진을 보내 주시면 보고 말씀드려요.
+                {similar.photo}
               </p>
             </>
           )}

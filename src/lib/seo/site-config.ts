@@ -13,7 +13,7 @@ export const siteConfig = {
   title: `${name} | 상가·사무실 철거와 원상복구`,
   /** Default description for search results and OG. */
   description:
-    "서울, 경기, 인천의 상가와 사무실 철거, 원상복구. 비슷한 현장의 금액과 기간을 먼저 보고 사진으로 견적을 받아 보세요.",
+    "서울·경기·인천 상가와 사무실 철거, 원상복구. 비슷한 현장의 공사비와 기간을 비교하고 사진으로 견적을 문의할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

@@ -36,7 +36,7 @@ export default function Works() {
       {work.list.isLoading ? (
         <Skeleton className="h-96 w-full rounded-card" />
       ) : work.list.isError ? (
-        <EmptyState title="사례를 불러오지 못했어요" description="잠시 뒤에 새로고침해 주세요." />
+        <EmptyState title="사례를 불러오지 못했습니다" description="잠시 뒤에 새로고침해 주세요." />
       ) : items.length ? (
         <ul
           className={cn(adminCardRaised, 'divide-y divide-border overflow-hidden')}
@@ -69,7 +69,7 @@ export default function Works() {
                       </Chip>
                     ) : null}
                   </span>
-                  <span className="block text-body-sm text-muted-foreground">{[item.area, workLine(item), item.price === null ? '금액 숨김' : formatPrice(item.price)].join(' · ')}</span>
+                  <span className="block text-body-sm text-muted-foreground">{[item.area, workLine(item), item.price === null ? '공사비 비공개' : formatPrice(item.price)].join(' · ')}</span>
                 </span>
                 {item.published ? null : (
                   <Chip size="sm" variant="soft" tone="neutral">
@@ -102,8 +102,8 @@ export default function Works() {
         </ul>
       ) : (
         <EmptyState
-          title="등록한 사례가 없어요"
-          description="전과 후 사진 두 장이면 등록할 수 있어요."
+          title="등록한 사례가 없습니다"
+          description="철거 전후 사진과 공사 정보를 등록해 주세요."
         />
       )}
       <Pager page={page} totalPages={totalPages} onChange={work.actions.setPage} />

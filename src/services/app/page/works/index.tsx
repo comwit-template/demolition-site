@@ -8,7 +8,7 @@ export default function WorksPage({ children }: { children: React.ReactNode }) {
   return (
     <>
       <PageHead title={siteCopy.nav.works}>
-        업종과 평수를 고르면 우리 가게와 비슷한 곳만 볼 수 있어요. 금액은 {siteCopy.work.priceNote}이에요.
+        업종과 평수별로 철거 전후와 공사비를 비교할 수 있습니다. 공사비는 {siteCopy.work.priceNote} 기준입니다.
       </PageHead>
       <section className="px-(--gutter) pb-20 pc:pb-28">{children}</section>
     </>

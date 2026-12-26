@@ -31,7 +31,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('현재 온라인 접수가 어렵습니다. 전화로 문의해 주세요.')
 
   const id = await inquiryRepository.create(parsed.data)
   try {

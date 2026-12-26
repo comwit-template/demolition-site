@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { siteCopy } from '@/lib/site'
+import { scopes, siteCopy, type Scope } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import {
   actionButton,
@@ -12,6 +12,7 @@ import {
   SimilarResult,
   SizeField,
   textLink,
+  useQuoteQuery,
   useSimilar,
 } from '@/services/app/_components'
 import styles from './hero.module.css'
@@ -20,9 +21,11 @@ import styles from './hero.module.css'
 export function SimilarPanel() {
   const [space, setSpace] = useState<string>(siteCopy.spaces[0])
   const [size, setSize] = useState<number | null>(18)
-  const condition = { space, size, scope: 'all' } as const
+  const [scope, setScope] = useState<Scope>('all')
+  const condition = { space, size, scope }
   const found = useSimilar(condition)
   const query = conditionQuery(condition)
+  useQuoteQuery(query)
   return (
     <div className={styles.choose}>
       <div>
@@ -34,10 +37,18 @@ export function SimilarPanel() {
           className={styles.spaces}
         />
         <SizeField value={size} onChange={setSize} className={styles.size} />
+        <Choices
+          label={siteCopy.form.scope}
+          options={scopes.map((value) => ({ value, label: siteCopy.scopes[value] }))}
+          value={scope}
+          onChange={(value) => setScope(value)}
+          className="mt-1.5 grid grid-cols-3 gap-1.5"
+          chipClassName="px-0"
+        />
       </div>
-      <SimilarResult found={found} className={styles.result} />
+      <SimilarResult condition={condition} found={found} className={styles.result} />
       <div className={styles.actions}>
-        <Link href={`/contact${query}`} className={cn(actionButton(), 'px-5 pc:h-12 pc:text-[15px]')}>
+        <Link href={`/contact${query}`} className={cn(actionButton(), 'hidden px-5 pc:flex pc:h-12 pc:text-[15px]')}>
           {siteCopy.similar.action}
         </Link>
         <Link href={`/price${query}`} className={cn(textLink, 'pc:text-[14px]')}>

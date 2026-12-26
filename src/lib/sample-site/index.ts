@@ -39,7 +39,7 @@ export const sampleInquiry: InquiryAPI = {
     try {
       localStorage.setItem(SAMPLE_INQUIRY_KEY, JSON.stringify(input))
     } catch {
-      // 저장을 막은 브라우저나 미리보기 창에서도 접수 화면까지는 볼 수 있어야 한다.
+      throw new Error('이 브라우저에서 저장을 허용하지 않습니다. 저장 설정을 확인한 뒤 다시 시도해 주세요.')
     }
     return { id: 'sample', tickets: [] }
   },

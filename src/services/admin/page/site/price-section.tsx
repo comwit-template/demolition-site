@@ -20,9 +20,9 @@ export function PriceSection({
     <AdminSection title={siteCopy.nav.price}>
       <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
         <span>
-          비슷한 현장 금액 보이기
+          비슷한 현장의 공사비 표시
           <span className="mt-0.5 block font-normal text-muted-foreground">
-            금액을 적은 공개 사례가 두 곳 이상 비슷할 때만 나와요.
+            비슷한 공개 사례 중 공사비를 입력한 현장이 두 곳 이상일 때 표시합니다.
           </span>
         </span>
         <Switch
@@ -33,8 +33,8 @@ export function PriceSection({
       <div className="grid gap-4 sm:grid-cols-2">
         {(
           [
-            ['included', '견적에 들어가는 것'],
-            ['excluded', '따로 정하는 것'],
+            ['included', '기본 견적 포함 항목'],
+            ['excluded', '별도 협의 항목'],
           ] as const
         ).map(([key, label]) => (
           <TextField key={key} label={label} helperText="한 줄에 하나씩, 8개까지 적어 주세요.">
@@ -46,7 +46,7 @@ export function PriceSection({
           </TextField>
         ))}
       </div>
-      <h3 className="pt-2 text-title-sm">값을 바꾸는 것</h3>
+      <h3 className="pt-2 text-title-sm">공사비에 영향을 주는 조건</h3>
       <ItemList
         name="항목"
         items={price.factors}

@@ -39,7 +39,7 @@ export function InquiryNoteForm({
         <Textarea
           value={memo}
           maxLength={1000}
-          placeholder="손님에게는 보이지 않아요."
+          placeholder="상담 내용이나 방문 시 확인할 사항"
           onChange={(event) => setMemo(event.target.value)}
         />
       </TextField>

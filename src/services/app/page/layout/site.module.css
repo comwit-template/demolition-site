@@ -17,6 +17,9 @@
 .site main {
   flex: 1;
 }
+.site :focus-visible {
+  scroll-margin-block: calc(var(--bar) + 8px) calc(var(--dock) + 8px);
+}
 .site [id] {
   scroll-margin-top: calc(var(--bar) + 20px);
 }

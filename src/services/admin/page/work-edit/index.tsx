@@ -14,7 +14,7 @@ export default function WorkEdit() {
   return (
     <AdminPage width="4xl">
       <AdminPageHeader
-        title={id ? '사례 고치기' : '사례 등록'}
+        title={id ? '사례 수정' : '사례 등록'}
         backHref={adminRoutes.works}
         backLabel="현장 사례"
       />
@@ -26,6 +26,6 @@ export default function WorkEdit() {
 function SavedWork({ id }: { id: string }) {
   const work = useAdminWork((state) => ({ detail: state.detail.load(id) }))
   if (work.detail.isLoading) return <Skeleton className="h-[640px] w-full rounded-card" />
-  if (!work.detail.data) return <EmptyState title="없는 사례예요" />
+  if (!work.detail.data) return <EmptyState title="사례를 찾을 수 없습니다" />
   return <WorkForm key={id} work={work.detail.data} />
 }

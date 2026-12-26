@@ -68,9 +68,9 @@ export function InquirySheet() {
                 {[
                   [form.area.label, item.area],
                   [form.size.label, item.sizeLabel],
-                  ['범위', item.scopeLabel],
+                  ['공사 범위', item.scopeLabel],
                   [siteCopy.work.floor, item.floorLabel],
-                  ['비워야 하는 날', item.dateLabel],
+                  ['철거 완료 희망일', item.dateLabel],
                   [form.hours.label, item.workHours],
                   [form.built.label, item.built],
                   [form.asbestos.label, item.asbestosReport],
@@ -84,7 +84,7 @@ export function InquirySheet() {
                 ))}
                 {item.work ? (
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="shrink-0 text-muted-foreground">보고 온 사례</dt>
+                    <dt className="shrink-0 text-muted-foreground">참고 사례</dt>
                     <dd className="text-right font-semibold">
                       <Link
                         href={`${adminRoutes.works}/${item.work.id}`}
@@ -124,7 +124,7 @@ export function InquirySheet() {
                 onClick={() => inquiry.actions.remove(item.id)}
               >
                 <Trash2Icon />
-                문의 지우기
+                문의 삭제
               </Button>
             </div>
           </>

@@ -46,7 +46,7 @@ export function ServiceList({
                 onChange={(event) => replace({ body: event.target.value })}
               />
             </TextField>
-            <TextField label="걷어 내는 것" helperText="한 줄에 하나씩, 8개까지 적어 주세요.">
+            <TextField label="주요 작업 항목" helperText="한 줄에 하나씩, 8개까지 적어 주세요.">
               <Textarea
                 value={service.items.join('\n')}
                 onChange={(event) => replace({ items: event.target.value.split('\n') })}

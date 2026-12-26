@@ -12,15 +12,15 @@ const line = (max: number) =>
   z
     .string()
     .trim()
-    .min(1, '비어 있는 칸이 있어요.')
-    .max(max, `${max}자까지 쓸 수 있어요.`)
+    .min(1, '필수 항목을 입력해 주세요.')
+    .max(max, `${max}자까지 입력할 수 있습니다.`)
 /** 비우면 화면에 나오지 않는 칸. */
-const optional = (max: number) => z.string().trim().max(max, `${max}자까지 쓸 수 있어요.`)
+const optional = (max: number) => z.string().trim().max(max, `${max}자까지 입력할 수 있습니다.`)
 const phoneNumber = /^[0-9-]*$/
-const PHONE_ERROR = '전화번호는 숫자와 -만 쓸 수 있어요.'
+const PHONE_ERROR = '전화번호에는 숫자와 하이픈만 입력해 주세요.'
 
 export const photoSchema = z.object({
-  url: z.string().max(500).regex(/^(https:\/\/|\/[^/])/, '사진 주소가 올바르지 않아요.'),
+  url: z.string().max(500).regex(/^(https:\/\/|\/[^/])/, '사진 주소를 확인해 주세요.'),
   width: z.number().int().positive().max(10000),
   height: z.number().int().positive().max(10000),
   thumb: z.string().max(500).regex(/^(https:\/\/|\/[^/])/).optional(),
@@ -97,9 +97,9 @@ export const workSchema = z.object({
   elevator: z.boolean().nullable(),
   scope: z.enum(scopes),
   summary: line(300),
-  tasks: z.array(line(30)).min(1, '걷어 낸 것을 하나 이상 적어 주세요.').max(10),
+  tasks: z.array(line(30)).min(1, '철거 항목을 하나 이상 입력해 주세요.').max(10),
   kept: z.array(line(30)).max(6),
-  photos: z.array(staged).min(2, '전과 후 사진이 한 장씩은 있어야 해요.').max(8),
+  photos: z.array(staged).min(2, '철거 전후 사진을 한 장씩 등록해 주세요.').max(8),
   /** 첫 화면에만 쓰는 사진. PC는 12:7, 휴대폰은 4:5. 없으면 위 사진을 자리에 맞춰 쓴다. */
   cover: z.object({ wide: pair.nullable(), tall: pair.nullable() }).nullable(),
   /** 첫 화면에 쓰는 사례. 한 곳만 켜진다. */
@@ -142,26 +142,26 @@ export const inquirySpaces = [...siteCopy.spaces, siteCopy.otherSpace] as const
 export const inquirySchema = z.object({
   space: z.enum(inquirySpaces, '업종을 골라 주세요.'),
   /** null 은 모른다는 답이다. */
-  size: z.number('평수를 적거나 모른다고 골라 주세요.').int().min(1).max(9999).nullable(),
-  scope: z.enum(scopes, '어디까지 철거하는지 골라 주세요.'),
-  floor: z.enum(form.floor.options, '층을 골라 주세요.'),
+  size: z.number('평수를 입력하거나 ‘평수 모름’을 선택해 주세요.').int().min(1).max(9999).nullable(),
+  scope: z.enum(scopes, '공사 범위를 선택해 주세요.'),
+  floor: z.enum(form.floor.options, '현장 층수를 선택해 주세요.'),
   /** 1층은 묻지 않아 null 이다. */
   elevator: z.enum(form.elevator.options, '엘리베이터가 있는지 골라 주세요.').nullable(),
   /** YYYY-MM-DD. null 은 아직 안 정했다는 답이다. */
   wantedDate: z
-    .string('날짜를 고르거나 아직 안 정했다고 골라 주세요.')
+    .string('철거 완료 희망일을 입력하거나 ‘미정’을 선택해 주세요.')
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullable(),
   workHours: z.enum(form.hours.options, '작업할 수 있는 시간을 골라 주세요.'),
-  built: z.enum(form.built.options, '건물을 지은 때를 골라 주세요.'),
-  asbestosReport: z.enum(form.asbestos.options, '결과서가 있는지 골라 주세요.'),
-  area: z.string().trim().min(2, '지역을 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
+  built: z.enum(form.built.options, '건축 시기를 선택해 주세요.'),
+  asbestosReport: z.enum(form.asbestos.options, '석면 조사 결과서 유무를 선택해 주세요.'),
+  area: z.string().trim().min(2, '현장 지역을 두 글자 이상 입력해 주세요.').max(60, '60자까지 입력할 수 있습니다.'),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-  message: z.string().trim().max(500, '500자까지 쓸 수 있어요.'),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  message: z.string().trim().max(500, '500자까지 입력할 수 있습니다.'),
+  agreed: z.literal(true, '개인정보 수집과 이용에 동의해 주세요.'),
   /** 보고 온 사례. */
   workId: workId.nullable(),
 })
@@ -170,17 +170,17 @@ export type InquiryInput = z.infer<typeof inquirySchema>
 /** 앞의 값은 DB에 저장된다. new, talking, done 은 처음부터 쓰던 값이라 이름을 바꾸지 않는다. */
 export const inquiryStatuses = {
   new: '새 문의',
-  talking: '통화함',
+  talking: '전화 상담',
   visit: '방문 예정',
-  quoted: '견적 보냄',
+  quoted: '견적 발송',
   won: '계약',
-  done: '끝',
+  done: '상담 종료',
 } as const
 export type InquiryStatus = keyof typeof inquiryStatuses
 
 export const inquiryNoteSchema = z.object({
   /** YYYY-MM-DDTHH:mm. 비우면 잡지 않은 것이다. */
   visitAt: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)]),
-  memo: z.string().trim().max(1000, '1,000자까지 쓸 수 있어요.'),
+  memo: z.string().trim().max(1000, '1,000자까지 입력할 수 있습니다.'),
 })
 export type InquiryNote = z.infer<typeof inquiryNoteSchema>

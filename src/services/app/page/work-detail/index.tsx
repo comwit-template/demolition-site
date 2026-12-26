@@ -6,16 +6,17 @@ import { ArrowLeftIcon } from '@comwit/ui/icons'
 import { formatFloor, formatPrice, formatSize, siteCopy, type WorkView } from '@/lib/site'
 import { keepPreviousKey } from '@/lib/state'
 import { cn } from '@/lib/utils'
-import { actionButton, ComparePhoto, conditionQuery, textLink } from '@/services/app/_components'
+import { actionButton, ComparePhoto, conditionQuery, textLink, useQuoteQuery } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import { Related } from './related'
 
-const { work: words, nav, scopeNames } = siteCopy
+const { work: words, nav, scopes } = siteCopy
 
 export default function WorkDetail() {
   const { id } = useParams<{ id?: string }>()
   const work = useWork((state) => ({ detail: state.detail.suspend(id ?? keepPreviousKey) }))
   const item = work.detail.data
+  useQuoteQuery(item ? conditionQuery(item, item.id) : '')
   if (!item) return id == null && !work.detail.isSuccess ? null : <WorkNotFound />
   const between = item.photos.slice(1, -1)
   return (
@@ -27,7 +28,7 @@ export default function WorkDetail() {
         </Link>
         <h1 className="heading-page mt-1">{item.title}</h1>
         <p className="figures copy mt-1.5 text-soft-foreground">
-          {item.area} · {item.space} · {scopeNames[item.scope]}
+          {item.area} · {item.space} · {scopes[item.scope]}
         </p>
       </header>
       <div className="pc:grid pc:grid-cols-[minmax(0,1fr)_380px] pc:items-start pc:gap-12 pc:px-(--gutter)">
@@ -46,7 +47,7 @@ export default function WorkDetail() {
           </div>
           {between.length ? (
             <section className="mt-12 pc:mt-16">
-              <h2 className="heading-section max-pc:px-(--gutter)">진행하는 동안</h2>
+              <h2 className="heading-section max-pc:px-(--gutter)">철거 과정</h2>
               <div className={cn('mt-4 grid gap-3 pc:gap-5', between.length > 1 && 'min-[600px]:grid-cols-2')}>
                 {between.map(({ label, image }) => (
                   <img
@@ -63,7 +64,7 @@ export default function WorkDetail() {
             </section>
           ) : null}
           <section className="mt-12 max-pc:px-(--gutter) pc:mt-16">
-            <h2 className="heading-section">현장에서 신경 쓴 일</h2>
+            <h2 className="heading-section">주요 작업 내용</h2>
             <p className="copy mt-3 max-w-[40em] text-soft-foreground">{item.summary}</p>
           </section>
         </div>
@@ -73,7 +74,7 @@ export default function WorkDetail() {
             href={`/contact${conditionQuery(item, item.id)}`}
             className={cn(actionButton(), 'w-full pc:mt-6')}
           >
-            이런 공간 견적 받기
+            이 사례로 견적 문의
           </Link>
         </aside>
       </div>
@@ -130,7 +131,7 @@ function Lines({ title, items }: { title: string; items: string[] }) {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-28">
-      <h1 className="heading-page">없는 사례예요</h1>
+      <h1 className="heading-page">현장 사례를 찾을 수 없습니다</h1>
       <Link href="/works" className={cn(actionButton({ tone: 'line' }), 'mt-6')}>
         {nav.works} 보기
       </Link>

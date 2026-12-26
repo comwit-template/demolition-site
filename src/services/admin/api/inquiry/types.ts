@@ -21,14 +21,14 @@ export type InquiryItem = {
   scopeLabel: string
   /** 3층 이상, 엘리베이터 있음 */
   floorLabel: string
-  /** 비워야 하는 날. 2027. 1. 15. */
+  /** 철거 완료 희망일. 2027. 1. 15. */
   dateLabel: string
   workHours: string
   built: string
   asbestosReport: string
   message: string
   phone: string
-  /** 보고 온 사례. */
+  /** 참고 사례. */
   work: { id: string; title: string } | null
   note: InquiryNote
   photos: ImageAsset[]

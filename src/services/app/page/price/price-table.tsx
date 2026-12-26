@@ -16,7 +16,7 @@ export function PriceTable() {
   if (!rows.length) return null
   return (
     <section className="px-(--gutter) py-14 pc:py-20">
-      <h2 className="heading-section">업종별 현장 금액</h2>
+      <h2 className="heading-section">업종별 공사비 사례</h2>
       <p className="copy-small mt-2 text-muted-foreground">{siteCopy.work.priceNote}</p>
       <table className="mt-5 w-full border-t border-foreground text-left pc:mt-7">
         <thead className="text-[14px] text-muted-foreground max-[599px]:sr-only">
@@ -26,7 +26,7 @@ export function PriceTable() {
             <th scope="col">범위</th>
             <th scope="col" className="text-right">평수</th>
             <th scope="col" className="text-right">기간</th>
-            <th scope="col" className="text-right">금액</th>
+            <th scope="col" className="text-right">공사비</th>
           </tr>
         </thead>
         <tbody className="figures text-[16px] max-[599px]:block">
@@ -39,6 +39,7 @@ export function PriceTable() {
                 <span className={rows[index - 1]?.space === item.space ? 'min-[600px]:sr-only' : undefined}>
                   {item.space}
                 </span>
+                <span className="min-[600px]:hidden"> · {siteCopy.scopes[item.scope]}</span>
               </td>
               <td className="font-[600] max-[599px]:col-start-1 max-[599px]:row-start-2">
                 <Link href={`/works/${item.id}`} className="underline-offset-4 hover:underline">
@@ -49,6 +50,7 @@ export function PriceTable() {
               <td className="text-right text-soft-foreground max-[599px]:text-[14px]">
                 {formatSize(item.size)}
                 <span className="min-[600px]:hidden"> · {item.days}일</span>
+                <span className="min-[600px]:hidden"> · {siteCopy.scopes[item.scope]}</span>
               </td>
               <td className="text-right text-soft-foreground max-[599px]:hidden">{item.days}일</td>
               <td className="text-right font-[650] whitespace-nowrap max-[599px]:row-start-2">

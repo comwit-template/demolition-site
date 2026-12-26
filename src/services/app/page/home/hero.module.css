@@ -1,9 +1,18 @@
-/* 휴대폰: 사진, 제목, 고르는 칸, 금액이 차례로 내려온다. */
+/* 작은 화면은 공사 조건과 사례 비용을 먼저 보여 준다. */
+.hero {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 62.4375rem) {
+  .panel {
+    order: -1;
+  }
+}
 .photo {
-  height: clamp(220px, calc(100svh - 444px), 400px);
+  height: clamp(220px, calc(100svh - 520px), 360px);
 }
 .panel {
-  padding: 18px 20px 28px;
+  padding: 18px 20px 6px;
 }
 .title {
   font-size: 28px;
@@ -20,19 +29,14 @@
   line-height: 1.5;
 }
 
-/* 업종 줄은 화면 끝까지 이어져 옆으로 넘긴다. */
 .spaces {
-  flex-wrap: nowrap;
-  margin: 14px -20px 0;
-  overflow-x: auto;
-  padding: 0 20px;
-  scrollbar-width: none;
-}
-.spaces::-webkit-scrollbar {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 14px;
+  gap: 6px;
 }
 .spaces > * {
-  flex-shrink: 0;
+  padding: 0;
 }
 .size {
   margin-top: 10px;
@@ -42,7 +46,7 @@
 }
 .actions {
   display: grid;
-  margin-top: 18px;
+  margin-top: 4px;
   gap: 4px;
 }
 .actions > :last-child {
@@ -55,16 +59,14 @@
     aspect-ratio: 12 / 7;
   }
   .panel {
-    padding: 28px 32px 40px;
+    padding: 28px 32px 12px;
   }
   .body {
     display: block;
     margin-top: 6px;
   }
-  .spaces {
-    flex-wrap: wrap;
-    margin-inline: 0;
-    padding: 0;
+  .actions {
+    grid-column: 2;
   }
   .choose {
     display: grid;
@@ -74,7 +76,7 @@
   }
 }
 
-/* PC: 1440에서 사진 940×548, 고르는 칸 380. */
+/* PC는 왼쪽에 비교 사진, 오른쪽에 공사 조건을 배치한다. */
 @media (min-width: 62.5rem) {
   .hero {
     display: grid;
@@ -89,7 +91,7 @@
     display: flex;
     flex-direction: column;
     background: var(--cement);
-    padding: 28px 24px 16px;
+    padding: 22px 24px 16px;
   }
   .title {
     font-size: 31px;
@@ -112,7 +114,7 @@
     gap: 6px;
   }
   .spaces > * {
-    height: 38px;
+    height: 40px;
     padding: 0;
   }
   .size {
@@ -120,7 +122,7 @@
     margin-top: 6px;
   }
   .result {
-    margin-top: 16px;
+    margin-top: 12px;
   }
   .actions {
     display: flex;
@@ -134,7 +136,7 @@
 /* 낮은 화면에서는 견적 단추가 화면 안에 먼저 오게 한다. */
 @media (min-width: 62.5rem) and (max-height: 720px) {
   .hero {
-    margin-top: 16px;
+    margin-top: 12px;
   }
   .panel {
     padding-top: 20px;

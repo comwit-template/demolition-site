@@ -16,7 +16,7 @@ export default function Site() {
         <SiteForm content={site.content.data} />
       ) : (
         <EmptyState
-          title="업체 정보를 불러오지 못했어요"
+          title="업체 정보를 불러오지 못했습니다"
           description="견본을 아직 옮기지 않았다면 AI에게 “견본을 관리자로 옮겨 줘”라고 말해 주세요."
         />
       )}

@@ -76,7 +76,7 @@ export function WorkForm({ work }: { work: WorkView | null }) {
   )
   return (
     <form noValidate onSubmit={submit} className="space-y-6">
-      <AdminSection title="사진" description="첫 장이 전, 마지막 장이 후로 비교돼요.">
+      <AdminSection title="사진" description="첫 장에는 철거 전, 마지막 장에는 철거 후 사진을 등록해 주세요.">
         <PhotoSteps steps={draft.photos} max={8} onChange={(photos) => change({ photos })} />
       </AdminSection>
 
@@ -112,7 +112,7 @@ export function WorkForm({ work }: { work: WorkView | null }) {
           </TextField>
           {number('size', words.size, words.sizeUnit)}
           {number('days', words.days, '일')}
-          {number('price', words.price, '만원', '비우면 카드, 상세, 비슷한 현장에서 모두 빠져요.')}
+          {number('price', words.price, '만원', '비워 두면 공사비를 공개하지 않고 비교 대상에서도 제외합니다.')}
           <TextField label="층" helperText="예: 1층, 지하 1층">
             <Input
               value={draft.floor}
@@ -161,7 +161,7 @@ export function WorkForm({ work }: { work: WorkView | null }) {
             />
           </TextField>
         </div>
-        <TextField label="현장에서 신경 쓴 일" required>
+        <TextField label="주요 작업 내용" required>
           <Textarea
             value={draft.summary}
             maxLength={300}
@@ -170,16 +170,16 @@ export function WorkForm({ work }: { work: WorkView | null }) {
         </TextField>
       </AdminSection>
 
-      <AdminSection title="보이는 곳">
+      <AdminSection title="공개 설정">
         <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
           홈페이지에 공개
           <Switch checked={draft.published} onCheckedChange={(published) => change({ published })} />
         </label>
         <label className="flex items-center justify-between gap-4 border-t border-border pt-4 text-body-sm font-semibold">
           <span>
-            첫 화면에 쓰기
+            첫 화면에 표시
             <span className="mt-0.5 block font-normal text-muted-foreground">
-              켜면 지금 첫 화면에 있는 사례 대신 나와요.
+              기존 대표 사례를 이 사례로 교체합니다.
             </span>
           </span>
           <Switch checked={draft.featured} onCheckedChange={(featured) => change({ featured })} />

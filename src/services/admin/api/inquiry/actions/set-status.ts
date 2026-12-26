@@ -7,7 +7,7 @@ import { inquiryRepository } from '@/server/repository'
 
 async function _setStatus(id: string, status: InquiryStatus): Promise<void> {
   await requireAdmin()
-  if (!Object.hasOwn(inquiryStatuses, status)) throw new ActionError('고를 수 없는 상태예요.')
+  if (!Object.hasOwn(inquiryStatuses, status)) throw new ActionError('문의 상태를 확인해 주세요.')
   await inquiryRepository.setStatus(id, status)
 }
 

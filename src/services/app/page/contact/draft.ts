@@ -96,12 +96,12 @@ export const sheetRows = (input: Omit<InquiryInput, 'area' | 'phone' | 'message'
   [
     [form.space, input.space],
     [form.size.label, input.size ? formatSize(input.size) : form.size.unknown],
-    ['범위', siteCopy.scopes[input.scope]],
+    [form.scope, siteCopy.scopes[input.scope]],
     [
       siteCopy.work.floor,
       [input.floor, input.elevator && `엘리베이터 ${input.elevator}`].filter(Boolean).join(', '),
     ],
-    ['비워야 하는 날', input.wantedDate ? formatDate(input.wantedDate) : form.date.unknown],
+    [form.date.label, input.wantedDate ? formatDate(input.wantedDate) : form.date.unknown],
     [form.hours.label, input.workHours],
     [form.built.label, input.built],
     [form.asbestos.label, input.asbestosReport],

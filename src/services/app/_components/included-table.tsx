@@ -3,12 +3,12 @@
 import { cn } from '@/lib/utils'
 import { useContent } from './use-content'
 
-/** 견적에 들어가는 것과 따로 정하는 것. */
+/** 기본 견적 포함 항목과 별도 협의 항목. */
 export function IncludedTable({ className }: { className?: string }) {
   const { price } = useContent()
   const columns = [
-    ['견적에 들어가는 것', price.included],
-    ['따로 정하는 것', price.excluded],
+    ['기본 견적 포함 항목', price.included],
+    ['별도 협의 항목', price.excluded],
   ] as const
   return (
     <div className={cn('grid gap-8 min-[600px]:grid-cols-2 min-[600px]:gap-10', className)}>

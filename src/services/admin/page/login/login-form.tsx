@@ -46,7 +46,7 @@ export function LoginForm() {
         />
       </TextField>
       {failed ? (
-        <Alert tone="destructive">로그인하지 못했어요. 이메일과 비밀번호를 확인해 주세요.</Alert>
+        <Alert tone="destructive">로그인하지 못했습니다. 이메일과 비밀번호를 확인해 주세요.</Alert>
       ) : null}
       <Button type="submit" size="lg" className="w-full" disabled={adminUser.isLoading}>
         {adminUser.isLoading ? '로그인 중…' : '로그인'}

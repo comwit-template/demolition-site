@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/lib/components/ui/button'
-import { siteCopy } from '@/lib/site'
+import { siteCopy, type Condition } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { actionButton, SimilarResult, useSimilar } from '@/services/app/_components'
@@ -33,12 +33,14 @@ export function ContactForm({ blank }: { blank: boolean }) {
     error: state.error,
     actions: state.actions,
   }))
-  const step = Math.min(Math.max((Number(params.get('step')) || 1) - 1, 0), reached)
-  const found = useSimilar({
+  const step = Math.min(Math.max((Math.floor(Number(params.get('step'))) || 1) - 1, 0), reached)
+  const condition: Condition = {
     space: draft.space ?? '',
     size: draft.sizeUnknown ? null : draft.size,
     scope: draft.scope ?? 'all',
-  })
+  }
+  const found = useSimilar(condition)
+  const compare = condition.space && condition.size && draft.scope
   const parsed = parseDraft({ ...draft, area: '서울', phone: '0100000000', agreed: true })
 
   const heading = useRef<HTMLHeadingElement>(null)
@@ -51,6 +53,7 @@ export function ContactForm({ blank }: { blank: boolean }) {
   }, [step])
 
   function change(next: Partial<Draft>) {
+    setReached(step)
     setDraft((current) => ({ ...current, ...next }))
     setErrors((current) => {
       const rest = { ...current }
@@ -96,9 +99,9 @@ export function ContactForm({ blank }: { blank: boolean }) {
     <div className="grid gap-8 pc:grid-cols-[minmax(0,1fr)_380px] pc:items-start pc:gap-16">
       <form noValidate onSubmit={submit} className="min-w-0">
         <Steps current={step} reached={reached} onOpen={open} />
-        {step < LAST ? (
+        {step < LAST && compare && found ? (
           <div className="mt-6 bg-cement p-5 pc:hidden">
-            <SimilarResult found={found} className="[&_[data-part=from]]:hidden" />
+            <SimilarResult condition={condition} found={found} className="[&_[data-part=from]]:hidden" />
           </div>
         ) : null}
         <h2 ref={heading} tabIndex={-1} className="heading-section mt-8 outline-none pc:mt-10">
@@ -111,7 +114,7 @@ export function ContactForm({ blank }: { blank: boolean }) {
         </div>
         {step === LAST && parsed.success ? (
           <div className="mt-9 pc:hidden">
-            <QuoteSheet title="고른 내용" input={parsed.data} photoCount={photos.length} />
+            <QuoteSheet title="문의 내용 확인" input={parsed.data} photoCount={photos.length} />
           </div>
         ) : null}
         {inquiry.error ? (
@@ -119,7 +122,12 @@ export function ContactForm({ blank }: { blank: boolean }) {
             {inquiry.error}
           </p>
         ) : null}
-        <div className="mt-10 flex gap-2.5">
+        {sampleSite && step === LAST ? (
+          <p className="copy mt-8 border-l-2 border-primary bg-cement p-4">
+            예시 화면입니다. 입력한 내용은 이 브라우저에만 저장합니다. 사진은 저장하지 않으며 업체에 문의를 보내지 않습니다.
+          </p>
+        ) : null}
+        <div className="mt-6 flex gap-2.5">
           {step > 0 ? (
             <Button
               variant="plain"
@@ -137,22 +145,19 @@ export function ContactForm({ blank }: { blank: boolean }) {
             disabled={inquiry.isSending}
             className={cn(actionButton(), 'flex-1 min-[600px]:max-w-[320px]')}
           >
-            {step < LAST ? '다음' : inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
+            {step < LAST ? '다음' : inquiry.isSending ? '처리 중…' : sampleSite ? '이 브라우저에 저장' : '견적 문의 보내기'}
           </Button>
         </div>
-        {sampleSite && step === LAST ? (
-          <p className="copy-small mt-3 text-muted-foreground">지금은 이 브라우저에만 저장돼요.</p>
-        ) : null}
       </form>
       <aside className="max-pc:hidden pc:sticky pc:top-[calc(var(--bar)+24px)]">
         {step === LAST && parsed.success ? (
-          <QuoteSheet title="고른 내용" input={parsed.data} photoCount={photos.length} />
-        ) : (
+          <QuoteSheet title="문의 내용 확인" input={parsed.data} photoCount={photos.length} />
+        ) : compare && found ? (
           <div className="bg-cement p-6">
             <h2 className="heading-item mb-3 border-b border-border-strong/70 pb-3">{similar.title}</h2>
-            <SimilarResult found={found} />
+            <SimilarResult condition={condition} found={found} />
           </div>
-        )}
+        ) : null}
       </aside>
     </div>
   )

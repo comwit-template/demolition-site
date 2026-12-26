@@ -7,7 +7,7 @@ import { inquiry } from '../model'
 import type { InquiryActions, InquiryItem } from '../types'
 
 const toastError = (error: unknown) =>
-  toast.error(error instanceof Error ? error.message : '저장하지 못했어요.')
+  toast.error(error instanceof Error ? error.message : '저장하지 못했습니다. 다시 시도해 주세요.')
 
 export const manageActions = action<InquiryActions>(({ state }) => {
   class ManageActions {
@@ -47,7 +47,7 @@ export const manageActions = action<InquiryActions>(({ state }) => {
         await api.saveNote(id, note)
         if (this.model.opened?.id === id) this.model.opened = { ...this.model.opened, note }
         await this.reload()
-        toast.success('메모를 저장했어요.')
+        toast.success('메모를 저장했습니다.')
       } finally {
         this.model.isSaving = false
       }
@@ -57,7 +57,7 @@ export const manageActions = action<InquiryActions>(({ state }) => {
     async remove(id: string) {
       const confirmed = await popup.confirm({
         title: '문의를 지울까요?',
-        description: '연락처와 사진까지 완전히 지워지고 되돌릴 수 없어요.',
+        description: '연락처와 사진도 함께 삭제합니다. 삭제 후에는 복원할 수 없습니다.',
         destructive: true,
       })
       if (!confirmed) return
@@ -66,7 +66,7 @@ export const manageActions = action<InquiryActions>(({ state }) => {
         await api.remove(id)
         this.model.opened = null
         await this.reload()
-        toast.success('문의를 지웠어요.')
+        toast.success('문의를 삭제했습니다.')
       } finally {
         this.model.isSaving = false
       }

@@ -35,7 +35,7 @@ export default function AboutPage() {
       ) : null}
       <section className="grid gap-10 px-(--gutter) py-14 pc:grid-cols-2 pc:gap-16 pc:py-20">
         <div>
-          <h2 className="heading-section">하는 일</h2>
+          <h2 className="heading-section">철거 분야</h2>
           <ul className="mt-5 border-t border-foreground">
             {services.map(({ title, items }, index) => (
               <li key={title} className="border-b border-border">
