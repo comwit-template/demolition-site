@@ -31,19 +31,25 @@ export function Footer() {
         <Brand className="text-[20px] pc:text-[21px]" />
         <nav aria-label="하단 메뉴" className="flex flex-wrap gap-x-6">
           {links.map(([href, label]) => (
-            <Link key={href} href={linksTo.resolve(href)} className="flex min-h-11 items-center text-[15px] font-[550] hover:underline">
+            <Link
+              key={href}
+              href={linksTo.resolve(href)}
+              className="flex min-h-11 items-center text-[15px] font-[550] hover:underline"
+            >
               {label}
             </Link>
           ))}
         </nav>
       </div>
-      <address className="copy-small mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground not-italic">
-        {lines.map((line) => (
-          <span key={line} className="figures">
-            {line}
-          </span>
-        ))}
-      </address>
+      {!sampleSite && (
+        <address className="copy-small mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground not-italic">
+          {lines.map((line) => (
+            <span key={line} className="figures">
+              {line}
+            </span>
+          ))}
+        </address>
+      )}
       {sampleSite ? (
         <p className="copy-small mt-3 text-muted-foreground">
           업체 정보와 현장 사례, 공사비는 예시입니다. 사진은 AI로 제작했습니다.

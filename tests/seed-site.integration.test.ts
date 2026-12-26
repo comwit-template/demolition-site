@@ -113,7 +113,8 @@ it('금액을 비우면 카드, 상세, 비슷한 현장에서 모두 빠진다'
   await seedSite(photos())
   const { id, ...item } = (await work.find(sampleData.works[0].id))!
   await workRepository.update(id, { ...item, price: null })
-  expect((await work.find(id))!.price).toBeNull()
+  expect(await work.find(id)).toMatchObject({ price: null, costIncludes: '', costExtras: '' })
+  expect(await work.findFeatured()).toMatchObject({ price: null, costIncludes: '', costExtras: '' })
   expect((await work.findAll(every, all)).items.find((listed) => listed.id === id)!.price).toBeNull()
   const briefs = await work.findBriefs()
   expect(briefs.find((brief) => brief.id === id)!.price).toBeNull()
@@ -154,4 +155,16 @@ it('칸이 늘기 전에 저장한 화면도 그대로 열린다', async () => {
   expect(siteContentSchema.safeParse(saved).success).toBe(true)
   expect(saved.hero).toEqual(sampleData.content.hero)
   expect(saved.grant).toEqual({ show: true, title: '지원금 안내', body: '공고를 확인해요.' })
+})
+
+it('관리자가 수정한 공사비 표기 기준과 사례별 포함·별도 비용을 보존한다', async () => {
+  await seedSite(photos())
+  const content = (await siteRepository.find())!
+  await siteRepository.save({ ...content, price: { ...content.price, basis: '부가세 포함' } })
+  const { id, ...item } = (await work.findFeatured())!
+  const terms = { costIncludes: '바닥 보양', costExtras: '야간 할증 별도' }
+  await workRepository.update(id, { ...item, ...terms })
+  expect((await site.find())?.price.basis).toBe('부가세 포함')
+  expect(await work.find(id)).toMatchObject(terms)
+  expect(await work.findFeatured()).toMatchObject(terms)
 })

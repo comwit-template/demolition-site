@@ -5,8 +5,7 @@ import { Faq } from './faq'
 import { Grant } from './grant'
 import { Hero } from './hero'
 import { Included } from './included'
-import { Services } from './services'
-import { WorkDay } from './work-day'
+import { SimilarPanel } from './similar-panel'
 import { Works } from './works'
 
 export default function HomePage() {
@@ -14,12 +13,11 @@ export default function HomePage() {
     <>
       <Hero />
       <Works />
-      <Services />
-      <WorkDay />
+      <SimilarPanel />
       <Included />
+      <Contact />
       <Grant />
       <Faq />
-      <Contact />
     </>
   )
 }

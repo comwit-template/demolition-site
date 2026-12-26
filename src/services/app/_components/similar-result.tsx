@@ -12,7 +12,11 @@ import {
 import { useContent } from './use-content'
 
 /** 비슷한 현장의 금액과 기간, 그리고 어느 현장에서 나온 값인지. */
-export function SimilarResult({ found, condition, className }: {
+export function SimilarResult({
+  found,
+  condition,
+  className,
+}: {
   found: Similar | null
   condition: Condition
   className?: string
@@ -38,7 +42,9 @@ export function SimilarResult({ found, condition, className }: {
         </strong>
         <span className="text-[17px] font-[550]">{formatDays(found.days)}</span>
       </p>
-      <p className="copy-small mt-1 text-balance text-muted-foreground">{similar.note}</p>
+      <p className="copy-small mt-1 text-balance text-muted-foreground">
+        {[price.basis, similar.note].filter(Boolean).join(' · ')}
+      </p>
       <ul className="mt-3 grid grid-cols-3 gap-2" data-part="from">
         {found.works.map((work) => {
           const { image } = work.photos.at(-1)!

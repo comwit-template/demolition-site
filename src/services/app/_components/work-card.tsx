@@ -1,14 +1,19 @@
 'use client'
 
+import { useQuoteLinks } from './quote-links'
+
 import Link from 'next/link'
 import { formatPrice, siteCopy, workLine, type WorkBrief } from '@/lib/site'
 import { SplitPhoto } from './split-photo'
 
-export function WorkCard({ work }: { work: WorkBrief }) {
+export function WorkCard({ work, query }: { work: WorkBrief; query?: string }) {
+  const links = useQuoteLinks()
   return (
-    <Link href={`/works/${work.id}`} className="group block">
+    <Link href={`/works/${work.id}${query ?? links.query}`} className="group block">
       <SplitPhoto work={work} />
-      <p className="figures mt-3 text-[14px] text-muted-foreground">{workLine(work)} · {siteCopy.scopes[work.scope]}</p>
+      <p className="figures mt-3 text-[14px] text-muted-foreground">
+        {workLine(work)} · {siteCopy.scopes[work.scope]}
+      </p>
       <h3 className="mt-0.5 text-[16px] leading-snug font-[650] tracking-[-0.02em] underline-offset-4 group-hover:underline pc:text-[18px]">
         {work.title}
       </h3>

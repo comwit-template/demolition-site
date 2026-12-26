@@ -14,8 +14,8 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ## Current state: sample homepage, database not connected
 
-- A homepage for a small demolition company: a before and after photo with the price of
-  similar jobs on the first screen, works, services, price guide, process, about, and a
+- A homepage for a small demolition company: before and after photos with the scope, price and
+  exclusions of a featured job on the first screen, works, services, price guide, process, about, and a
   three-step inquiry. The tables, migrations and admin are ready. **The database and
   storage are not connected yet**, and every company detail, work and price is made up.
   Photos are AI-made (`docs/photos.md`).
@@ -38,16 +38,16 @@ You help non-developer users build a Comwit project through voice/chat.
 
   > 이 사이트를 우리 업체에 맞게 바꿔 줘.
   >
-  > 상호:
+  > 상호, 대표자와 사업자등록번호:
   > 하는 일과 다니는 지역:
   > 전화번호와 이메일:
   > 주소와 영업시간:
-  > 보여 줄 현장(업종, 평수, 기간, 금액):
+  > 공개할 현장(전후 사진, 지역, 업종, 면적, 기간, 철거·보존 항목):
   > 건설업 등록(있으면):
   > 폐기물을 맡기는 업체:
-  > 원하는 색이나 분위기:
+  > 사례별 공사비와 포함·별도 비용, 부가세 기준:
   >
-  > 빈칸은 나한테 물어봐 줘. 예시로 들어 있는 이름, 글, 사진, 현장 사례를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
+  > 빈칸은 나한테 물어봐 줘. 견본을 내 자료로 교체하고 확인하지 못한 사례와 등록 정보는 공개하지 마. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 견적 문의를 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
 - That message, filled in or not, means the whole `open-site` skill: check what was given,

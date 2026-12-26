@@ -33,6 +33,10 @@ export function SplitPhoto({
         />
       </div>
       <div className={styles.rule} />
+      <div className="absolute inset-x-2 bottom-2 flex justify-between">
+        <span className={styles.label}>{siteCopy.stages[0]}</span>
+        <span className={styles.label}>{siteCopy.stages[2]}</span>
+      </div>
     </div>
   )
 }

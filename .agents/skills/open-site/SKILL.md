@@ -38,7 +38,7 @@ Run only the missing steps. Never print environment values.
    and price, whether they hold a construction licence (건설업 등록) and who takes the waste,
    a logo if they have one, how long inquiries are kept, and the admin email and password (step 9). Do not
    ask again for what was given. If the owner says to decide or leaves something open, keep
-   the sample there and list it at the end. Keep working on what is already known.
+   unverified examples out of live pages and list missing data at the end. Keep working on what is already known.
 3. **Fit the homepage to the business.** Change every place in the table below, then open the
    home, `/works`, one work, `/services`, `/price`, `/process`, `/about` and `/contact` at
    1440px and 390px. Search `src` and `docs/brand` for the old sample name; it must be gone.
@@ -82,11 +82,11 @@ awards, licences or prices; leave out what is unknown and list it at the end.
 | Construction licence, waste company and its permit | `records` in the same file. Blank ones stay hidden. |
 | First screen title and line | `hero` in the same file |
 | First screen photos | The work with `featured: true`. `cover` holds the wide 12:7 and the tall 4:5 pair; with `cover: null` its normal photos are cropped. |
-| Works and prices | `works` in the same file, with the owner's real jobs. `space` must be one of `siteCopy.spaces`, `price` is in 만원 without VAT, `null` hides it. Replace the sample works; do not mix them with real ones, or the price range is wrong. |
+| Works and prices | `works` in the same file, with the owner's real jobs. `space` must be one of `siteCopy.spaces`, `price` is in 만원, `null` hides it. Confirm the common VAT basis in `price.basis`, and set `costIncludes` and `costExtras` for each job. Replace the sample works; do not mix them with real ones, or the price range is wrong. |
 | Services, steps of a work day, price guide, subsidy notice, FAQ, about | `services`, `steps`, `price`, `grant`, `faq`, `about` in the same file |
 | Menu names, kinds of space and their groups, choices in the inquiry, consent and how long inquiries are kept | `src/lib/site/copy.ts` |
 | Colors | The `:root` block in `src/app/globals.css`, and the background in `docs/brand/icon.html`. Keep text contrast at 4.5:1 or more. |
-| Photos | `public/site/`, with a small copy named `-s` (`scripts/photos.mjs`). Use the owner's photos. Without photos, keep the sample ones that still fit and give the owner the list of what to replace. |
+| Photos | `public/site/`, with a small copy named `-s` (`scripts/photos.mjs`). Use the owner's photos. Never present a sample image as work performed by the owner. Omit unverified projects from live pages. |
 | Favicon, app icon | Put the first letter in `docs/brand/icon.html`, screenshot it at 1024×1024, then `pnpm brand:icons <picture>` |
 | Share image | Edit the name in `docs/brand/og.html`, open it at 1200×630 and save the screenshot as `public/og.png` |
 
@@ -102,7 +102,7 @@ Check these while writing the owner's texts. They are general guidance, not lega
 - **Structure.** Never write that no report is needed. Keep the FAQ line about the district
   office and structural review.
 - **Waste.** Write that the company carries waste itself only when it holds the collection and
-  transport permit. Otherwise keep "허가받은 수집·운반 업체에 맡겨요".
+  transport permit. Leave waste records blank until the owner supplies the provider and permit details.
 - **Subsidy.** Do not promise an amount, eligibility or approval, and do not offer to apply for
   the customer. The programme changes every year.
 - **Claims.** No reviews, number of jobs, accident-free records, insurance or "추가금 없음"

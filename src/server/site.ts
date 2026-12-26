@@ -11,5 +11,10 @@ export const presentWork = ({
   ...work
 }: Work): WorkView => work
 
+export function presentPublicWork(row: Work): WorkView {
+  const work = presentWork(row)
+  return work.price === null ? { ...work, costIncludes: '', costExtras: '' } : work
+}
+
 /** 문의 사진은 문의마다 다른 폴더에 둔다. */
 export const inquiryPhotoPath = (id: string) => `inquiries/${id}`

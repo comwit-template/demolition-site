@@ -40,10 +40,6 @@
   outline: none;
   touch-action: pan-y;
 }
-/* 처음 한 번 손잡이가 스스로 움직여 끌 수 있다는 것을 알린다. */
-.settling {
-  transition: --cut 1.1s cubic-bezier(0.3, 0, 0.15, 1);
-}
 .handle {
   position: absolute;
   top: 50%;
@@ -79,10 +75,5 @@
   .handle {
     width: 44px;
     height: 44px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .settling {
-    transition: none;
   }
 }

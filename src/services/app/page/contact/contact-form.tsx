@@ -8,6 +8,7 @@ import { siteCopy, type Condition } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { actionButton, SimilarResult, useSimilar } from '@/services/app/_components'
+import { useWork } from '@/services/app/state/work'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { draftFrom, errorsAt, parseDraft, STEP_FIELDS, type Draft, type Errors } from './draft'
 import type { PickedPhoto } from './photo-picker'
@@ -39,6 +40,8 @@ export function ContactForm({ blank }: { blank: boolean }) {
     size: draft.sizeUnknown ? null : draft.size,
     scope: draft.scope ?? 'all',
   }
+  const works = useWork((state) => ({ briefs: state.briefs.suspend() }))
+  const reference = works.briefs.data.find((work) => work.id === draft.workId)
   const found = useSimilar(condition)
   const compare = condition.space && condition.size && draft.scope
   const parsed = parseDraft({ ...draft, area: '서울', phone: '0100000000', agreed: true })
@@ -86,7 +89,7 @@ export function ContactForm({ blank }: { blank: boolean }) {
       setReached(Math.max(reached, step + 1))
       return open(step + 1)
     }
-    const complete = parseDraft(draft)
+    const complete = parseDraft({ ...draft, workId: reference?.id ?? null })
     if (complete.success)
       await inquiry.actions.send(
         complete.data,
@@ -99,7 +102,28 @@ export function ContactForm({ blank }: { blank: boolean }) {
     <div className="grid gap-8 pc:grid-cols-[minmax(0,1fr)_380px] pc:items-start pc:gap-16">
       <form noValidate onSubmit={submit} className="min-w-0">
         <Steps current={step} reached={reached} onOpen={open} />
-        {step < LAST && compare && found ? (
+        {reference && step < LAST ? (
+          <div className="mt-5 flex items-center gap-3 border-b border-border pb-3">
+            <img
+              src={reference.photos[0].image.thumb ?? reference.photos[0].image.url}
+              alt=""
+              className="h-14 w-20 object-cover"
+            />
+            <div className="flex-1">
+              <p className="copy-small text-muted-foreground">참고 사례</p>
+              <p className="text-[16px] font-[600]">{reference.title}</p>
+            </div>
+            <Button
+              variant="plain"
+              size="none"
+              className="min-h-11 px-2"
+              onClick={() => change({ workId: null })}
+            >
+              사례 제외
+            </Button>
+          </div>
+        ) : null}
+        {step < LAST && compare && found && !reference ? (
           <div className="mt-6 bg-cement p-5 pc:hidden">
             <SimilarResult condition={condition} found={found} className="[&_[data-part=from]]:hidden" />
           </div>
@@ -145,7 +169,13 @@ export function ContactForm({ blank }: { blank: boolean }) {
             disabled={inquiry.isSending}
             className={cn(actionButton(), 'flex-1 min-[600px]:max-w-[320px]')}
           >
-            {step < LAST ? '다음' : inquiry.isSending ? '처리 중…' : sampleSite ? '이 브라우저에 저장' : '견적 문의 보내기'}
+            {step < LAST
+              ? '다음'
+              : inquiry.isSending
+                ? '처리 중…'
+                : sampleSite
+                  ? '이 브라우저에 저장'
+                  : '견적 문의 보내기'}
           </Button>
         </div>
       </form>

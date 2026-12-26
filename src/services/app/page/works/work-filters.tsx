@@ -9,8 +9,8 @@ const bands = [
   { value: ALL, label: '모든 평수' },
   ...Object.entries(siteCopy.sizeBands).map(([value, { label }]) => ({ value, label })),
 ]
-const row = 'max-pc:-mx-(--gutter) max-pc:flex-nowrap max-pc:overflow-x-auto max-pc:px-(--gutter) max-pc:[scrollbar-width:none]'
-const chip = 'shrink-0'
+const row = 'max-pc:gap-1.5'
+const chip = 'shrink-0 max-pc:px-3'
 
 export function WorkFilters({
   filter,

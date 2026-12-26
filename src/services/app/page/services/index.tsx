@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { actionButton, PageHead, useContent } from '@/services/app/_components'
+import { actionButton, PageHead, useContent, useQuoteLinks } from '@/services/app/_components'
 
 export default function ServicesPage() {
   const { services } = useContent()
+  const links = useQuoteLinks()
   return (
     <>
       <PageHead title={siteCopy.nav.services} />
@@ -44,7 +45,7 @@ export default function ServicesPage() {
           </section>
         ))}
         <div className="border-t border-border pt-9">
-          <Link href="/contact" className={cn(actionButton({ tone: 'line' }), 'max-[599px]:w-full')}>
+          <Link href={links.contact} className={cn(actionButton({ tone: 'line' }), 'max-[599px]:w-full')}>
             {siteCopy.quote}
           </Link>
         </div>

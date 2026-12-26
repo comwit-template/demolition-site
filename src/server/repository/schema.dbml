@@ -38,6 +38,8 @@ Table works {
   space text [not null]
   size integer [not null, note: '평']
   days integer [not null]
+  cost_includes text [not null, default: '', note: '사례 공사비에 포함한 작업']
+  cost_extras text [not null, default: '', note: '별도 비용과 조건']
   price integer [note: '만 원. 비우면 어디에도 금액이 나오지 않는다']
   floor text [not null, default: '']
   elevator integer [note: 'null 은 적지 않음']

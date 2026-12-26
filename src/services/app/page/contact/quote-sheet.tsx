@@ -1,7 +1,7 @@
 'use client'
 
 import { formatPriceRange, siteCopy, type InquiryInput } from '@/lib/site'
-import { useSimilar } from '@/services/app/_components'
+import { useContent, useSimilar } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import { sheetRows } from './draft'
 
@@ -17,6 +17,7 @@ export function QuoteSheet({
   title: string
   extra?: (readonly [string, string])[]
 }) {
+  const { price } = useContent()
   const found = useSimilar(input)
   const work = useWork((state) => ({ briefs: state.briefs.suspend() }))
   const source = work.briefs.data.find((item) => item.id === input.workId)
@@ -33,7 +34,9 @@ export function QuoteSheet({
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-5 border-b border-border py-2.5 text-[15px]">
             <dt className="shrink-0 text-muted-foreground">{label}</dt>
-            <dd className="figures text-right min-w-0 font-[600] [overflow-wrap:anywhere] whitespace-pre-line">{value}</dd>
+            <dd className="figures text-right min-w-0 font-[600] [overflow-wrap:anywhere] whitespace-pre-line">
+              {value}
+            </dd>
           </div>
         ))}
         {found ? (
@@ -43,7 +46,11 @@ export function QuoteSheet({
           </div>
         ) : null}
       </dl>
-      {found ? <p className="copy-small mt-2 text-muted-foreground">{siteCopy.similar.note}</p> : null}
+      {found ? (
+        <p className="copy-small mt-2 text-muted-foreground">
+          {[price.basis, siteCopy.similar.note].filter(Boolean).join(' · ')}
+        </p>
+      ) : null}
     </section>
   )
 }

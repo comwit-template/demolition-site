@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import type { ImageAsset } from '@/lib/image'
 import type { PhotoPair } from '@/lib/site'
 import { siteCopy } from '@/lib/site'
@@ -19,33 +19,19 @@ export function ComparePhoto({
   title,
   photos,
   tall,
-  greet = false,
   className,
-  children,
 }: {
   title: string
   photos: PhotoPair
   tall?: PhotoPair | null
-  /** 첫 화면에서 처음 한 번 손잡이가 움직인다. */
-  greet?: boolean
   className?: string
-  /** 사진 아래쪽 가운데에 놓는 한 줄. */
-  children?: React.ReactNode
 }) {
-  const [cut, setCut] = useState(greet ? 60 : 50)
-  const [settling, setSettling] = useState(greet)
+  const [cut, setCut] = useState(50)
   /** 손가락이 닿은 자리. 옆으로 움직이기 전에는 사진을 바꾸지 않는다. */
   const touch = useRef<{ x: number; y: number } | null>(null)
 
-  useEffect(() => {
-    if (!greet) return
-    const timer = setTimeout(() => setCut((value) => (value === 60 ? 45 : value)), 700)
-    return () => clearTimeout(timer)
-  }, [greet])
-
   function follow(event: PointerEvent<HTMLDivElement>) {
     const { left, width } = event.currentTarget.getBoundingClientRect()
-    setSettling(false)
     setCut(clamp(((event.clientX - left) / width) * 100))
   }
 
@@ -60,7 +46,7 @@ export function ComparePhoto({
         aria-valuemax={100}
         aria-valuenow={value}
         aria-valuetext={`${BEFORE} 사진 ${value}%`}
-        className={cn(styles.compare, settling && styles.settling, 'absolute inset-0')}
+        className={cn(styles.compare, 'absolute inset-0')}
         style={{ '--cut': `${cut}%` } as CSSProperties}
         onPointerDown={(event) => {
           if (event.button !== 0) return
@@ -93,7 +79,6 @@ export function ComparePhoto({
           const step = STEPS[event.key]
           if (!step) return
           event.preventDefault()
-          setSettling(false)
           setCut((current) => clamp(current + step))
         }}
       >
@@ -110,7 +95,6 @@ export function ComparePhoto({
       </div>
       <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
         <span className={styles.label}>{BEFORE}</span>
-        {children ? <span className={cn(styles.label, 'figures pointer-events-auto')}>{children}</span> : null}
         <span className={styles.label}>{AFTER}</span>
       </div>
     </div>

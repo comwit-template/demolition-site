@@ -1,150 +1,99 @@
-/* 작은 화면은 공사 조건과 사례 비용을 먼저 보여 준다. */
 .hero {
+  margin: 0 var(--gutter);
+}
+.head {
   display: flex;
-  flex-direction: column;
-}
-@media (max-width: 62.4375rem) {
-  .panel {
-    order: -1;
-  }
-}
-.photo {
-  height: clamp(220px, calc(100svh - 560px), 360px);
-}
-.panel {
-  padding: 18px 20px 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 14px 0 6px;
 }
 .title {
-  font-size: 28px;
-  font-weight: 650;
+  font-size: clamp(24px, 6.6vw, 36px);
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.28;
-  text-wrap: balance;
 }
-.body {
-  margin-top: 4px;
+.info {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
   color: var(--ink-soft);
   font-size: 15px;
-  letter-spacing: -0.015em;
-  line-height: 1.5;
 }
-
-.spaces {
+.info svg {
+  width: 17px;
+  flex-shrink: 0;
+}
+.info:hover {
+  text-decoration: underline;
+}
+.record {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 14px;
-  gap: 6px;
+  gap: 20px;
 }
-.spaces > * {
-  padding: 0;
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-height: clamp(190px, 53vw, 430px);
 }
-.size {
-  margin-top: 10px;
+.pair figure {
+  position: relative;
+  background: var(--cement);
 }
-.result {
-  margin-top: 14px;
+.pair img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+.pair figcaption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  background: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .actions {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-top: 4px;
-  gap: 4px;
 }
-.actions > :last-child {
-  justify-self: center;
+@media (max-width: 62.4375rem) {
+  .actions a:last-child { display: none; }
 }
-
-@media (min-width: 600px) and (max-width: 62.4375rem) {
-  .photo {
-    height: auto;
-    aspect-ratio: 12 / 7;
-  }
-  .panel {
-    padding: 28px 32px 12px;
-  }
-  .body {
-    display: block;
-    margin-top: 6px;
-  }
-  .actions {
-    grid-column: 2;
-  }
-  .choose {
-    display: grid;
-    align-items: start;
-    column-gap: 40px;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* PC는 왼쪽에 비교 사진, 오른쪽에 공사 조건을 배치한다. */
 @media (min-width: 62.5rem) {
-  .hero {
-    display: grid;
-    min-height: clamp(440px, calc(100svh - 352px), 548px);
-    grid-template-columns: minmax(0, 1fr) 380px;
-    margin: 24px var(--gutter) 0;
+  .head { padding: 30px 0 24px; }
+  .info { font-size: 16px; }
+  .record {
+    grid-template-columns: minmax(0, 2fr) minmax(355px, 1fr);
+    gap: clamp(28px, 3.5vw, 52px);
   }
-  .photo {
-    height: 100%;
+  .pair {
+    min-height: 445px;
+    gap: 8px;
   }
-  .panel {
-    display: flex;
-    flex-direction: column;
-    background: var(--cement);
-    padding: 22px 24px 16px;
+  .pair figcaption {
+    bottom: 18px;
+    left: 18px;
+    padding: 6px 14px;
   }
-  .title {
-    font-size: 31px;
-  }
-  .body {
-    display: block;
-    margin-top: 6px;
-  }
-  .choose {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-  .spaces {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin: 16px 0 0;
-    overflow: visible;
-    padding: 0;
-    gap: 6px;
-  }
-  .spaces > * {
-    height: 40px;
-    padding: 0;
-  }
-  .size {
-    height: 44px;
-    margin-top: 6px;
-  }
-  .result {
-    margin-top: 12px;
-  }
-  .actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 12px;
-    gap: 12px;
-  }
-}
-/* 낮은 화면에서는 견적 단추가 화면 안에 먼저 오게 한다. */
-@media (min-width: 62.5rem) and (max-height: 720px) {
-  .hero {
-    margin-top: 12px;
-  }
-  .panel {
-    padding-top: 20px;
-  }
-  .body {
-    display: none;
-  }
-  .title {
-    font-size: 28px;
-  }
+  .panel { padding: 5px 0 0; }
+  .actions { margin-top: 20px; }
+  .actions a:last-child { padding-inline: 22px; }
 }

@@ -66,6 +66,7 @@ export const siteContentSchema = z.object({
   price: z.object({
     /** 비슷한 현장 금액을 보일지. */
     showSimilar: z.boolean(),
+    basis: optional(80).optional(),
     included: z.array(line(40)).max(8),
     excluded: z.array(line(40)).max(8),
     factors: z.array(titled).max(8),
@@ -92,6 +93,8 @@ export const workSchema = z.object({
   days: z.number().int().positive('공사 기간을 적어 주세요.').max(365),
   /** 만 원 단위. null 이면 어디에도 금액이 나오지 않는다. */
   price: z.number().int().positive().max(999999).nullable(),
+  costIncludes: optional(100),
+  costExtras: optional(100),
   floor: optional(20),
   /** null 은 1층처럼 묻지 않아도 되는 곳이다. */
   elevator: z.boolean().nullable(),

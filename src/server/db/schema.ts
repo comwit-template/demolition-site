@@ -41,6 +41,8 @@ export const works = sqliteTable(
     days: integer('days').notNull(),
     /** 만 원 단위. 비어 있으면 어디에도 금액이 나오지 않는다. */
     price: integer('price'),
+    costIncludes: text('cost_includes').notNull().default(''),
+    costExtras: text('cost_extras').notNull().default(''),
     floor: text('floor').notNull().default(''),
     /** null 은 1층처럼 묻지 않아도 되는 곳. */
     elevator: integer('elevator', { mode: 'boolean' }),

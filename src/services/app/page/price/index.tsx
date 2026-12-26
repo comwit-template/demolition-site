@@ -1,9 +1,8 @@
 'use client'
 
 import { siteCopy } from '@/lib/site'
-import { IncludedTable, PageHead, useContent } from '@/services/app/_components'
+import { IncludedTable, PageHead, SimilarFinder, useContent } from '@/services/app/_components'
 import { PriceTable } from './price-table'
-import { SimilarFinder } from './similar-finder'
 
 export default function PricePage() {
   const { price } = useContent()
@@ -24,9 +23,11 @@ export default function PricePage() {
           </dl>
         </section>
       ) : null}
-      <section className="bg-cement px-(--gutter) py-14 pc:py-20">
-        <IncludedTable />
-      </section>
+      {price.included.length || price.excluded.length ? (
+        <section id="cost-terms" className="bg-cement px-(--gutter) py-14 pc:py-20">
+          <IncludedTable />
+        </section>
+      ) : null}
       <PriceTable />
     </>
   )

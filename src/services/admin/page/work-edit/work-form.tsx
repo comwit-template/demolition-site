@@ -5,13 +5,7 @@ import { Alert } from '@/lib/components/ui/alert'
 import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
 import { SegmentedControl } from '@/lib/components/ui/segmented-control'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/lib/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/lib/components/ui/select'
 import { Switch } from '@/lib/components/ui/switch'
 import { Textarea } from '@/lib/components/ui/textarea'
 import { TextField } from '@/lib/components/ui/text-field'
@@ -22,7 +16,11 @@ import { CoverFields, fromCoverDraft, toCoverDraft } from './cover-fields'
 
 const words = siteCopy.work
 const digits = (value: string, length = 4) => value.replace(/\D/g, '').slice(0, length)
-const lines = (value: string) => value.split('\n').map((line) => line.trim()).filter(Boolean)
+const lines = (value: string) =>
+  value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
 
 /** 적는 동안의 값. 숫자와 여러 줄은 글자로 들고 있다가 저장할 때 바꾼다. */
 const start = (work: WorkView | null) => ({
@@ -32,6 +30,8 @@ const start = (work: WorkView | null) => ({
   size: work ? String(work.size) : '',
   days: work ? String(work.days) : '',
   price: work?.price ? String(work.price) : '',
+  costIncludes: work?.costIncludes ?? '',
+  costExtras: work?.costExtras ?? '',
   floor: work?.floor ?? '',
   elevator: work?.elevator ?? null,
   scope: work?.scope ?? ('all' as Scope),
@@ -112,7 +112,12 @@ export function WorkForm({ work }: { work: WorkView | null }) {
           </TextField>
           {number('size', words.size, words.sizeUnit)}
           {number('days', words.days, '일')}
-          {number('price', words.price, '만원', '비워 두면 공사비를 공개하지 않고 비교 대상에서도 제외합니다.')}
+          {number(
+            'price',
+            words.price,
+            '만원',
+            '비워 두면 공사비를 공개하지 않고 비교 대상에서도 제외합니다.',
+          )}
           <TextField label="층" helperText="예: 1층, 지하 1층">
             <Input
               value={draft.floor}
@@ -121,6 +126,24 @@ export function WorkForm({ work }: { work: WorkView | null }) {
             />
           </TextField>
         </div>
+        {Number(draft.price) > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField label="공사비에 포함한 작업">
+              <Input
+                value={draft.costIncludes}
+                maxLength={100}
+                onChange={(event) => change({ costIncludes: event.target.value })}
+              />
+            </TextField>
+            <TextField label="별도 비용과 조건">
+              <Input
+                value={draft.costExtras}
+                maxLength={100}
+                onChange={(event) => change({ costExtras: event.target.value })}
+              />
+            </TextField>
+          </div>
+        ) : null}
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <div className="space-y-1.5">
             <p className="text-label font-semibold">엘리베이터</p>
@@ -184,9 +207,7 @@ export function WorkForm({ work }: { work: WorkView | null }) {
           </span>
           <Switch checked={draft.featured} onCheckedChange={(featured) => change({ featured })} />
         </label>
-        {draft.featured ? (
-          <CoverFields cover={draft.cover} onChange={(cover) => change({ cover })} />
-        ) : null}
+        {draft.featured ? <CoverFields cover={draft.cover} onChange={(cover) => change({ cover })} /> : null}
       </AdminSection>
 
       {error ? <Alert tone="destructive">{error}</Alert> : null}

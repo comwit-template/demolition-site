@@ -3,12 +3,13 @@
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { actionButton, PageHead, useContent } from '@/services/app/_components'
+import { actionButton, PageHead, useContent, useQuoteLinks } from '@/services/app/_components'
 
 const { before, ready, nav, quote } = siteCopy
 
 export default function ProcessPage() {
   const { steps } = useContent()
+  const links = useQuoteLinks()
   return (
     <>
       <PageHead title={nav.process} />
@@ -32,17 +33,17 @@ export default function ProcessPage() {
           {/* 넓은 화면에서는 위에 둘, 아래에 셋을 놓는다. 사진 비율은 줄마다 맞춘다. */}
           <ol className="mt-5 grid gap-x-5 gap-y-8 min-[600px]:grid-cols-6 pc:mt-7 pc:gap-y-11">
             {steps.map(({ title, body, image }, index) => (
-              <li
-                key={title}
-                className={cn('min-[600px]:col-span-3', index > 1 && 'pc:col-span-2')}
-              >
+              <li key={title} className={cn('min-[600px]:col-span-3', index > 1 && 'pc:col-span-2')}>
                 <img
                   src={image.url}
                   width={image.width}
                   height={image.height}
                   alt=""
                   loading="lazy"
-                  className={cn('aspect-[4/3] w-full bg-cement object-cover', index < 2 && 'pc:aspect-[16/10]')}
+                  className={cn(
+                    'aspect-[4/3] w-full bg-cement object-cover',
+                    index < 2 && 'pc:aspect-[16/10]',
+                  )}
                 />
                 <h3 className="mt-3.5 text-[19px] font-[650] tracking-[-0.025em] pc:text-[21px]">
                   <span className="figures mr-2 text-muted-foreground">{before.length + index + 1}</span>
@@ -64,7 +65,7 @@ export default function ProcessPage() {
             </div>
           ))}
         </dl>
-        <Link href="/contact" className={cn(actionButton({ tone: 'line' }), 'mt-9 max-[599px]:w-full')}>
+        <Link href={links.contact} className={cn(actionButton({ tone: 'line' }), 'mt-9 max-[599px]:w-full')}>
           {quote}
         </Link>
       </section>

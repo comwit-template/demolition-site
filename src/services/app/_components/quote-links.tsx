@@ -1,12 +1,14 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { usePathname } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
+import { inquirySchema, scopes } from '@/lib/site'
+import { conditionQuery } from './use-similar'
 
 const Query = createContext('')
 const SetQuery = createContext<(query: string) => void>(() => {})
 
-/** 현재 화면에서 선택한 조건만 공통 메뉴와 모바일 하단의 문의 링크에 반영한다. */
+/** 업체 정보나 비용 기준을 확인한 뒤에도 공개 조건만 이어 간다. */
 export function QuoteLinks({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState('')
   return (
@@ -25,10 +27,27 @@ export function useQuoteQuery(query: string) {
 }
 
 export function useQuoteLinks() {
-  const query = useContext(Query)
-  const home = usePathname() === '/'
-  const contact = '/contact' + query
-  const price = home ? '/price' + query : '/price'
-  const resolve = (href: string) => href === '/contact' ? contact : href === '/price' ? price : href
-  return { contact, price, resolve }
+  const params = useSearchParams()
+  const selected = {
+    space: inquirySchema.shape.space.safeParse(params.get('space')).data,
+    size: Number(params.get('size')?.match(/^\d{1,4}$/)?.[0]) || null,
+    scope: scopes.find((scope) => scope === params.get('scope')),
+  }
+  const reference = inquirySchema.shape.workId.safeParse(params.get('work')).data ?? undefined
+  const query = useContext(Query) || conditionQuery(selected, reference)
+  const resolve = (href: string) => href + query
+  const withCase = (id: string) => {
+    const next = new URLSearchParams(query)
+    next.set('work', id)
+    return '/contact?' + next.toString()
+  }
+  return {
+    contact: resolve('/contact'),
+    price: resolve('/price'),
+    resolve,
+    withCase,
+    selected,
+    reference,
+    query,
+  }
 }

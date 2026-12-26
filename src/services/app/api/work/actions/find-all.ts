@@ -3,7 +3,7 @@
 import { siteCopy, type WorkFilter, type WorkView } from '@/lib/site'
 import { createAction } from '@/lib/utils'
 import { workRepository, type Pageable, type PageRequest } from '@/server/repository'
-import { presentWork } from '@/server/site'
+import { presentPublicWork } from '@/server/site'
 
 async function _findAll(
   { space, band }: WorkFilter,
@@ -17,7 +17,7 @@ async function _findAll(
     },
     { page: Math.max(1, Math.trunc(page) || 1), limit: Math.min(24, Math.max(1, Math.trunc(limit) || 1)) },
   )
-  return { ...found, items: found.items.map(presentWork) }
+  return { ...found, items: found.items.map(presentPublicWork) }
 }
 
 export const findAll = createAction(_findAll)

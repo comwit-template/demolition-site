@@ -9,15 +9,19 @@ import { AdminSection, ItemList } from '@/services/admin/_components'
 
 type Price = SiteContent['price']
 
-export function PriceSection({
-  price,
-  onChange,
-}: {
-  price: Price
-  onChange(change: Partial<Price>): void
-}) {
+export function PriceSection({ price, onChange }: { price: Price; onChange(change: Partial<Price>): void }) {
   return (
     <AdminSection title={siteCopy.nav.price}>
+      <TextField
+        label="공사비 공통 표기 기준"
+        helperText="모든 사례에 공통인 부가세와 처리비 포함 여부 등을 적습니다."
+      >
+        <Input
+          value={price.basis ?? ''}
+          maxLength={80}
+          onChange={(event) => onChange({ basis: event.target.value })}
+        />
+      </TextField>
       <label className="flex items-center justify-between gap-4 text-body-sm font-semibold">
         <span>
           비슷한 현장의 공사비 표시
@@ -25,10 +29,7 @@ export function PriceSection({
             비슷한 공개 사례 중 공사비를 입력한 현장이 두 곳 이상일 때 표시합니다.
           </span>
         </span>
-        <Switch
-          checked={price.showSimilar}
-          onCheckedChange={(showSimilar) => onChange({ showSimilar })}
-        />
+        <Switch checked={price.showSimilar} onCheckedChange={(showSimilar) => onChange({ showSimilar })} />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         {(

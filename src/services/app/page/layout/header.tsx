@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -50,12 +52,14 @@ export function Header() {
         ))}
       </nav>
       <div className="hidden items-center gap-5 pc:flex">
-        <a
-          href={`tel:${company.phone}`}
-          className="figures hidden min-h-11 items-center text-[15px] font-[600] hover:underline min-[1120px]:flex"
-        >
-          {company.phone}
-        </a>
+        {!sampleSite && (
+          <a
+            href={`tel:${company.phone}`}
+            className="figures hidden min-h-11 items-center text-[15px] font-[600] hover:underline min-[1120px]:flex"
+          >
+            {company.phone}
+          </a>
+        )}
         {/* 문의 화면에는 단계를 넘기는 단추가 있어 같은 색 단추를 겹쳐 두지 않는다. */}
         {pathname.startsWith('/contact') ? null : (
           <Link href={linksTo.contact} className={cn(actionButton(), 'h-11 px-5 text-[15px]')}>
