@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { formatPriceRange, siteCopy, type InquiryInput } from '@/lib/site'
 import { useContent, useSimilar } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
@@ -41,7 +43,9 @@ export function QuoteSheet({
         ))}
         {found ? (
           <div className="flex items-baseline justify-between gap-5 pt-3.5">
-            <dt className="shrink-0 text-[15px] text-muted-foreground">사례 공사비</dt>
+            <dt className="shrink-0 text-[15px] text-muted-foreground">
+              {sampleSite ? '예시 견적' : '사례 공사비'}
+            </dt>
             <dd className="figures text-right text-[20px] font-[650]">{formatPriceRange(found.price)}</dd>
           </div>
         ) : null}

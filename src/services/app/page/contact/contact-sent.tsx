@@ -25,7 +25,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
         </h2>
         <p className="copy mt-2 text-soft-foreground">
           {sampleSite
-            ? '이 브라우저에만 저장했습니다. 사진은 저장하지 않았으며 업체에 문의를 보내지 않았습니다.'
+            ? '입력 내용은 이 브라우저에만 저장되며 업체에 전송되지 않습니다.'
             : '입력하신 전화번호로 연락드리겠습니다.'}
         </p>
         {sent.failedPhotos ? (
@@ -40,7 +40,10 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
             <h3 className="heading-item mt-9">견적 상담 절차</h3>
             <ol className="mt-3 border-t border-foreground">
               {before.map((step, index) => (
-                <li key={step.title} className="grid grid-cols-[28px_minmax(0,1fr)] border-b border-border py-4">
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[28px_minmax(0,1fr)] border-b border-border py-4"
+                >
                   <span className="figures text-[17px] text-muted-foreground">{index + 1}</span>
                   <div>
                     <p className="text-[17px] font-[650] tracking-[-0.02em]">{step.title}</p>

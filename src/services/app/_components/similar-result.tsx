@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import {
   formatDays,
   formatPrice,
@@ -34,6 +36,7 @@ export function SimilarResult({
   return (
     <div className={className} aria-live="polite">
       <p className="figures copy-small text-soft-foreground">
+        {sampleSite && '예시 견적 · '}
         {found.sameSpaces ? `비슷한 현장 ${found.works.length}곳의 공사비와 기간` : similar.otherSpaces}
       </p>
       <p className="figures mt-0.5 flex flex-wrap items-baseline gap-x-2.5">
@@ -45,25 +48,15 @@ export function SimilarResult({
       <p className="copy-small mt-1 text-balance text-muted-foreground">
         {[price.basis, similar.note].filter(Boolean).join(' · ')}
       </p>
-      <ul className="mt-3 grid grid-cols-3 gap-2" data-part="from">
-        {found.works.map((work) => {
-          const { image } = work.photos.at(-1)!
-          return (
-            <li key={work.id} className="min-w-0">
-              <img
-                src={image.thumb ?? image.url}
-                width={image.width}
-                height={image.height}
-                alt={work.title}
-                className="aspect-[2/1] w-full bg-border object-cover"
-              />
-              <p className="figures mt-1 flex flex-wrap justify-between gap-x-1 text-[12.5px] tracking-[-0.03em] whitespace-nowrap">
-                <span className="text-muted-foreground">{formatSize(work.size)}</span>
-                <span className="font-[600]">{formatPrice(work.price)}</span>
-              </p>
-            </li>
-          )
-        })}
+      <ul className="mt-3 divide-y divide-border border-t border-border" data-part="from">
+        {found.works.map((work) => (
+          <li key={work.id} className="figures flex justify-between gap-2 py-2 text-[14px]">
+            <span>
+              {work.space} · {formatSize(work.size)} · {work.days}일
+            </span>
+            <strong>{formatPrice(work.price)}</strong>
+          </li>
+        ))}
       </ul>
     </div>
   )

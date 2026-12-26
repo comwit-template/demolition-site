@@ -17,7 +17,7 @@ export function samplePhotos(): Record<string, string> {
       ...[work.cover?.wide, work.cover?.tall].flatMap((pair) => (pair ? [pair.before, pair.after] : [])),
     ]),
   ]
-  return Object.fromEntries(images.map(({ url }) => [url, `public${url}`]))
+  return Object.fromEntries(images.filter((image) => image !== null).map(({ url }) => [url, `public${url}`]))
 }
 
 /**
@@ -26,7 +26,7 @@ export function samplePhotos(): Record<string, string> {
  */
 export async function seedSite(photos: Record<string, ImageAsset>) {
   const stored = (image: ImageAsset) => photos[image.url]
-  const uploaded = <T extends { image: ImageAsset }>(item: T): T => ({ ...item, image: stored(item.image) })
+  const uploaded = <T extends { image: ImageAsset | null }>(item: T): T => ({ ...item, image: item.image && stored(item.image) })
   const both = (pair: PhotoPair | null) =>
     pair && { before: stored(pair.before), after: stored(pair.after) }
 

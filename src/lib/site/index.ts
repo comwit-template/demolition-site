@@ -56,13 +56,13 @@ export const siteContentSchema = z.object({
         title: line(16),
         body: line(200),
         items: z.array(line(24)).max(8),
-        image: photoSchema,
+        image: photoSchema.nullable(),
       }),
     )
     .min(1)
     .max(10),
   /** 공사하는 날의 순서. */
-  steps: z.array(titled.extend({ image: photoSchema })).max(6),
+  steps: z.array(titled.extend({ image: photoSchema.nullable() })).max(6),
   price: z.object({
     /** 비슷한 현장 금액을 보일지. */
     showSimilar: z.boolean(),

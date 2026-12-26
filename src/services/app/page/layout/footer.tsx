@@ -50,11 +50,6 @@ export function Footer() {
           ))}
         </address>
       )}
-      {sampleSite ? (
-        <p className="copy-small mt-3 text-muted-foreground">
-          업체 정보와 현장 사례, 공사비는 예시입니다. 사진은 AI로 제작했습니다.
-        </p>
-      ) : null}
     </footer>
   )
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { useState } from 'react'
 import Link from 'next/link'
 import { formatDays, formatPriceRange, scopes, siteCopy, type Scope } from '@/lib/site'
@@ -11,7 +13,7 @@ import { missingPrice } from './similar-result'
 import { SizeField } from './size-field'
 import { useContent } from './use-content'
 import { conditionQuery, useSimilar } from './use-similar'
-import { WorkCard } from './work-card'
+import { WorkRow } from './work-row'
 
 const scopeOptions: { value: Scope; label: string }[] = scopes.map((value) => ({
   value,
@@ -79,6 +81,7 @@ export function SimilarFinder({ home = false }: { home?: boolean }) {
           {found ? (
             <>
               <p className="figures copy text-soft-foreground">
+                {sampleSite && '예시 견적 · '}
                 {found.sameSpaces
                   ? `비슷한 현장 ${found.works.length}곳의 공사비와 기간`
                   : similar.otherSpaces}
@@ -92,9 +95,9 @@ export function SimilarFinder({ home = false }: { home?: boolean }) {
               <p className="copy-small mt-1.5 text-muted-foreground">
                 {[price.basis, similar.note].filter(Boolean).join(' · ')}
               </p>
-              <div className="mt-6 grid gap-x-5 gap-y-8 min-[600px]:grid-cols-3">
+              <div className="mt-5 border-t border-foreground">
                 {found.works.map((work) => (
-                  <WorkCard key={work.id} work={work} query={query} />
+                  <WorkRow key={work.id} work={work} query={query} />
                 ))}
               </div>
             </>

@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { useQuoteLinks } from './quote-links'
 
 import Link from 'next/link'
@@ -22,7 +24,10 @@ export function WorkCard({ work, query }: { work: WorkBrief; query?: string }) {
           {work.area} · {work.days}일
         </span>
         {work.price === null ? null : (
-          <strong className="font-[650] text-foreground">{formatPrice(work.price)}</strong>
+          <strong className="font-[650] text-foreground">
+            {sampleSite ? '예시 견적 ' : ''}
+            {formatPrice(work.price)}
+          </strong>
         )}
       </p>
     </Link>

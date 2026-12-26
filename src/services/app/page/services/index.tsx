@@ -16,14 +16,23 @@ export default function ServicesPage() {
           <section
             key={title}
             id={String(index + 1)}
-            className="grid gap-5 border-t border-border py-9 first:border-foreground pc:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] pc:gap-14 pc:py-12"
+            className={cn(
+              'grid gap-5 border-t border-border py-7 first:border-foreground',
+              image && 'pc:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] pc:gap-14',
+            )}
           >
-            <div className="pc:order-1">
+            <div
+              className={
+                image ? 'pc:order-1' : 'pc:grid pc:grid-cols-[1fr_2fr_1.6fr] pc:items-start pc:gap-8'
+              }
+            >
               <h2 className="heading-section">{title}</h2>
-              <p className="copy mt-3 max-w-[34em] text-soft-foreground">{body}</p>
+              <p className={cn('copy mt-3 max-w-[34em] text-soft-foreground', !image && 'pc:mt-0')}>{body}</p>
               {items.length ? (
                 <>
-                  <h3 className="mt-6 text-[14px] text-muted-foreground">주요 작업 항목</h3>
+                  <h3 className={cn('mt-6 text-[14px] text-muted-foreground', !image && 'pc:sr-only')}>
+                    주요 작업 항목
+                  </h3>
                   <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
                     {items.map((item) => (
                       <li key={item} className="text-[16px] font-[600] tracking-[-0.015em]">
@@ -34,14 +43,16 @@ export default function ServicesPage() {
                 </>
               ) : null}
             </div>
-            <img
-              src={image.url}
-              alt=""
-              width={image.width}
-              height={image.height}
-              loading={index ? 'lazy' : 'eager'}
-              className="aspect-[16/10] w-full bg-cement object-cover"
-            />
+            {image ? (
+              <img
+                src={image.url}
+                alt=""
+                width={image.width}
+                height={image.height}
+                loading={index ? 'lazy' : 'eager'}
+                className="aspect-[16/10] w-full bg-cement object-cover"
+              />
+            ) : null}
           </section>
         ))}
         <div className="border-t border-border pt-9">

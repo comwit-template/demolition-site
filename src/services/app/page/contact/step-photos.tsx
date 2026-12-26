@@ -24,20 +24,6 @@ export function StepPhotos({
   return (
     <>
       <Question name="photos" label={form.photos.label} hint={form.photos.hint}>
-        <ul className="mb-4 grid max-w-[480px] grid-cols-3 gap-3">
-          {form.photos.guides.map(({ image, label }) => (
-            <li key={label}>
-              <img
-                src={image}
-                width={480}
-                height={360}
-                alt=""
-                className="aspect-[4/3] w-full bg-cement object-cover"
-              />
-              <p className="copy-small mt-1.5">{label}</p>
-            </li>
-          ))}
-        </ul>
         <PhotoPicker photos={photos} onChange={onPhotos} />
       </Question>
       <Question name="wantedDate" label={form.date.label} error={errors.wantedDate}>

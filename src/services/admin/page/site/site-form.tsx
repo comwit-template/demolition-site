@@ -135,11 +135,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
       <PriceSection price={price} onChange={(change) => patch('price', change)} />
 
       <AdminSection title="철거 작업 순서">
-        <StepList
-          steps={draft.steps}
-          photo={draft.services[0].image}
-          onChange={(steps) => setDraft((current) => ({ ...current, steps }))}
-        />
+        <StepList steps={draft.steps} onChange={(steps) => setDraft((current) => ({ ...current, steps }))} />
       </AdminSection>
 
       <AdminSection title="지원금 안내">
@@ -164,10 +160,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
       </AdminSection>
 
       <AdminSection title="자주 묻는 질문">
-        <FaqList
-          faq={draft.faq}
-          onChange={(faq) => setDraft((current) => ({ ...current, faq }))}
-        />
+        <FaqList faq={draft.faq} onChange={(faq) => setDraft((current) => ({ ...current, faq }))} />
       </AdminSection>
 
       <AdminSection title={siteCopy.nav.about}>

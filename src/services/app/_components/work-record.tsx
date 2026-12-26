@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { formatFloor, formatPrice, formatSize, siteCopy, type WorkView } from '@/lib/site'
 import { useContent } from './use-content'
 
@@ -25,7 +27,7 @@ export function WorkRecord({ work, featured = false }: { work: WorkView; feature
         {[
           ['면적', formatSize(work.size)],
           ['작업 기간', work.days + '일'],
-          ['공사비', work.price === null ? null : formatPrice(work.price)],
+          [sampleSite ? '예시 견적' : '공사비', work.price === null ? null : formatPrice(work.price)],
         ].map(
           ([label, value]) =>
             value && (

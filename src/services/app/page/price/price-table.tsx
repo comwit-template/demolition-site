@@ -1,5 +1,7 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
+
 import { useContent, useQuoteLinks } from '@/services/app/_components'
 
 import Link from 'next/link'
@@ -20,7 +22,7 @@ export function PriceTable() {
   if (!rows.length) return null
   return (
     <section id="cost-table" className="px-(--gutter) py-14 pc:py-20">
-      <h2 className="heading-section">업종별 공사비 사례</h2>
+      <h2 className="heading-section">{sampleSite ? '업종별 예시 견적' : '업종별 공사비 사례'}</h2>
       {price.basis ? <p className="copy-small mt-2 text-muted-foreground">{price.basis}</p> : null}
       <table className="mt-5 w-full border-t border-foreground text-left pc:mt-7">
         <thead className="text-[14px] text-muted-foreground max-[599px]:sr-only">

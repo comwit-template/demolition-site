@@ -28,23 +28,25 @@ export default function ProcessPage() {
         </ol>
       </section>
       {steps.length ? (
-        <section className="px-(--gutter) pt-14 pc:pt-20">
+        <section className="px-(--gutter) pt-12 pc:pt-16">
           <h2 className="heading-section">철거 작업 순서</h2>
           {/* 넓은 화면에서는 위에 둘, 아래에 셋을 놓는다. 사진 비율은 줄마다 맞춘다. */}
-          <ol className="mt-5 grid gap-x-5 gap-y-8 min-[600px]:grid-cols-6 pc:mt-7 pc:gap-y-11">
+          <ol className="mt-5 grid gap-x-5 gap-y-3 border-t border-foreground min-[600px]:grid-cols-6 pc:mt-7 pc:gap-y-6">
             {steps.map(({ title, body, image }, index) => (
               <li key={title} className={cn('min-[600px]:col-span-3', index > 1 && 'pc:col-span-2')}>
-                <img
-                  src={image.url}
-                  width={image.width}
-                  height={image.height}
-                  alt=""
-                  loading="lazy"
-                  className={cn(
-                    'aspect-[4/3] w-full bg-cement object-cover',
-                    index < 2 && 'pc:aspect-[16/10]',
-                  )}
-                />
+                {image ? (
+                  <img
+                    src={image.url}
+                    width={image.width}
+                    height={image.height}
+                    alt=""
+                    loading="lazy"
+                    className={cn(
+                      'aspect-[4/3] w-full bg-cement object-cover',
+                      index < 2 && 'pc:aspect-[16/10]',
+                    )}
+                  />
+                ) : null}
                 <h3 className="mt-3.5 text-[19px] font-[650] tracking-[-0.025em] pc:text-[21px]">
                   <span className="figures mr-2 text-muted-foreground">{before.length + index + 1}</span>
                   {title}

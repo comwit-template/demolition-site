@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
-import { textLink, useQuoteLinks, WorkCard } from '@/services/app/_components'
+import { textLink, useQuoteLinks, WorkRow } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 
 export function Works() {
@@ -15,7 +15,7 @@ export function Works() {
   const others = items.filter((item) => item.id !== work.featured.data?.id)
   if (!others.length) return null
   return (
-    <section className="px-(--gutter) pt-10 pb-12 pc:pt-14 pc:pb-16">
+    <section className="px-(--gutter) pt-7 pb-12 pc:pt-10 pc:pb-14">
       <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-foreground pt-3">
         <h2 className="heading-section">다른 현장 사례</h2>
         <Link href={links.resolve('/works')} className={`${textLink} figures`}>
@@ -23,9 +23,9 @@ export function Works() {
           <ArrowRightIcon />
         </Link>
       </div>
-      <div className="mt-4 grid gap-x-5 gap-y-8 min-[600px]:grid-cols-3 pc:mt-5">
+      <div className="mt-2 border-t border-border">
         {others.slice(0, 3).map((item) => (
-          <WorkCard key={item.id} work={item} />
+          <WorkRow key={item.id} work={item} query={links.query} labelPrice />
         ))}
       </div>
     </section>

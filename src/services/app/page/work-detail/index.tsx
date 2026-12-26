@@ -54,7 +54,7 @@ export default function WorkDetail() {
         <aside className="pc:sticky pc:top-[calc(var(--bar)+24px)] pc:col-start-2 pc:row-span-2">
           <WorkRecord work={item} />
           <div className="mt-5 grid gap-2">
-            <Link href={`/contact${query}`} className={actionButton()}>
+            <Link href={`/contact${query}`} className={cn(actionButton(), 'max-pc:hidden')}>
               이 사례로 견적 문의
             </Link>
             <Link href={`/price${query}${hasTerms ? '#cost-terms' : ''}`} className={cn(textLink, 'justify-center')}>

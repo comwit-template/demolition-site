@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
 import { Textarea } from '@/lib/components/ui/textarea'
 import { TextField } from '@/lib/components/ui/text-field'
@@ -21,16 +22,23 @@ export function ServiceList({
       items={services}
       min={1}
       max={10}
-      blank={() => ({ title: '', body: '', items: [], image: services[0].image })}
+      blank={() => ({ title: '', body: '', items: [], image: null })}
       onChange={onChange}
     >
       {(service, replace, index) => (
         <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
-          <PhotoField
-            label={service.title || `${index + 1}번째 분야`}
-            image={service.image}
-            onChange={(image) => replace({ image })}
-          />
+          <div>
+            <PhotoField
+              label={service.title || `${index + 1}번째 분야`}
+              image={service.image}
+              onChange={(image) => replace({ image })}
+            />
+            {service.image ? (
+              <Button variant="ghost" size="sm" onClick={() => replace({ image: null })}>
+                사진 삭제
+              </Button>
+            ) : null}
+          </div>
           <div className="space-y-4">
             <TextField label="이름" required>
               <Input

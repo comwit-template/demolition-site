@@ -1,7 +1,5 @@
 'use client'
 
-import { sampleSite } from '@/lib/site-mode'
-
 import { usePathname } from 'next/navigation'
 import { QuoteLinks } from '@/services/app/_components'
 import { useSite } from '@/services/app/state/site'
@@ -24,11 +22,6 @@ export function AppLayoutClient({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.site} data-dock={dock} id="top">
       <QuoteLinks>
-        {sampleSite ? (
-          <p className="bg-cement px-(--gutter) py-2 text-center text-[13px] font-[550] text-soft-foreground">
-            시공 사례와 금액은 예시입니다.
-          </p>
-        ) : null}
         <Header />
         <main>{children}</main>
         <Footer />

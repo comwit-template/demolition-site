@@ -12,7 +12,8 @@ const cell = 'flex h-[60px] items-center justify-center text-[15px] font-[600] t
 
 export function CallDock() {
   const linksTo = useQuoteLinks()
-  const home = usePathname() === '/'
+  const pathname = usePathname()
+  const home = pathname === '/'
   const { company } = useContent()
   return (
     <div className="fixed inset-x-0 bottom-0 z-(--z-appbar) grid h-(--dock) grid-cols-[1fr_1.25fr_1.6fr] border-t border-border bg-white pc:hidden">
@@ -35,7 +36,7 @@ export function CallDock() {
           </a>
         </>
       )}
-      {home && !linksTo.query ? <FeaturedAction /> : <QuoteAction href={linksTo.contact} />}
+      {home && !linksTo.query ? <FeaturedAction /> : <QuoteAction href={linksTo.contact} featured={pathname.startsWith('/works/')} />}
     </div>
   )
 }

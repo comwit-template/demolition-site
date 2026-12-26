@@ -28,7 +28,7 @@ it('견본은 관리자 입력 한도를 지키고 사진 파일이 모두 있�
     for (const pair of [work.cover?.wide, work.cover?.tall])
       if (pair) images.push(pair.before, pair.after)
   }
-  for (const { url, thumb } of images)
+  for (const { url, thumb } of images.filter((image) => image !== null))
     for (const file of [url, thumb!]) expect(existsSync(`public${file}`), file).toBe(true)
   expect(new Set(works.map((work) => work.id)).size).toBe(works.length)
   expect(works.filter((work) => work.featured).length).toBeLessThanOrEqual(1)
@@ -63,4 +63,15 @@ it('전화번호를 읽기 좋은 모양으로 바꾼다', () => {
   expect(formatPhone('010-1234-56789')).toBe('010-1234-5678')
   expect(formatPhone('0101')).toBe('010-1')
   expect(inquirySchema.shape.phone.parse('01000000000')).toBe('010-0000-0000')
+})
+
+it('업체 사진과 절차별 사진을 비워도 공사 전후 사진으로 현장을 비교할 수 있다', () => {
+  const profile = siteContentSchema.parse({
+    ...content,
+    about: { ...content.about, team: null, tools: null },
+    steps: content.steps.map((step) => ({ ...step, image: null })),
+    services: content.services.map((service) => ({ ...service, image: null })),
+  })
+  expect(profile.services[0].image).toBeNull()
+  expect(workSchema.safeParse({ ...works[0], photos: [] }).success).toBe(false)
 })
