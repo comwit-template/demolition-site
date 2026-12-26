@@ -1,0 +1,6 @@
+.outline {
+  --wire-line: color-mix(in srgb, var(--border) 65%, transparent);
+  --diagonal: transparent calc(50% - 0.5px), var(--wire-line) 50%, transparent calc(50% + 0.5px);
+  background-image:
+    linear-gradient(to top right, var(--diagonal)), linear-gradient(to bottom right, var(--diagonal));
+}

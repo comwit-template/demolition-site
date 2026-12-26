@@ -5,14 +5,21 @@ import { sampleSite } from '@/lib/site-mode'
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { actionButton, ContactFacts, PageHead, useContent, useQuoteLinks } from '@/services/app/_components'
+import {
+  actionButton,
+  ContactFacts,
+  PageHead,
+  SitePhoto,
+  useContent,
+  useQuoteLinks,
+} from '@/services/app/_components'
 
 export default function AboutPage() {
   const { about, company, services } = useContent()
   const photos = [
-    { image: about.team, className: 'aspect-[3/2]' },
-    { image: about.tools, className: 'aspect-[4/3] pc:aspect-auto pc:h-full' },
-  ].filter(({ image }) => image !== null)
+    { key: 'team', image: about.team, className: 'aspect-[3/2]' },
+    { key: 'tools', image: about.tools, className: 'aspect-[4/3]' },
+  ].filter(({ image }) => sampleSite || image !== null)
   const links = useQuoteLinks()
   return (
     <>
@@ -56,17 +63,17 @@ export default function AboutPage() {
         <div
           className={cn(
             'grid gap-3 px-(--gutter) pb-14 pc:gap-5',
-            photos.length > 1 && 'pc:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]',
+            photos.length > 1 && 'grid-cols-[9fr_8fr] pc:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]',
           )}
         >
-          {photos.map(({ image, className }) => (
-            <img
-              key={image!.url}
-              src={image!.url}
-              width={image!.width}
-              height={image!.height}
-              alt=""
-              className={cn('min-h-0 w-full bg-cement object-cover', className)}
+          {photos.map(({ key, image, className }) => (
+            <SitePhoto
+              key={key}
+              image={image}
+              className={cn(
+                className,
+                key === 'tools' && photos.length > 1 && 'pc:aspect-auto pc:self-stretch',
+              )}
             />
           ))}
         </div>

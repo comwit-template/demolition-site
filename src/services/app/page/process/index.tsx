@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { actionButton, PageHead, useContent, useQuoteLinks } from '@/services/app/_components'
+import { actionButton, PageHead, SitePhoto, useContent, useQuoteLinks } from '@/services/app/_components'
 
 const { before, ready, nav, quote } = siteCopy
 
@@ -34,19 +34,13 @@ export default function ProcessPage() {
           <ol className="mt-5 grid gap-x-5 gap-y-3 border-t border-foreground min-[600px]:grid-cols-6 pc:mt-7 pc:gap-y-6">
             {steps.map(({ title, body, image }, index) => (
               <li key={title} className={cn('min-[600px]:col-span-3', index > 1 && 'pc:col-span-2')}>
-                {image ? (
-                  <img
-                    src={image.url}
-                    width={image.width}
-                    height={image.height}
-                    alt=""
-                    loading="lazy"
-                    className={cn(
-                      'aspect-[4/3] w-full bg-cement object-cover',
-                      index < 2 && 'pc:aspect-[16/10]',
-                    )}
-                  />
-                ) : null}
+                <SitePhoto
+                  image={image}
+                  className={cn(
+                    'aspect-[4/3] max-[599px]:float-right max-[599px]:mt-3.5 max-[599px]:ml-4 max-[599px]:w-[28%]',
+                    index < 2 && 'pc:aspect-[16/10]',
+                  )}
+                />
                 <h3 className="mt-3.5 text-[19px] font-[650] tracking-[-0.025em] pc:text-[21px]">
                   <span className="figures mr-2 text-muted-foreground">{before.length + index + 1}</span>
                   {title}
