@@ -49,7 +49,7 @@ export const siteContentSchema = z.object({
     wasteName: optional(40),
     wasteNumber: optional(40),
   }),
-  hero: z.object({ title: line(28), body: line(60) }),
+  hero: z.object({ title: line(28), body: optional(60) }),
   services: z
     .array(
       z.object({

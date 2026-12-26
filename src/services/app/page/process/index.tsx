@@ -11,7 +11,7 @@ export default function ProcessPage() {
   const { steps } = useContent()
   return (
     <>
-      <PageHead title={nav.process}>사진 상담과 현장 방문을 거쳐 견적을 드립니다. 공사 당일에는 보양부터 폐기물 반출과 청소까지 진행합니다.</PageHead>
+      <PageHead title={nav.process} />
       <section className="px-(--gutter)">
         <h2 className="heading-section">상담과 견적</h2>
         <ol className="mt-5 grid border-t border-foreground min-[600px]:grid-cols-2 min-[600px]:gap-x-10 pc:mt-7 pc:grid-cols-4">

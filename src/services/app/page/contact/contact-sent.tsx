@@ -25,7 +25,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
         </h2>
         <p className="copy mt-2 text-soft-foreground">
           {sampleSite
-            ? '업체에 문의를 보내지 않았습니다. 입력한 내용만 이 브라우저에 저장합니다. 사진은 저장하지 않습니다.'
+            ? '이 브라우저에만 저장했습니다. 사진은 저장하지 않았으며 업체에 문의를 보내지 않았습니다.'
             : '입력하신 전화번호로 연락드리겠습니다.'}
         </p>
         {sent.failedPhotos ? (

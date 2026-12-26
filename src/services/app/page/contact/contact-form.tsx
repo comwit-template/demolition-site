@@ -124,7 +124,7 @@ export function ContactForm({ blank }: { blank: boolean }) {
         ) : null}
         {sampleSite && step === LAST ? (
           <p className="copy mt-8 border-l-2 border-primary bg-cement p-4">
-            예시 화면입니다. 입력한 내용은 이 브라우저에만 저장합니다. 사진은 저장하지 않으며 업체에 문의를 보내지 않습니다.
+            문의 내용만 이 브라우저에 저장합니다. 사진은 저장하지 않습니다.
           </p>
         ) : null}
         <div className="mt-6 flex gap-2.5">

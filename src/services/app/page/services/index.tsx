@@ -9,9 +9,7 @@ export default function ServicesPage() {
   const { services } = useContent()
   return (
     <>
-      <PageHead title={siteCopy.nav.services}>
-        철거할 부분과 남길 시설을 미리 구분합니다. 보존할 시설은 노란 테이프로 표시해 주세요.
-      </PageHead>
+      <PageHead title={siteCopy.nav.services} />
       <div className="px-(--gutter) pb-20 pc:pb-28">
         {services.map(({ title, body, items, image }, index) => (
           <section

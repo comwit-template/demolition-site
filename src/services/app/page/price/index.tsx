@@ -9,9 +9,7 @@ export default function PricePage() {
   const { price } = useContent()
   return (
     <>
-      <PageHead title={siteCopy.nav.price}>
-        같은 평수라도 철거할 자재와 폐기물 반출 경로에 따라 공사비가 달라집니다.
-      </PageHead>
+      <PageHead title={siteCopy.nav.price} />
       {price.showSimilar ? <SimilarFinder /> : null}
       {price.factors.length ? (
         <section className="px-(--gutter) py-14 pc:py-20">

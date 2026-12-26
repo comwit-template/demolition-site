@@ -14,7 +14,7 @@ export function Works() {
   return (
     <section className="px-(--gutter) pt-9 pb-16 pc:pt-12 pc:pb-24">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="heading-section">최근 현장</h2>
+        <h2 className="heading-section">철거 사례</h2>
         <Link href="/works" className={`${textLink} figures`}>
           {total}곳 모두 보기
           <ArrowRightIcon />

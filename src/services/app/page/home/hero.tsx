@@ -9,7 +9,7 @@ import { SimilarPanel } from './similar-panel'
 
 /** 같은 자리의 전후 사진과, 우리 가게와 비슷한 현장의 금액. */
 export function Hero() {
-  const { hero } = useContent()
+  const { hero, company } = useContent()
   const work = useWork((state) => ({ featured: state.featured.suspend() }))
   const item = work.featured.data
   return (
@@ -17,7 +17,7 @@ export function Hero() {
       {item ? <Photo work={item} /> : null}
       <div className={styles.panel}>
         <h1 className={styles.title}>{hero.title}</h1>
-        <p className={styles.body}>{hero.body}</p>
+        <p className={styles.body}>{hero.body || [company.area, company.hours].filter(Boolean).join(' · ')}</p>
         <SimilarPanel />
       </div>
     </section>

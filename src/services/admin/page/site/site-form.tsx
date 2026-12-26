@@ -83,7 +83,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             onChange={(event) => patch('hero', { title: event.target.value })}
           />
         </TextField>
-        <TextField label="한 줄 설명" required>
+        <TextField label="한 줄 설명" helperText="비워 두면 시공 지역과 영업시간을 표시합니다.">
           <Input
             value={hero.body}
             maxLength={60}

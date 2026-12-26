@@ -9,7 +9,7 @@
   }
 }
 .photo {
-  height: clamp(220px, calc(100svh - 520px), 360px);
+  height: clamp(220px, calc(100svh - 560px), 360px);
 }
 .panel {
   padding: 18px 20px 6px;
@@ -22,7 +22,7 @@
   text-wrap: balance;
 }
 .body {
-  display: none;
+  margin-top: 4px;
   color: var(--ink-soft);
   font-size: 15px;
   letter-spacing: -0.015em;

@@ -36,19 +36,19 @@ export const content: SiteContent = {
   records: { licenseName: '', licenseNumber: '', wasteName: '', wasteNumber: '' },
   hero: {
     title: '상가·사무실 철거와 원상복구',
-    body: '업종과 평수, 공사 범위별로 사례를 비교해 보세요.',
+    body: '',
   },
   services: [
     {
       title: '상가 철거',
-      body: '간판부터 바닥재까지 철거하고 폐기물을 반출합니다. 다시 쓸 시설은 작업 전에 따로 표시합니다.',
+      body: '재사용할 시설을 먼저 표시하고 철거한 자재와 폐기물은 현장에서 반출합니다.',
       items: ['간판', '카운터', '주방', '칸막이', '바닥'],
       image: photo('cafe-during'),
     },
     {
       title: '원상복구',
       body: '임대차 계약서와 입점 전 사진을 기준으로 복구 범위를 정합니다.',
-      items: ['계약서에 적힌 상태까지 철거', '천장 텍스 복구', '바닥 마감 복구'],
+      items: ['내부 시설 철거', '천장 텍스 복구', '바닥 마감 복구'],
       image: photo('office-after'),
     },
     {
@@ -65,7 +65,7 @@ export const content: SiteContent = {
     },
     {
       title: '부분 철거',
-      body: '요청하신 부분만 철거합니다. 주변 바닥과 벽을 보호하고 절단면을 정리합니다.',
+      body: '철거 구역과 맞닿은 바닥과 벽에 보호재를 설치하고 절단면을 정리합니다.',
       items: ['가벽', '화장실', '주방'],
       image: photo('salon-during'),
     },
@@ -94,7 +94,7 @@ export const content: SiteContent = {
       '에어컨 이전',
     ],
     factors: [
-      { title: '평수', body: '면적이 넓을수록 철거할 자재와 폐기물의 양이 늘어납니다.' },
+      { title: '평수', body: '부분 철거는 전체 평수보다 철거할 벽과 바닥의 면적이 중요합니다.' },
       { title: '바닥 종류', body: '타일과 두꺼운 방수층은 장판이나 카펫보다 제거하는 데 시간이 더 걸립니다.' },
       { title: '천장', body: '천장 마감재만 철거할 때와 틀·덕트까지 철거할 때의 작업량이 다릅니다.' },
       { title: '층수·엘리베이터', body: '엘리베이터가 없으면 계단으로 폐기물을 운반할 인력이 더 필요합니다.' },
@@ -130,7 +130,7 @@ export const content: SiteContent = {
     },
   ],
   about: {
-    body: '상가와 사무실, 주택의 내부 철거와 원상복구를 맡습니다. 작업 전에 복도와 엘리베이터를 보호하고, 폐기물은 당일 반출합니다. 청소까지 마친 현장을 사진으로 남겨 드립니다.',
+    body: '상가·사무실·주택의 내부 철거와 원상복구를 맡습니다. 폐기물은 당일 반출하고 청소를 마친 현장 사진을 드립니다.',
     team: photo('team', 1800, 1200),
     tools: photo('tools'),
   },
@@ -140,7 +140,7 @@ export const content: SiteContent = {
 export const works: (WorkInput & { id: string })[] = [
   {
     id: 'cafe',
-    title: '골목 카페 전체 철거',
+    title: '카페 카운터·벽 타일 철거',
     area: '서울 마포구',
     space: '카페',
     size: 18,
